@@ -1,0 +1,36 @@
+{
+  "memes": [
+    { "src": "assets/personal/memes/meme_01.jpg", "caption": "Ủa alo?" },
+    { "src": "assets/personal/memes/meme_02.png", "caption": "Đồ con Dê!" }
+  ],
+  "memories": [
+    {
+      "id": "shard_1",
+      "type": "image",
+      "src": "assets/personal/memories/memory_1.jpg",
+      "title": "Mảnh ký ức #1",
+      "caption": "Khoảnh khắc đầu tiên thấy mặt Cua lườm Dê cực gắt..."
+    },
+    {
+      "id": "shard_2",
+      "type": "video",
+      "src": "assets/personal/memories/memory_2.mp4",
+      "poster": "assets/personal/memories/memory_2_poster.jpg",
+      "title": "Mảnh ký ức #2",
+      "caption": "Một khoảnh khắc siêu cưng của tụi mình..."
+    },
+    {
+      "id": "shard_3",
+      "type": "image",
+      "src": "assets/personal/memories/memory_3.jpg",
+      "title": "Mảnh ký ức #3",
+      "caption": "Và mảnh cuối cùng nè cục cưng..."
+    }
+  ],
+  "easterEgg": {
+    "title": "Kho Tàng Bí Mật Của Dê & Cua 🤫",
+    "description": "Chỗ này dành riêng cho Hồng Anh coi lại mấy pha dìm hàng!",
+    "featuredVideo": "assets/personal/memories/secret_clip.mp4"
+  },
+  "endingPhoto": "assets/personal/memories/couple_best.jpg"
+}
