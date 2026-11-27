@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 168 124" width="336" height="248">
+  <defs>
+    <linearGradient id="cb" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c9dcf2"/>
+      <stop offset="0.6" stop-color="#8eaad0"/>
+      <stop offset="1" stop-color="#6a87b3"/>
+    </linearGradient>
+    <g id="c">
+      <circle cx="40" cy="66" r="26"/>
+      <circle cx="70" cy="44" r="32"/>
+      <circle cx="106" cy="46" r="29"/>
+      <circle cx="132" cy="68" r="22"/>
+      <rect x="24" y="58" width="122" height="38" rx="19"/>
+    </g>
+  </defs>
+  <g fill="#6fc1ff" stroke="#7a5650" stroke-width="3" stroke-linejoin="round">
+    <path d="M52 100 Q 46 110 52 114 Q 58 110 52 100 Z"/>
+    <path d="M84 104 Q 78 114 84 118 Q 90 114 84 104 Z"/>
+    <path d="M114 98 Q 108 108 114 112 Q 120 108 114 98 Z"/>
+  </g>
+  <use xlink:href="#c" href="#c" fill="#7a5650" stroke="#7a5650" stroke-width="6" stroke-linejoin="round"/>
+  <use xlink:href="#c" href="#c" fill="url(#cb)"/>
+  <ellipse cx="58" cy="30" rx="12" ry="6" fill="#fff" opacity="0.85" transform="rotate(-20 58 30)"/>
+  <ellipse cx="104" cy="32" rx="7" ry="3.5" fill="#fff" opacity="0.6" transform="rotate(-10 104 32)"/>
+</svg>

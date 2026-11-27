@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="256" height="256">
+  <defs>
+    <linearGradient id="side" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2a1d2a"/>
+      <stop offset="0.45" stop-color="#4a3648"/>
+      <stop offset="1" stop-color="#2a1d2a"/>
+    </linearGradient>
+    <radialGradient id="top" cx="40%" cy="35%" r="70%">
+      <stop offset="0" stop-color="#5d4560"/>
+      <stop offset="1" stop-color="#352535"/>
+    </radialGradient>
+  </defs>
+  <!-- outline silhouette -->
+  <path d="M18 52 A46 22 0 0 1 110 52 L110 82 A46 22 0 0 1 18 82 Z" fill="#7a5650" stroke="#7a5650" stroke-width="6" stroke-linejoin="round"/>
+  <!-- bottom wafer -->
+  <path d="M18 72 L110 72 L110 82 A46 22 0 0 1 18 82 Z" fill="url(#side)"/>
+  <!-- cream -->
+  <path d="M19 64 L109 64 L109 73 A45 20 0 0 1 19 73 Z" fill="#fffaf3"/>
+  <path d="M19 70 A45 20 0 0 0 109 70" fill="none" stroke="#e8dccd" stroke-width="2"/>
+  <!-- top wafer side -->
+  <path d="M18 52 L110 52 L110 62 A46 22 0 0 1 18 62 Z" fill="url(#side)"/>
+  <!-- top face -->
+  <ellipse cx="64" cy="52" rx="46" ry="22" fill="url(#top)" stroke="#7a5650" stroke-width="4"/>
+  <ellipse cx="64" cy="52" rx="36" ry="16" fill="none" stroke="#7a6178" stroke-width="2.5" stroke-dasharray="5 4"/>
+  <g fill="#6f566d">
+    <circle cx="36" cy="50" r="2.4"/><circle cx="92" cy="50" r="2.4"/>
+    <circle cx="48" cy="40" r="2.4"/><circle cx="80" cy="40" r="2.4"/>
+    <circle cx="64" cy="37" r="2.4"/>
+  </g>
+  <ellipse cx="38" cy="42" rx="10" ry="3.6" fill="#ffffff" opacity="0.45" transform="rotate(-12 38 42)"/>
+</svg>

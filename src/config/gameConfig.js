@@ -57,7 +57,7 @@ export const BALANCE = {
     waves: [
       { until: 8, spawnInterval: 1.5, speed: [82, 100], trapChance: 0.1, snackChance: 0.08, trajectories: ['leaf'] },
       { until: 19, spawnInterval: 1.3, speed: [96, 118], trapChance: 0.28, snackChance: 0.1, trajectories: ['zigzag', 'spiral', 'leaf', 'wave'] },
-      { until: 30, spawnInterval: 0.92, speed: [112, 136], trapChance: 0.35, snackChance: 0.12, trajectories: ['zigzag', 'spiral', 'leaf', 'wave'] }
+      { until: 36, spawnInterval: 0.92, speed: [112, 136], trapChance: 0.35, snackChance: 0.12, trajectories: ['zigzag', 'spiral', 'leaf', 'wave'] }
     ],
     // Mưa bom: bom rơi thành hàng, chừa một khe an toàn để né. Né sạch được thưởng.
     bombRains: [
@@ -79,7 +79,24 @@ export const BALANCE = {
     normalTapGain: 14,
     wormPullCap: 88,
     wormResetTo: 20,
-    cloudsTapsNeeded: 3
+    cloudsTapsNeeded: 3, // v2 không dùng nữa: mây phải nạp nước ở ao mới mưa được
+    // —— v2: 5 khóa ——
+    // Gợi ý bằng hình: sau hintDelaySeconds không tiến triển → vật cần dùng phát sáng,
+    // thêm hintSteps[1] giây → bàn tay chỉ, thêm hintSteps[2] giây → tay mờ diễn mẫu đường kéo.
+    hintSteps: [0, 10, 20],
+    hintFails: [3, 5], // hoặc sau chừng này lần làm sai liên tiếp → phát sáng / bàn tay
+    pullCells: 10, // số ô trên thanh lực nhổ
+    stuckCap: 60, // đất khô mà sâu không canh: nhổ tới đây là kẹt
+    pullDecay: 6, // lực nhổ tụt dần mỗi giây khi không chạm (về 0)
+    cloudFillSeconds: 1.1, // mây đứng trên ao bao lâu thì đầy nước
+    rainSeconds: 1.8,
+    sunDrySeconds: 7, // đất ướt bị nắng làm khô lại sau chừng này giây nếu không che mặt trời
+    chiliAngrySeconds: 2.2,
+    clockSleepSeconds: 4, // sâu ngủ gật: không đủ để nhổ xong (cần climaxSteps nhịp)
+    climaxSteps: 6, // số nhịp đúng để nhổ bật cà rốt
+    climaxReturnAt: 3, // tới nhịp này thì sâu ăn xong món ngon đầu tiên và quay lại (một lần)
+    ringPeriod: [1.35, 0.95], // giây cho một vòng sáng thu nhỏ: nhịp đầu → nhịp cuối
+    ringTolerance: 0.15 // chạm lệch tối đa ± giây so với lúc vòng khớp vạch
   },
   sneakyFarmer: {
     walkSpeed: 94,

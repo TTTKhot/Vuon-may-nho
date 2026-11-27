@@ -3,11 +3,19 @@
 Chuẩn gốc: `public/assets/sprites/crab_idle.png`. Cái gì đứng cạnh con Cua mà trông "khác game" là sai.
 
 ## 1. Hình vẽ (sticker chibi)
-- **Viền**: một màu nâu mận đậm `#3d2326`, dày ~6–7% chiều rộng vật (≈ 8px trên khung 128). Bo tròn đầu nét, không có góc nhọn.
+- **Viền — 3 tầng**: nhân vật viền `#3d2326` dày ~6–7% chiều rộng (≈ 8px trên khung 128); đồ phụ (mây, ao, đất, lá, khay, mồi đứng yên) viền `#7a5650` mỏng hơn (~3px trên khung 128); nền viền `#a98f86` mảnh. Bo tròn đầu nét, không góc nhọn.
 - **Tô**: 2 tầng — màu chính + một vùng tối hơn ở nửa dưới (gradient mềm). Một vệt **highlight trắng** hình elip ở góc trên trái.
-- **Mặt**: vật nào cũng có mặt. Mắt = elip đậm `#3d2326` có 1 chấm sáng trắng; má hồng `#ff8fab` mờ 60%; miệng là nét cong nhỏ. Vật xấu (bom, ớt, đồng hồ) có lông mày xếch + cười đểu.
+- **Mặt — chỉ nhân vật mới có mặt** (Cua, Dê, sâu, mặt trời troll, vật chính của màn như cà rốt; món rơi ở màn Hứng rau là ngoại lệ vì mỗi lúc chỉ vài món).
+  Đồ vật để giải đố / trang trí (mây, ao, đất, lá, khay, mồi đứng yên) **không có mặt** — 11 khuôn mặt trên một màn làm mắt không biết nhìn đâu.
+  Mắt = elip đậm `#3d2326` có 1 chấm sáng trắng; má hồng `#ff8fab` mờ 60%; miệng là nét cong nhỏ. Nhân vật xấu có lông mày xếch + cười đểu.
+  Món dùng chung giữa các màn mà cần bỏ mặt → tạo bản `_plain` riêng, không sửa bản gốc.
 - **Không** dùng: hình học trơn không viền, emoji hệ điều hành, chữ nhật phẳng làm sàn/đồ vật.
 - Sprite mới vẽ dạng **SVG** (`public/assets/sprites/*.svg`) → nét sạch mọi độ phân giải; AssetManager tự rasterize một lần.
+
+## 1b. Thứ bậc thị giác (màn có nhiều đồ đứng yên)
+- **Nền cùng phong cách**: nền ảnh vẽ tay (`bg_*.jpg`) lệch với sticker vector → màn mới dùng nền SVG riêng: phẳng, nhạt, ít chi tiết, chi tiết dồn ra hai mép, chừa giữa cho vật chính (mẫu: `v2_bg_carrot.svg`). Vẽ một lần theo DPR. Không có nền SVG thì mới dùng cách làm mờ ảnh nền.
+- **Một điểm tụ**: vùng sáng ấm sau vật chính của màn.
+- **Gom nhóm** đồ cùng loại (vd 3 mồi trên một khay) thay vì rải đều khắp mép màn.
 
 ## 2. Màu
 | Vai trò | Màu |

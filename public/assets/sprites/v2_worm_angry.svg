@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 128 128" width="256" height="256">
+  <defs>
+    <linearGradient id="wb" x1="0" y1="0" x2="0.3" y2="1">
+      <stop offset="0" stop-color="#ffb199"/>
+      <stop offset="0.55" stop-color="#ff5a4a"/>
+      <stop offset="1" stop-color="#c9302c"/>
+    </linearGradient>
+    <g id="w">
+      <circle cx="64" cy="104" r="19"/>
+      <circle cx="57" cy="84" r="20"/>
+      <circle cx="61" cy="63" r="22"/>
+      <circle cx="64" cy="42" r="29"/>
+    </g>
+  </defs>
+  <use xlink:href="#w" href="#w" fill="#3d2326" stroke="#3d2326" stroke-width="9" stroke-linejoin="round"/>
+  <use xlink:href="#w" href="#w" fill="url(#wb)"/>
+  <path d="M42 72 Q 58 80 78 70" fill="none" stroke="#c9302c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M40 92 Q 56 100 74 92" fill="none" stroke="#c9302c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="48" cy="25" rx="9" ry="5" fill="#fff" opacity="0.75" transform="rotate(-25 48 25)"/>
+  <ellipse cx="53" cy="41" rx="4.6" ry="4.6" fill="#3d2326"/>
+  <circle cx="54.4" cy="39" r="1.8399999999999999" fill="#fff"/>
+  <ellipse cx="75" cy="41" rx="4.6" ry="4.6" fill="#3d2326"/>
+  <circle cx="76.4" cy="39" r="1.8399999999999999" fill="#fff"/>
+  <path d="M43 29 L60 36" fill="none" stroke="#3d2326" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M85 29 L68 36" fill="none" stroke="#3d2326" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M52 56 Q 64 48 76 56 L76 59 Q 64 53 52 59 Z" fill="#fff" stroke="#3d2326" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M30 14 Q 24 6 30 0 Q 34 8 40 4 Q 40 14 34 18 Z" fill="#ffb703" stroke="#3d2326" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M96 16 Q 92 6 98 0 Q 102 8 108 6 Q 106 16 100 20 Z" fill="#ffb703" stroke="#3d2326" stroke-width="2.5" stroke-linejoin="round"/>
+</svg>

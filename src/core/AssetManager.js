@@ -44,11 +44,46 @@ const SPRITE_PATHS = {
   v2_heart: 'assets/sprites/v2_heart.svg',
   v2_basket: 'assets/sprites/v2_basket.svg',
   v2_basket_back: 'assets/sprites/v2_basket_back.svg',
-  v2_basket_front: 'assets/sprites/v2_basket_front.svg'
+  v2_basket_front: 'assets/sprites/v2_basket_front.svg',
+  // chặng 2 — Cà rốt 200IQ
+  v2_carrot_200iq: 'assets/sprites/v2_carrot_200iq.svg',
+  v2_worm: 'assets/sprites/v2_worm.svg',
+  v2_worm_happy: 'assets/sprites/v2_worm_happy.svg',
+  v2_worm_sleep: 'assets/sprites/v2_worm_sleep.svg',
+  v2_worm_angry: 'assets/sprites/v2_worm_angry.svg',
+  v2_cloud_empty: 'assets/sprites/v2_cloud_empty.svg',
+  v2_cloud_full: 'assets/sprites/v2_cloud_full.svg',
+  v2_sun: 'assets/sprites/v2_sun.svg',
+  v2_pond: 'assets/sprites/v2_pond.svg',
+  v2_soil_dry: 'assets/sprites/v2_soil_dry.svg',
+  v2_soil_wet: 'assets/sprites/v2_soil_wet.svg',
+  v2_hole: 'assets/sprites/v2_hole.svg',
+  v2_leaf: 'assets/sprites/v2_leaf.svg',
+  v2_tray: 'assets/sprites/v2_tray.svg',
+  // bản không mặt của mồi, dùng ở chặng 2 (chỉ nhân vật có mặt — xem STYLE_GUIDE)
+  v2_chili_plain: 'assets/sprites/v2_chili_plain.svg',
+  v2_clock_plain: 'assets/sprites/v2_clock_plain.svg',
+  v2_oreo_plain: 'assets/sprites/v2_oreo_plain.svg',
+  v2_yogurt_plain: 'assets/sprites/v2_yogurt_plain.svg',
+  v2_bg_carrot: 'assets/sprites/v2_bg_carrot.svg' // nền chặng 2 (390×844)
 };
 
 // SVG được vẽ ra canvas một lần ở độ phân giải này (cạnh dài, px) để drawImage mỗi khung hình nhẹ và nét.
 const SVG_RASTER_SIZE = 256;
+// Sprite vẽ to trên màn (gò đất, mây, cà rốt chặng 2…) cần ảnh gốc lớn hơn để không mờ trên màn điện thoại DPR 2–3.
+const SVG_RASTER_SIZE_BY_KEY = {
+  v2_soil_dry: 768,
+  v2_soil_wet: 768,
+  v2_carrot: 512,
+  v2_carrot_200iq: 512,
+  v2_cloud_empty: 448,
+  v2_cloud_full: 448,
+  v2_pond: 448,
+  v2_sun: 384,
+  v2_leaf: 320,
+  v2_tray: 448,
+  v2_bg_carrot: 1700 // vẽ tràn màn, DPR tối đa 2 → 844×2
+};
 
 const PLACEHOLDER_STYLE = {
   crab_idle: { bg: '#ff9ebb', accent: '#ff477e', emoji: '🦀', label: 'Cua' },
@@ -253,7 +288,7 @@ export class AssetManager {
       await new Promise((resolve) => {
         const img = new Image();
         img.onload = () => {
-          this.images.set(key, src.endsWith('.svg') ? this._rasterizeSvg(img, src) : img);
+          this.images.set(key, src.endsWith('.svg') ? this._rasterizeSvg(img, src, SVG_RASTER_SIZE_BY_KEY[key]) : img);
           resolve();
         };
         img.onerror = () => {
@@ -268,10 +303,10 @@ export class AssetManager {
     }
   }
 
-  _rasterizeSvg(img, src) {
+  _rasterizeSvg(img, src, size = SVG_RASTER_SIZE) {
     const ratio = (img.naturalWidth || 1) / (img.naturalHeight || 1);
-    const w = ratio >= 1 ? SVG_RASTER_SIZE : Math.round(SVG_RASTER_SIZE * ratio);
-    const h = ratio >= 1 ? Math.round(SVG_RASTER_SIZE / ratio) : SVG_RASTER_SIZE;
+    const w = ratio >= 1 ? size : Math.round(size * ratio);
+    const h = ratio >= 1 ? Math.round(size / ratio) : size;
     const canvas = document.createElement('canvas');
     canvas.width = w;
     canvas.height = h;

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="256" height="256">
+  <defs>
+    <radialGradient id="rim" cx="38%" cy="32%" r="75%">
+      <stop offset="0" stop-color="#ff8a8a"/>
+      <stop offset="1" stop-color="#d92b3a"/>
+    </radialGradient>
+  </defs>
+  <!-- legs -->
+  <path d="M34 106 L24 120 M94 106 L104 120" stroke="#7a5650" stroke-width="10" stroke-linecap="round"/>
+  <path d="M34 106 L24 120 M94 106 L104 120" stroke="#a33" stroke-width="4" stroke-linecap="round"/>
+  <!-- bells -->
+  <path d="M14 34 A22 22 0 0 1 48 12 Z" fill="#ffd166" stroke="#7a5650" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M114 34 A22 22 0 0 0 80 12 Z" fill="#ffd166" stroke="#7a5650" stroke-width="6" stroke-linejoin="round"/>
+  <circle cx="64" cy="14" r="6" fill="#ffd166" stroke="#7a5650" stroke-width="5"/>
+  <!-- shake lines -->
+  <path d="M6 54 L14 58 M4 70 L13 70 M122 54 L114 58 M124 70 L115 70" stroke="#7a5650" stroke-width="4" stroke-linecap="round"/>
+  <!-- body -->
+  <circle cx="64" cy="68" r="46" fill="url(#rim)" stroke="#7a5650" stroke-width="6"/>
+  <circle cx="64" cy="70" r="35" fill="#fffaf3" stroke="#7a5650" stroke-width="4"/>
+  <ellipse cx="42" cy="38" rx="10" ry="5" fill="#ffffff" opacity="0.55" transform="rotate(-35 42 38)"/>
+  <!-- hands (deadline: 11:59) -->
+  <path d="M64 70 L64 44" stroke="#7a5650" stroke-width="4" stroke-linecap="round"/>
+  <path d="M64 70 L60 50" stroke="#ff3b3b" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="64" cy="70" r="3.5" fill="#7a5650"/>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 128 128" width="256" height="256">
+  <defs>
+    <radialGradient id="sd" cx="40%" cy="35%" r="70%">
+      <stop offset="0" stop-color="#fff0a3"/>
+      <stop offset="0.5" stop-color="#ffd166"/>
+      <stop offset="1" stop-color="#ffa62b"/>
+    </radialGradient>
+    <g id="r"><path d="M64 6 L72 24 L56 24 Z" transform="rotate(0 64 64)"/><path d="M64 6 L72 24 L56 24 Z" transform="rotate(30 64 64)"/><path d="M64 6 L72 24 L56 24 Z" transform="rotate(60 64 64)"/><path d="M64 6 L72 24 L56 24 Z" transform="rotate(90 64 64)"/><path d="M64 6 L72 24 L56 24 Z" transform="rotate(120 64 64)"/><path d="M64 6 L72 24 L56 24 Z" transform="rotate(150 64 64)"/><path d="M64 6 L72 24 L56 24 Z" transform="rotate(180 64 64)"/><path d="M64 6 L72 24 L56 24 Z" transform="rotate(210 64 64)"/><path d="M64 6 L72 24 L56 24 Z" transform="rotate(240 64 64)"/><path d="M64 6 L72 24 L56 24 Z" transform="rotate(270 64 64)"/><path d="M64 6 L72 24 L56 24 Z" transform="rotate(300 64 64)"/><path d="M64 6 L72 24 L56 24 Z" transform="rotate(330 64 64)"/></g>
+    <circle id="d" cx="64" cy="64" r="36"/>
+  </defs>
+  <use xlink:href="#r" href="#r" fill="#3d2326" stroke="#3d2326" stroke-width="9" stroke-linejoin="round"/>
+  <use xlink:href="#r" href="#r" fill="#ffb703"/>
+  <use xlink:href="#d" href="#d" fill="#3d2326" stroke="#3d2326" stroke-width="9" stroke-linejoin="round"/>
+  <use xlink:href="#d" href="#d" fill="url(#sd)"/>
+  <ellipse cx="50" cy="42" rx="9" ry="5" fill="#fff" opacity="0.8" transform="rotate(-30 50 42)"/>
+  <ellipse cx="42" cy="76" rx="7" ry="4.5" fill="#ff8fab" opacity="0.6"/>
+  <ellipse cx="86" cy="76" rx="7" ry="4.5" fill="#ff8fab" opacity="0.6"/>
+  <!-- kính râm -->
+  <path d="M38 56 L90 56" stroke="#3d2326" stroke-width="4" stroke-linecap="round"/>
+  <path d="M38 55 Q 38 70 50 70 Q 60 70 61 57 Z" fill="#2a1d2a" stroke="#3d2326" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M67 57 Q 68 70 78 70 Q 90 70 90 55 Z" fill="#2a1d2a" stroke="#3d2326" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M42 59 L48 59" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity="0.85"/>
+  <path d="M71 59 L77 59" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity="0.85"/>
+  <!-- lông mày xếch + cười đểu -->
+  <path d="M40 48 L56 51" fill="none" stroke="#3d2326" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M88 46 L72 51" fill="none" stroke="#3d2326" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M52 80 Q 66 90 80 76" fill="none" stroke="#3d2326" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

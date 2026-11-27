@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 390 844" width="390" height="844">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b9e3fb"/>
+      <stop offset="0.55" stop-color="#dff1f7"/>
+      <stop offset="1" stop-color="#fdeee6"/>
+    </linearGradient>
+    <linearGradient id="hillFar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d4e9c2"/>
+      <stop offset="1" stop-color="#c2dfac"/>
+    </linearGradient>
+    <linearGradient id="hillNear" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#bfe0a0"/>
+      <stop offset="1" stop-color="#a9d28a"/>
+    </linearGradient>
+    <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c8e8a2"/>
+      <stop offset="0.5" stop-color="#b7df8c"/>
+      <stop offset="1" stop-color="#a2d276"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="62%" r="45%">
+      <stop offset="0" stop-color="#fff8e6" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#fff8e6" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="390" height="844" fill="url(#sky)"/>
+  <!-- mây nền: mờ, không viền, để mây kéo được nổi hơn -->
+  <g fill="#ffffff" opacity="0.55">
+    <ellipse cx="300" cy="312" rx="46" ry="15"/><ellipse cx="322" cy="300" rx="24" ry="14"/>
+    <ellipse cx="54" cy="372" rx="40" ry="12"/><ellipse cx="72" cy="362" rx="20" ry="11"/>
+  </g>
+  <!-- đồi xa -->
+  <path d="M0 452 C 60 404, 130 400, 190 432 C 250 398, 330 396, 390 440 L390 560 L0 560 Z" fill="url(#hillFar)" stroke="#b9d3a6" stroke-width="2"/>
+  <!-- đồi gần -->
+  <path d="M0 492 C 70 458, 140 466, 200 488 C 270 462, 340 458, 390 482 L390 580 L0 580 Z" fill="url(#hillNear)" stroke="#9cc583" stroke-width="2.5"/>
+  <!-- bụi cây hai bên -->
+  <g stroke="#8dbb72" stroke-width="2.5" fill="#a6d389">
+    <path d="M-10 530 C -14 500, 16 486, 30 500 C 40 480, 74 486, 72 512 C 90 512, 92 540, 74 546 L -10 546 Z"/>
+    <path d="M400 528 C 404 498, 374 486, 360 500 C 350 482, 318 488, 320 512 C 302 514, 302 540, 318 546 L 400 546 Z"/>
+  </g>
+  <g fill="#ffffff" opacity="0.5"><ellipse cx="22" cy="500" rx="9" ry="4"/><ellipse cx="358" cy="500" rx="9" ry="4"/></g>
+  <!-- hàng rào chỉ ở hai mép, chừa giữa cho cà rốt -->
+  <path d="M0 506 L118 506 M0 530 L118 530 M272 506 L390 506 M272 530 L390 530" stroke="#a98f86" stroke-width="7" stroke-linecap="round"/>
+  <path d="M0 506 L118 506 M0 530 L118 530 M272 506 L390 506 M272 530 L390 530" stroke="#fff6ec" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M0 548 L0 486 L9 476 L18 486 L18 548 Z" fill="#fff6ec" stroke="#a98f86" stroke-width="2.5" stroke-linejoin="round"/> <path d="M24 548 L24 486 L33 476 L42 486 L42 548 Z" fill="#fff6ec" stroke="#a98f86" stroke-width="2.5" stroke-linejoin="round"/> <path d="M48 548 L48 486 L57 476 L66 486 L66 548 Z" fill="#fff6ec" stroke="#a98f86" stroke-width="2.5" stroke-linejoin="round"/> <path d="M72 548 L72 486 L81 476 L90 486 L90 548 Z" fill="#fff6ec" stroke="#a98f86" stroke-width="2.5" stroke-linejoin="round"/> <path d="M96 548 L96 486 L105 476 L114 486 L114 548 Z" fill="#fff6ec" stroke="#a98f86" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M276 548 L276 486 L285 476 L294 486 L294 548 Z" fill="#fff6ec" stroke="#a98f86" stroke-width="2.5" stroke-linejoin="round"/> <path d="M300 548 L300 486 L309 476 L318 486 L318 548 Z" fill="#fff6ec" stroke="#a98f86" stroke-width="2.5" stroke-linejoin="round"/> <path d="M324 548 L324 486 L333 476 L342 486 L342 548 Z" fill="#fff6ec" stroke="#a98f86" stroke-width="2.5" stroke-linejoin="round"/> <path d="M348 548 L348 486 L357 476 L366 486 L366 548 Z" fill="#fff6ec" stroke="#a98f86" stroke-width="2.5" stroke-linejoin="round"/> <path d="M372 548 L372 486 L381 476 L390 486 L390 548 Z" fill="#fff6ec" stroke="#a98f86" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- mặt đất -->
+  <path d="M0 548 C 90 538, 300 538, 390 548 L390 844 L0 844 Z" fill="url(#ground)" stroke="#94c46c" stroke-width="2.5"/>
+  <ellipse cx="195" cy="600" rx="190" ry="120" fill="url(#glow)"/>
+  <!-- vài đốm cỏ, hoa ở rìa -->
+  <g opacity="0.85">
+    <path d="M22 640 q -4 -12 -9 -16 M22 640 q 1 -14 2 -20 M22 640 q 5 -10 11 -14" fill="none" stroke="#7fb85e" stroke-width="3" stroke-linecap="round"/> <path d="M366 620 q -4 -12 -9 -16 M366 620 q 1 -14 2 -20 M366 620 q 5 -10 11 -14" fill="none" stroke="#7fb85e" stroke-width="3" stroke-linecap="round"/> <path d="M30 840 q -4.8 -14.399999999999999 -10.799999999999999 -19.2 M30 840 q 1.2 -16.8 2.4 -24 M30 840 q 6 -12 13.2 -16.8" fill="none" stroke="#7fb85e" stroke-width="3" stroke-linecap="round"/> <path d="M250 700 q -3.2 -9.600000000000001 -7.2 -12.8 M250 700 q 0.8 -11.200000000000001 1.6 -16 M250 700 q 4 -8 8.8 -11.200000000000001" fill="none" stroke="#7fb85e" stroke-width="3" stroke-linecap="round"/> <path d="M364 740 q -4 -12 -9 -16 M364 740 q 1 -14 2 -20 M364 740 q 5 -10 11 -14" fill="none" stroke="#7fb85e" stroke-width="3" stroke-linecap="round"/>
+    <path d="M150 820 q -3.6 -10.8 -8.1 -14.4 M150 820 q 0.9 -12.6 1.8 -18 M150 820 q 4.5 -9 9.9 -12.6" fill="none" stroke="#7fb85e" stroke-width="3" stroke-linecap="round"/> <path d="M120 660 q -2.8 -8.399999999999999 -6.3 -11.2 M120 660 q 0.7 -9.799999999999999 1.4 -14 M120 660 q 3.5 -7 7.699999999999999 -9.799999999999999" fill="none" stroke="#7fb85e" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(20 600)"><circle r="4.5" cx="-4" fill="#ffc2d6"/><circle r="4.5" cx="4" fill="#ffc2d6"/><circle r="4.5" cy="-4" fill="#ffc2d6"/><circle r="4.5" cy="4" fill="#ffc2d6"/><circle r="3" fill="#ffd166"/></g> <g transform="translate(372 680)"><circle r="4.5" cx="-4" fill="#ffffff"/><circle r="4.5" cx="4" fill="#ffffff"/><circle r="4.5" cy="-4" fill="#ffffff"/><circle r="4.5" cy="4" fill="#ffffff"/><circle r="3" fill="#ffd166"/></g> <g transform="translate(140 838)"><circle r="4.5" cx="-4" fill="#ffc2d6"/><circle r="4.5" cx="4" fill="#ffc2d6"/><circle r="4.5" cy="-4" fill="#ffc2d6"/><circle r="4.5" cy="4" fill="#ffc2d6"/><circle r="3" fill="#ffd166"/></g>
+  <g fill="#9fcd7c" opacity="0.6"><ellipse cx="60" cy="690" rx="22" ry="5"/><ellipse cx="300" cy="840" rx="30" ry="6"/><ellipse cx="370" cy="790" rx="16" ry="4"/></g>
+</svg>

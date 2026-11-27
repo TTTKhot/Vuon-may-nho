@@ -26,7 +26,31 @@ export const SOUND_SLOTS = {
   wave_3:       { synth: 'rise',    voice: true,  idea: 'Bắt đầu mưa rau: nhạc hype, "Lên luôn!"' },
   god_appear:   { synth: 'choir',   voice: true,  idea: 'Xà Lách Thần hiện ra: "Hallelujah", tiếng thánh ca' },
   god_miss:     { synth: 'boing',   voice: true,  idea: 'Trượt Xà Lách Thần: "Ơ...", "Toang", tiếng boing' },
-  ch1_win:      { synth: 'fanfare', voice: true,  idea: 'Thắng chặng: "Quá đỉnh", nhạc chiến thắng' }
+  ch1_win:      { synth: 'fanfare', voice: true,  idea: 'Thắng chặng: "Quá đỉnh", nhạc chiến thắng' },
+
+  // —— Chặng 2: Cà rốt 200IQ ——
+  ch2_intro:     { synth: 'fanfare', voice: true,  idea: 'Mở màn chặng 2: "Thử thách IQ", nhạc gameshow' },
+  carrot_pull:   { synth: 'pop',     voice: false, idea: 'Mỗi lần nhổ bằng sức: tiếng "hự", "ụm" ngắn < 0,3s' },
+  carrot_stuck:  { synth: 'boing',   voice: true,  idea: 'Đất khô, nhổ không lên: "Cứng quá", tiếng cạch cạch' },
+  worm_troll:    { synth: 'boing',   voice: true,  idea: 'Sâu kéo tụt cà rốt: tiếng cười "hehe", "ngu chưa", "bị lừa rồi"' },
+  cloud_slurp:   { synth: 'rise',    voice: false, idea: 'Mây hút đầy nước ở ao: "ực ực", tiếng uống nước' },
+  cloud_empty:   { synth: 'fart',    voice: true,  idea: 'Mây rỗng chỉ phì hơi: tiếng xì hơi, "hết nước rồi"' },
+  cloud_rain:    { synth: 'sparkle', voice: true,  idea: 'Mưa xuống đất: "Ào ào", tiếng mưa rào' },
+  sun_laugh:     { synth: 'alarm',   voice: true,  idea: 'Mặt trời làm khô đất: cười đểu, "Nóng quá trời"' },
+  sun_cover:     { synth: 'fanfare', voice: true,  idea: 'Lấy mây che mặt trời: "Hết nắng nha", "Tắt điện"' },
+  soil_dry:      { synth: 'fart',    voice: false, idea: 'Đất khô lại: tiếng nứt "rắc rắc"' },
+  bait_chili:    { synth: 'boom',    voice: true,  idea: 'Sâu ăn ớt bốc hỏa: "Cay quá", tiếng lửa phừng' },
+  bait_clock:    { synth: 'boing',   voice: true,  idea: 'Sâu ăn đồng hồ ngủ gật: "khò khò", tiếng ngáy' },
+  worm_wake:     { synth: 'alarm',   voice: true,  idea: 'Sâu tỉnh dậy: chuông báo thức, "Ơ kìa?"' },
+  bait_reject:   { synth: 'boing',   voice: false, idea: 'Sâu đang ăn, chê món mới: "ứ ừ", lắc đầu' },
+  worm_lured:    { synth: 'sparkle', voice: true,  idea: 'Sâu ăn Oreo/sữa chua: "măm măm", "ngon quá"' },
+  worm_return:   { synth: 'alarm',   voice: true,  idea: 'Sâu ăn xong quay lại: "Tôi đã trở lại", nhạc boss' },
+  leaf_reveal:   { synth: 'sparkle', voice: false, idea: 'Lật lá thấy sữa chua: "ố ồ", tiếng ting' },
+  climax_start:  { synth: 'rise',    voice: true,  idea: 'Bắt đầu nhổ thật: "Lên nào!", trống dồn' },
+  rhythm_hit:    { synth: 'pop',     voice: false, idea: 'Chạm đúng nhịp: tiếng trống "bụp", "tùng"' },
+  rhythm_miss:   { synth: 'boing',   voice: false, idea: 'Chạm trượt nhịp: tiếng "bịch", "oẳng"' },
+  carrot_launch: { synth: 'rise',    voice: true,  idea: 'Cà rốt bay vút lên: "Yeet", "Bay nè", tiếng tên lửa' },
+  ch2_win:       { synth: 'choir',   voice: true,  idea: 'Cà Rốt 200IQ đáp xuống: "Thiên tài", "IQ vô cực", thánh ca' }
 };
 
 export const SOUND_SLOT_DIR = 'assets/sounds/meme';

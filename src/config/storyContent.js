@@ -56,24 +56,33 @@ export const STORY_CONTENT = {
     },
 
     carrot200iq: {
-      title: '',
-      instruction: '',
+      // v2 — 5 khóa, không câu hướng dẫn; gợi ý bằng hình (phát sáng → bàn tay → tay mờ diễn mẫu)
+      chapterLabel: 'CHẶNG 2',
+      verb: 'NHỔ!',
       rewardName: 'Cà Rốt 200IQ',
-      hintButtonLabel: 'Gợi ý',
-      wormTaunts: [
-        'Hehe tap nữa đi, đất cứng ngắc à!',
-        'Chơi sức trâu không lại 200IQ đâu nha!',
-        'Tụt về 20% rồi kìa, nhìn quanh màn hình coi!'
-      ],
-      hints: [
-        'Đất cứng quá kìa, kiếm gì làm ướt mềm đất coi...',
-        'Con sâu nó thèm đồ ngọt lắm đó...',
-        'Sâu chui ra ăn rồi! Vuốt lên hoặc tap 3 cái vào củ cà rốt lẹ!'
-      ],
-      rainTriggeredLine: 'Ào ào! Đất mềm nhũn rồi!',
-      wormLuredLine: 'Á Oreo ngon quá! Con sâu bỏ chốt chạy mất tiêu rồi!',
-      pullReadyLine: 'Vuốt lên hoặc tap 3 cái nhổ bay nó!',
-      winLine: ''
+      // Câu thoại duy nhất của màn, hiện một lần khi sâu kéo tụt lần đầu (≤ 10 từ).
+      wormTaunt: 'Chơi sức trâu không lại 200IQ đâu!',
+      stamps: {
+        troll: 'HEHE!',
+        stuck: 'CỨNG!',
+        puff: 'PHÌ...',
+        slurp: 'ỰC ỰC!',
+        rain: 'ÀO!',
+        sunLaugh: 'KHÔ NÈ!',
+        dried: 'KHÔ RỒI!',
+        cover: 'CHE!',
+        chili: 'PHỪNG!',
+        clock: 'KHÒ...',
+        wake: 'DẬY!',
+        reject: 'Ứ!',
+        lured: 'MĂM!',
+        back: 'ĂN XONG!',
+        leaf: 'Ố!',
+        start: 'NHỔ!',
+        hit: ['BỤP!', 'ĐẸP!', 'CHUẨN!'],
+        miss: 'TRƯỢT!',
+        win: '200IQ!'
+      }
     },
 
     sneakyFarmer: {
