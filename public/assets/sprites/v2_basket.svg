@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 96" width="320" height="192">
+  <defs>
+    <linearGradient id="wicker" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f2c48d"/>
+      <stop offset="1" stop-color="#c98a4b"/>
+    </linearGradient>
+    <clipPath id="bodyClip">
+      <path d="M14 30 L146 30 L130 86 Q 80 94 30 86 Z"/>
+    </clipPath>
+  </defs>
+  <!-- inner back rim -->
+  <ellipse cx="80" cy="28" rx="70" ry="12" fill="#8a5a2b" stroke="#3d2326" stroke-width="6"/>
+  <!-- body -->
+  <path d="M14 30 L146 30 L130 86 Q 80 94 30 86 Z" fill="url(#wicker)" stroke="#3d2326" stroke-width="6" stroke-linejoin="round"/>
+  <g clip-path="url(#bodyClip)" stroke="#b07438" stroke-width="3" fill="none" opacity="0.85">
+    <path d="M10 46 Q 80 54 150 46"/>
+    <path d="M10 62 Q 80 70 150 62"/>
+    <path d="M10 78 Q 80 86 150 78"/>
+    <path d="M38 30 L44 92"/><path d="M62 30 L64 94"/><path d="M98 30 L96 94"/><path d="M122 30 L116 92"/>
+  </g>
+  <!-- front rim -->
+  <path d="M10 30 Q 80 46 150 30" fill="none" stroke="#3d2326" stroke-width="12" stroke-linecap="round"/>
+  <path d="M10 30 Q 80 46 150 30" fill="none" stroke="#ff8fab" stroke-width="6" stroke-linecap="round"/>
+  <!-- bow -->
+  <path d="M80 44 C 66 34, 56 44, 62 54 C 68 60, 76 52, 80 44 Z" fill="#ff6b9d" stroke="#3d2326" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M80 44 C 94 34, 104 44, 98 54 C 92 60, 84 52, 80 44 Z" fill="#ff6b9d" stroke="#3d2326" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="80" cy="45" r="5" fill="#ff0844" stroke="#3d2326" stroke-width="3"/>
+  <path d="M28 52 L32 80" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity="0.55"/>
+</svg>

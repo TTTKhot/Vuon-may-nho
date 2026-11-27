@@ -1,5 +1,10 @@
 # HANDOFF — Dự án Web Game Tỏ Tình: **Vườn Mây Nhỏ** (*Chiến Dịch Cua Nuôi Dê*)
 
+> **CẬP NHẬT 2026-11-28 — hướng v2 thay cho "Option B" bên dưới.**
+> - Luật hình ảnh/chữ/âm thanh/nhịp: `docs/STYLE_GUIDE.md` (ưu tiên hơn mục 2 của file này).
+> - Bản mẫu đã làm: màn Hứng rau (`src/scenes/act1/CatchVeggiesScene.js`) — sprite SVG `v2_*`, thẻ mở/kết chặng `src/ui/ChapterCard.js`, khe âm thanh meme `src/config/soundSlots.js` (file thả vào `public/assets/sounds/meme/`).
+> - Kế hoạch: tổng ≤ 15 phút; gộp Rình trộm + Cat Mario thành một chặng; các màn khác chưa chuyển sang v2.
+
 > Tài liệu bàn giao đầy đủ để AI hoặc developer tiếp theo có thể đọc 1 file duy nhất và làm tiếp ngay **Wave 3** (chèn ảnh/video/âm thanh cá nhân, nâng cấp sprite AI tùy chọn, QA trên điện thoại thật và deploy) mà không bị mất ngữ cảnh.
 
 ---

@@ -1,4 +1,12 @@
 import { ICONS } from '../ui/Icons.js';
+import {
+  SOUND_SLOTS,
+  SOUND_SLOT_DIR,
+  SOUND_SLOT_MAX_VARIANTS,
+  SOUND_SLOT_EXTENSIONS
+} from '../config/soundSlots.js';
+
+const BGM_DUCK_RATIO = 0.3;
 
 const BGM_IDS = new Set(['musicLofi', 'musicAct1', 'musicBoss']);
 
@@ -15,6 +23,13 @@ export class AudioManager {
     this.bgmAudioEl = null;
     this.bgmSynthTimer = null;
     this._lastTrollVariant = -1;
+    this.bgmBaseVolume = 0.32;
+
+    // Khe âm thanh meme (src/config/soundSlots.js)
+    this.slotFiles = new Map(); // tên khe -> [url, ...]
+    this.slotFallbacks = new Map(); // tên khe -> số lần phải dùng tiếng tổng hợp
+    this._slotLastIdx = new Map();
+    this.voiceEl = null;
 
     this.muteBtn = document.createElement('button');
     this.muteBtn.type = 'button';
@@ -25,6 +40,152 @@ export class AudioManager {
     this.hudLayer?.appendChild(this.muteBtn);
 
     this._probeFormats();
+    this.slotsReady = this._probeSlots();
+  }
+
+  async _probeSlots() {
+    const names = Object.keys(SOUND_SLOTS);
+    await Promise.all(names.map(async (name) => {
+      const files = [];
+      // Biến thể đánh số liên tiếp: name, name_2, name_3 ... dừng ở số đầu tiên bị thiếu.
+      for (let v = 1; v <= SOUND_SLOT_MAX_VARIANTS; v++) {
+        const base = v === 1 ? name : `${name}_${v}`;
+        let found = null;
+        for (const ext of SOUND_SLOT_EXTENSIONS) {
+          const url = `${SOUND_SLOT_DIR}/${base}.${ext}`;
+          if (await this._isAudioUrlValid(url)) {
+            found = url;
+            break;
+          }
+        }
+        if (!found) break;
+        files.push(found);
+      }
+      this.slotFiles.set(name, files);
+    }));
+    const missing = names.filter((n) => (this.slotFiles.get(n) || []).length === 0);
+    if (missing.length > 0) {
+      console.info(
+        `[Audio] ${missing.length}/${names.length} khe âm thanh chưa có file, đang dùng tiếng tổng hợp: ${missing.join(', ')}`
+      );
+    }
+  }
+
+  /**
+   * Phát một khe âm thanh meme. Có file thật thì phát file (xoay vòng biến thể),
+   * chưa có hoặc trình duyệt chặn thì phát tiếng tổng hợp và đếm lại.
+   */
+  playSlot(name, { volume = 0.9 } = {}) {
+    const slot = SOUND_SLOTS[name];
+    if (!slot) {
+      console.warn(`[Audio] Khe âm thanh không tồn tại: ${name}`);
+      return;
+    }
+    if (this.muted) return;
+    this.unlock();
+
+    const files = this.slotFiles.get(name) || [];
+    if (files.length === 0) {
+      this._countSlotFallback(name, 'chưa có file');
+      this._playSynthPreset(slot.synth, volume);
+      return;
+    }
+
+    let idx = Math.floor(Math.random() * files.length);
+    if (files.length > 1 && idx === this._slotLastIdx.get(name)) {
+      idx = (idx + 1) % files.length;
+    }
+    this._slotLastIdx.set(name, idx);
+
+    const el = new Audio(files[idx]);
+    el.volume = Math.max(0, Math.min(1, volume));
+
+    let release = () => {};
+    if (slot.voice) {
+      if (this.voiceEl) this.voiceEl.pause();
+      this.voiceEl = el;
+      this._duckBgm(true);
+      release = () => {
+        if (this.voiceEl === el) {
+          this.voiceEl = null;
+          this._duckBgm(false);
+        }
+      };
+      el.addEventListener('ended', release);
+      el.addEventListener('pause', release);
+      el.addEventListener('error', release);
+    }
+
+    el.play().catch((err) => {
+      release();
+      this._countSlotFallback(name, err?.name || 'play() bị từ chối');
+      this._playSynthPreset(slot.synth, volume);
+    });
+  }
+
+  _countSlotFallback(name, reason) {
+    const prev = this.slotFallbacks.get(name) || 0;
+    this.slotFallbacks.set(name, prev + 1);
+    if (prev === 0 && reason !== 'chưa có file') {
+      console.warn(`[Audio] khe ${name}: không phát được file (${reason}), dùng tiếng tổng hợp`);
+    }
+  }
+
+  /** Báo cáo khe nào có file, khe nào đang phải dùng tiếng tạm (dùng trong DevTools / console). */
+  getSlotReport() {
+    return Object.keys(SOUND_SLOTS).map((name) => ({
+      slot: name,
+      files: (this.slotFiles.get(name) || []).length,
+      synthFallbacks: this.slotFallbacks.get(name) || 0,
+      idea: SOUND_SLOTS[name].idea
+    }));
+  }
+
+  _duckBgm(on) {
+    if (!this.bgmAudioEl) return;
+    try {
+      this.bgmAudioEl.volume = on ? this.bgmBaseVolume * BGM_DUCK_RATIO : this.bgmBaseVolume;
+    } catch (err) {
+      console.warn('[Audio] không chỉnh được âm lượng nhạc nền:', err);
+    }
+  }
+
+  _playSynthPreset(preset, volume = 0.8) {
+    const v = 0.14 * Math.min(1, volume);
+    switch (preset) {
+      case 'pop':
+        this._tone(620, 'sine', 0.07, v, 1040);
+        break;
+      case 'sparkle':
+        [988, 1319, 1760].forEach((f, i) => setTimeout(() => this._tone(f, 'sine', 0.12, v * 0.8), i * 55));
+        break;
+      case 'fart':
+        this._tone(140, 'sawtooth', 0.22, v * 1.1, 70);
+        setTimeout(() => this._tone(110, 'sawtooth', 0.18, v, 55), 150);
+        break;
+      case 'fanfare':
+        [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => this._tone(f, 'triangle', 0.2, v), i * 85));
+        break;
+      case 'alarm':
+        [0, 1, 2].forEach((i) => setTimeout(() => this._tone(880, 'square', 0.09, v * 0.6, 660), i * 140));
+        break;
+      case 'rise':
+        this._tone(300, 'triangle', 0.45, v, 1200);
+        break;
+      case 'choir':
+        [523, 659, 784, 1046].forEach((f) => this._tone(f, 'sine', 1.1, v * 0.45));
+        break;
+      case 'boom':
+        this._tone(160, 'sawtooth', 0.35, v * 1.2, 40);
+        this._tone(90, 'square', 0.4, v * 0.8, 30);
+        break;
+      case 'boing':
+        this._tone(420, 'sine', 0.18, v, 140);
+        setTimeout(() => this._tone(160, 'sine', 0.22, v, 320), 170);
+        break;
+      default:
+        this._tone(520, 'sine', 0.1, v);
+    }
   }
 
   async _probeFormats() {
@@ -132,7 +293,8 @@ export class AudioManager {
     if (el && (mode === 'mp3' || mode === 'wav')) {
       try {
         el.currentTime = 0;
-        el.volume = bgmId === 'musicBoss' ? 0.36 : 0.32;
+        this.bgmBaseVolume = bgmId === 'musicBoss' ? 0.36 : 0.32;
+        el.volume = this.voiceEl ? this.bgmBaseVolume * BGM_DUCK_RATIO : this.bgmBaseVolume;
         this.bgmAudioEl = el;
         el.play().catch(() => this._startSynthBgm(bgmId));
         return;

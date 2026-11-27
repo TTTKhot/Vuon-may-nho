@@ -31,14 +31,48 @@ export const SCENE_KEYS = {
 
 export const BALANCE = {
   catchVeggies: {
-    targetScore: 22,
+    // 30 ô năng lượng = 30 ngày. Đầy 30 ô thì Xà Lách Thần rơi xuống.
+    cells: 36,
     comboAchievementTarget: 10,
-    spawnInterval: 0.98,
-    trapPenalty: 2,
-    snackBonus: 3,
-    normalValue: 1,
-    playerY: 710,
-    dragZoneMinY: 500
+    // Điểm từng món (âm = trừ ô). Nhãn +3/-5 hiện ngay trên vật để người chơi biết trước.
+    values: {
+      lettuce: 1, carrot: 1, heart: 1,
+      oreo: 3, yogurt: 2,
+      chili: -2, clock: -3, meme: -2, bomb: -5
+    },
+    // Tỉ lệ xuất hiện các món xấu (bom -5 hiếm hơn)
+    badWeights: { chili: 5, clock: 4, bomb: 3 },
+    playerY: 712, // Cua chỉ chạy trái-phải trên đường này
+    itemSize: 64,
+    snackSize: 68,
+    sizeJitter: [0.85, 1.2], // mỗi món to/nhỏ ngẫu nhiên trong khoảng này
+    speedJitter: [0.85, 1.2], // và nhanh/chậm ngẫu nhiên
+    fastDropChance: 0.12, // từ đợt 2: món "rơi vèo" nhanh x1.6, có vệt gió
+    basketMilestone: 5, // cứ 5 ô thì rổ chất thêm một tầng rau
+    wavePauseSeconds: 2.2,
+    // Ba đợt, chuyển đợt khi số ô đạt `until`. Trong mỗi đợt tốc độ tăng dần tới
+    // speedRamp (x1.3) và nhịp rơi dày dần tới spawnRamp (x0.75) khi gần hết đợt.
+    speedRamp: 1.5,
+    spawnRamp: 0.75,
+    waves: [
+      { until: 8, spawnInterval: 1.5, speed: [82, 100], trapChance: 0.1, snackChance: 0.08, trajectories: ['leaf'] },
+      { until: 19, spawnInterval: 1.3, speed: [96, 118], trapChance: 0.28, snackChance: 0.1, trajectories: ['zigzag', 'spiral', 'leaf', 'wave'] },
+      { until: 30, spawnInterval: 0.92, speed: [112, 136], trapChance: 0.35, snackChance: 0.12, trajectories: ['zigzag', 'spiral', 'leaf', 'wave'] }
+    ],
+    // Mưa bom: bom rơi thành hàng, chừa một khe an toàn để né. Né sạch được thưởng.
+    bombRains: [
+      { atScore: 14, rows: 7, rowInterval: 1.05, speed: 165 },
+      { atScore: 24, rows: 9, rowInterval: 0.9, speed: 185 }
+    ],
+    bombRainLanes: 7,
+    bombRainGapLanes: 2, // khe an toàn rộng 3 làn
+    bombRainValue: -3, // bom mưa nhỏ, chỉ trừ 2 (bom thường -5)
+    bombRainSize: 52,
+    hurtIFrames: 0.5, // sau khi dính bẫy: 0,7s miễn thương để không bị trừ dồn
+    bombRainWarn: 1.2,
+    bombRainBonus: 3,
+    godFallSpeed: 62,
+    godSize: 104
   },
   carrot200iq: {
     hintDelaySeconds: 14,

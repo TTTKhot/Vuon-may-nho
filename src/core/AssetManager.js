@@ -30,8 +30,25 @@ const SPRITE_PATHS = {
   gun_full: 'assets/sprites/gun_full.png',
   tool_tweezers: 'assets/sprites/tool_tweezers.png',
   tool_swab: 'assets/sprites/tool_swab.png',
-  tool_bandaid: 'assets/sprites/tool_bandaid.png'
+  tool_bandaid: 'assets/sprites/tool_bandaid.png',
+
+  // v2 — bộ sticker chibi đồng bộ với crab_idle (xem docs/STYLE_GUIDE.md)
+  v2_lettuce: 'assets/sprites/v2_lettuce.svg',
+  v2_lettuce_god: 'assets/sprites/v2_lettuce_god.svg',
+  v2_carrot: 'assets/sprites/v2_carrot.svg',
+  v2_oreo: 'assets/sprites/v2_oreo.svg',
+  v2_yogurt: 'assets/sprites/v2_yogurt.svg',
+  v2_bomb: 'assets/sprites/v2_bomb.svg',
+  v2_chili: 'assets/sprites/v2_chili.svg',
+  v2_clock: 'assets/sprites/v2_clock.svg',
+  v2_heart: 'assets/sprites/v2_heart.svg',
+  v2_basket: 'assets/sprites/v2_basket.svg',
+  v2_basket_back: 'assets/sprites/v2_basket_back.svg',
+  v2_basket_front: 'assets/sprites/v2_basket_front.svg'
 };
+
+// SVG được vẽ ra canvas một lần ở độ phân giải này (cạnh dài, px) để drawImage mỗi khung hình nhẹ và nét.
+const SVG_RASTER_SIZE = 256;
 
 const PLACEHOLDER_STYLE = {
   crab_idle: { bg: '#ff9ebb', accent: '#ff477e', emoji: '🦀', label: 'Cua' },
@@ -64,6 +81,7 @@ export class AssetManager {
     this.images = new Map();
     this.backgrounds = new Map();
     this.placeholders = new Map();
+    this.missingSprites = [];
     this.manifest = { memes: [], memories: [], easterEgg: {}, endingPhoto: '' };
     this.verifiedMemes = [];
     this.verifiedMemories = [];
@@ -228,17 +246,38 @@ export class AssetManager {
     const entries = Object.entries(SPRITE_PATHS);
     await Promise.all(entries.map(async ([key, src]) => {
       const exists = await this._headAssetValid(src, ['image/']);
-      if (!exists) return;
+      if (!exists) {
+        this.missingSprites.push(key);
+        return;
+      }
       await new Promise((resolve) => {
         const img = new Image();
         img.onload = () => {
-          this.images.set(key, img);
+          this.images.set(key, src.endsWith('.svg') ? this._rasterizeSvg(img, src) : img);
           resolve();
         };
-        img.onerror = () => resolve();
+        img.onerror = () => {
+          this.missingSprites.push(key);
+          resolve();
+        };
         img.src = src;
       });
     }));
+    if (this.missingSprites.length > 0) {
+      console.warn(`[Assets] ${this.missingSprites.length} sprite không tải được, đang dùng hình tạm:`, this.missingSprites);
+    }
+  }
+
+  _rasterizeSvg(img, src) {
+    const ratio = (img.naturalWidth || 1) / (img.naturalHeight || 1);
+    const w = ratio >= 1 ? SVG_RASTER_SIZE : Math.round(SVG_RASTER_SIZE * ratio);
+    const h = ratio >= 1 ? Math.round(SVG_RASTER_SIZE / ratio) : SVG_RASTER_SIZE;
+    const canvas = document.createElement('canvas');
+    canvas.width = w;
+    canvas.height = h;
+    canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+    canvas.src = src; // để DOM <img> (getImageSrc) vẫn dùng được file gốc
+    return canvas;
   }
 
   async _verifyPersonalMedia() {

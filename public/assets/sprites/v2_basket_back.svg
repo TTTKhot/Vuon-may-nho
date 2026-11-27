@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 96" width="320" height="192">
+  <!-- Lớp sau của rổ (lòng rổ). Vẽ trước, rồi đến rau chất trong rổ, rồi v2_basket_front.svg -->
+  <ellipse cx="80" cy="28" rx="70" ry="12" fill="#8a5a2b" stroke="#3d2326" stroke-width="6"/>
+  <ellipse cx="80" cy="30" rx="60" ry="7" fill="#6e4421"/>
+</svg>

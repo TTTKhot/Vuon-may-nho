@@ -34,6 +34,7 @@ export class SceneManager {
     this.app.ui?.memePopup?.hide?.();
     this.app.ui?.coach?.hideGesture?.();
     this.app.ui?.coach?.hideBasket?.();
+    this.app.ui?.chapterCard?.hide?.();
   }
 
   async goTo(sceneKey, params = {}) {

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="256" height="256">
+  <defs>
+    <radialGradient id="ball" cx="38%" cy="35%" r="70%">
+      <stop offset="0" stop-color="#6b6175"/>
+      <stop offset="0.5" stop-color="#433a4d"/>
+      <stop offset="1" stop-color="#2a2333"/>
+    </radialGradient>
+  </defs>
+  <!-- fuse -->
+  <path d="M78 34 Q 88 14 104 18" fill="none" stroke="#3d2326" stroke-width="10" stroke-linecap="round"/>
+  <path d="M78 34 Q 88 14 104 18" fill="none" stroke="#c9a27a" stroke-width="4.5" stroke-linecap="round"/>
+  <!-- spark -->
+  <path d="M106 4 L109 13 L118 11 L111 18 L118 25 L108 23 L104 31 L102 22 L93 22 L100 16 Z" fill="#ffd166" stroke="#3d2326" stroke-width="3.5" stroke-linejoin="round"/>
+  <circle cx="105" cy="17" r="3" fill="#ff6b3d"/>
+  <!-- cap -->
+  <rect x="62" y="28" width="22" height="16" rx="4" transform="rotate(25 73 36)" fill="#7a7086" stroke="#3d2326" stroke-width="5"/>
+  <!-- ball -->
+  <circle cx="60" cy="74" r="44" fill="url(#ball)" stroke="#3d2326" stroke-width="6"/>
+  <ellipse cx="40" cy="52" rx="12" ry="6" fill="#ffffff" opacity="0.45" transform="rotate(-35 40 52)"/>
+  <!-- smug face -->
+  <path d="M36 66 L52 71" stroke="#ff8a8a" stroke-width="4" stroke-linecap="round"/>
+  <path d="M84 66 L68 71" stroke="#ff8a8a" stroke-width="4" stroke-linecap="round"/>
+  <ellipse cx="46" cy="79" rx="5.2" ry="4.4" fill="#ffffff"/>
+  <ellipse cx="74" cy="79" rx="5.2" ry="4.4" fill="#ffffff"/>
+  <circle cx="47.5" cy="80" r="2.6" fill="#2a2333"/>
+  <circle cx="75.5" cy="80" r="2.6" fill="#2a2333"/>
+  <path d="M50 94 Q 62 102 74 92" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M70 93 L76 90" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round"/>
+</svg>

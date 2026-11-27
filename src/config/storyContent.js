@@ -11,6 +11,14 @@ export const STORY_CONTENT = {
     petNames: ['Hồng Anh', 'Bò', 'Anh yêu', 'cục cưng', 'em bé']
   },
 
+  // Bản đồ hành trình hiện ở thẻ mở/kết mỗi chặng. Chặng chưa tới hiện dấu "?".
+  journey: [
+    { id: 'catch', sprite: 'v2_lettuce' },
+    { id: 'carrot', sprite: 'v2_carrot' },
+    { id: 'trek', sprite: 'veggie_broccoli' },
+    { id: 'goat', sprite: 'goat_lazy' }
+  ],
+
   startScreen: {
     crabTease: 'Dê lười dậy đi! Em đi kiếm cỏ cho ăn nè 🥬',
     goatReply: 'Khò... nhớ kiếm thêm Oreo với sữa chua nha cục cưng 🐐'
@@ -18,6 +26,19 @@ export const STORY_CONTENT = {
 
   act1: {
     catchVeggies: {
+      // v2 — ít chữ: động từ + tiếng meme (src/config/soundSlots.js)
+      chapterLabel: 'CHẶNG 1',
+      verb: 'HỨNG!',
+      stamps: {
+        wave2: 'LOẠN!',
+        wave3: 'MƯA RAU!',
+        combo: 'ĐỈNH!',
+        bad: ['Á!', 'BỤP!', 'ỦA?'],
+        bomb: 'BÙM!',
+        bombRain: 'MƯA BOM!',
+        rainClear: 'NÉ ĐẸP!',
+        godMiss: 'ƠƠ...'
+      },
       title: '',
       instruction: 'Kéo để hứng',
       rewardName: 'Xà Lách Thần',
