@@ -23,7 +23,7 @@ Start → **Hứng rau** (xong v2) → **Cà rốt 200IQ** (v2, chưa người t
 Yêu cầu người dùng đã nêu và đã làm: đồ to, **giỏ chỉ trái-phải**, kích thước/tốc độ ngẫu nhiên, nhanh dần trong đợt, món "rơi vèo", 2 trận mưa bom phải né, điểm riêng từng món có nhãn trên vật (+3 Oreo, +2 sữa chua, -2 ớt, -3 đồng hồ, -5 bom), rổ chất rau theo mốc 5 ô, thanh 30+ ô xịn (màu hồng→đỏ→vàng, ô sáng lần lượt, số đếm, mốc kim cương).
 Đo bằng bot né có trễ phản xạ (cấu hình trước khi người dùng chỉnh): 61–69s/ván `[lạc quan]`; người thật: chưa đo.
 
-## 4b. Màn Cà rốt 200IQ — v2 (chưa commit, chưa người thật chơi)
+## 4b. Màn Cà rốt 200IQ — v2 (commit `8d5c826`, chưa người thật chơi)
 `src/scenes/act1/Carrot200IQScene.js`, số ở `BALANCE.carrot200iq` (chỉ **thêm** khóa mới; số cũ giữ nguyên, `cloudsTapsNeeded` không còn dùng).
 Người dùng chọn "Mức 1 – đủ 5 khóa" vì bản cũ quá dễ/ngắn. Nhổ được khi **đất còn ướt VÀ sâu không canh** (đang ăn/ngủ):
 1. Cú lừa: nhổ bằng sức → thanh lên ~88% thì sâu kéo tụt về 20% (`HEHE!` + 1 câu thoại duy nhất lần đầu).
@@ -48,4 +48,4 @@ Khe âm thanh mới: 22 khe `ch2_*`, `carrot_*`, `worm_*`, `cloud_*`, `sun_*`, `
 - `npm.cmd run dev` → `http://localhost:5173/?dev=1&scene=catchVeggies` (`?dev=1` hiện menu nhảy màn và gắn `window.__app`).
 - Pane trình duyệt của app bị ẩn thì `requestAnimationFrame` đứng: mô phỏng bằng `__app.engine.update(1/60)` trong vòng lặp + bot đặt `scene.crab.targetX`.
 - Cổng 5173 bận (phiên khác) → `.claude/launch.json` có `game-dev-2` chạy cổng 5174.
-- Build: `npm.cmd run build`. Commit gần nhất: `26aec45` (baseline `0b462aa`).
+- Build: `npm.cmd run build`. Cà rốt v2: `8d5c826`; Hứng rau v2: `26aec45`; baseline `0b462aa`.
