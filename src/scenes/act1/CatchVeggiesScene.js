@@ -165,6 +165,7 @@ export class CatchVeggiesScene {
     };
 
     this._vignette = this._buildVignette();
+    this._backdrop = this._buildBackdrop();
     this.content = this.app.content.act1.catchVeggies;
 
     this.app.audio?.playBgm?.('musicAct1');
@@ -823,7 +824,8 @@ export class CatchVeggiesScene {
   // ───────────────────────── render ─────────────────────────
 
   render(ctx) {
-    this.app.assets.drawBackground(ctx, 'bg_garden', this.time, W, H);
+    if (this._backdrop) ctx.drawImage(this._backdrop, 0, 0, W, H);
+    else this.app.assets.drawBackground(ctx, 'bg_catch', this.time, W, H);
     ctx.drawImage(this._vignette, 0, 0, W, H);
     this._renderPetals(ctx);
 
@@ -850,6 +852,25 @@ export class CatchVeggiesScene {
       ctx.fillStyle = g;
       ctx.fillRect(0, 0, W, H);
     }
+  }
+
+  // Nền SVG chặng 1 (dải vườn mây trên cao → rau rơi xuống sân cỏ), vẽ một lần theo DPR cho nét.
+  // Thiếu file → null, render lùi về nền gradient của AssetManager (và ghi log).
+  _buildBackdrop() {
+    const assets = this.app.assets;
+    if (assets.missingSprites?.includes('v2_bg_catch')) {
+      console.warn('[CatchVeggies] thiếu v2_bg_catch.svg, dùng nền gradient dự phòng');
+      return null;
+    }
+    const dpr = this.app.engine?.dpr || 1;
+    const cv = document.createElement('canvas');
+    cv.width = Math.round(W * dpr);
+    cv.height = Math.round(H * dpr);
+    const c = cv.getContext('2d');
+    c.scale(dpr, dpr);
+    c.imageSmoothingQuality = 'high';
+    c.drawImage(assets.getImage('v2_bg_catch'), 0, 0, W, H);
+    return cv;
   }
 
   _buildVignette() {
@@ -1372,13 +1393,11 @@ export class CatchVeggiesScene {
 
   exit() {
     this.app.ui?.coach?.hideGesture?.();
-    this.app.ui?.coach?.hideBasket?.();
     this.app.ui?.chapterCard?.hide?.();
     for (const unsub of this.unsubs) unsub?.();
     this.unsubs = [];
     for (const id of this.timers) clearTimeout(id);
     this.timers = [];
-    this.app.ui?.dialog?.hide?.();
     this.app.ui?.memePopup?.hide?.();
     if (this.app.uiLayer) this.app.uiLayer.innerHTML = '';
   }

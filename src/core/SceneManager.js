@@ -30,10 +30,8 @@ export class SceneManager {
   }
 
   _clearActiveUi() {
-    this.app.ui?.dialog?.hide?.();
     this.app.ui?.memePopup?.hide?.();
     this.app.ui?.coach?.hideGesture?.();
-    this.app.ui?.coach?.hideBasket?.();
     this.app.ui?.chapterCard?.hide?.();
   }
 

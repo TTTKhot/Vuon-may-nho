@@ -1,6 +1,4 @@
 import './styles/base.css';
-import './styles/storybook.css';
-import './styles/ending.css';
 import './styles/chapter.css';
 
 import { SCENE_KEYS } from './config/gameConfig.js';
@@ -16,10 +14,8 @@ import { AchievementManager } from './core/AchievementManager.js';
 import { ParticleSystem } from './core/ParticleSystem.js';
 import { DevTools } from './core/DevTools.js';
 
-import { DialogBox } from './ui/DialogBox.js';
 import { MemePopup } from './ui/MemePopup.js';
 import { AchievementModal } from './ui/AchievementModal.js';
-import { EasterEggModal } from './ui/EasterEggModal.js';
 import { VisualCoach } from './ui/VisualCoach.js';
 import { ChapterCard } from './ui/ChapterCard.js';
 
@@ -66,18 +62,14 @@ async function bootstrap() {
   app.shake = (intensity, duration) => engine.shake(intensity, duration);
   app.flash = (color, duration) => engine.flash(color, duration);
 
-  const dialog = new DialogBox({ hudLayer, assets });
   const memePopup = new MemePopup({ hudLayer, assets, engine });
   const achievementsModal = new AchievementModal({ hudLayer, achievements });
-  const easterEggModal = new EasterEggModal({ hudLayer, assets, audio, content: STORY_CONTENT });
   const coach = new VisualCoach({ hudLayer, assets });
   const chapterCard = new ChapterCard({ hudLayer, assets, journey: STORY_CONTENT.journey });
 
   app.ui = {
-    dialog,
     memePopup,
     achievementsModal,
-    easterEggModal,
     coach,
     chapterCard
   };

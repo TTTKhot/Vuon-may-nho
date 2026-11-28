@@ -5,12 +5,14 @@
 >
 > 💡 **Quy ước Nội Dung Mặc Định (Default-First Copy):** Toàn bộ câu thoại, câu cà khịa, đạn chữ troll, dòng tâm sự và khung thư trong tài liệu này là **bản mặc định ban đầu** để team code chạy thông suốt không cần chờ User đọc trước. Tất cả văn bản này phải được tách tập trung vào `src/config/storyContent.js` để Orchestrator có thể **đề xuất thêm ý tưởng và hỏi User chốt riêng từng chủ đề ngắn** khi triển khai thực tế.
 
+> ⚠️ **Quy tắc gọi tên (2026-11-28, thắng mọi câu trong file này):** người làm là **Ma Kết**, bạn gái là **Cự Giải**; nhân vật trong game chỉ là **Cua** và **Dê**. Trong game **không gọi tên người thật** ở đâu cả (biệt danh "Bò" thì được). Giấy chứng nhận cuối game ghi `Cua · Cự Giải` / `Dê · Ma Kết`. Các câu gọi thân mật cũ dưới đây chỉ còn là lịch sử ý tưởng. Xem `docs/STYLE_GUIDE.md` mục 3b.
+
 ---
 
 ## 1. Tổng Quan & Bối Cảnh Dự Án
 
 - **Mục đích:** Mini-game web mobile-first làm món quà bất ngờ để bạn gái chơi **ngay trước khi tỏ tình**.
-- **Người chơi mục tiêu:** **Hồng Anh** — biệt danh **Bò** (thích ăn nhiều rau → động từ: *"ăn cỏ"*), hay được gọi thân mật là **Anh yêu**, **cục cưng**, **em bé**. Cung **Cự Giải (🦀)**. Là gamer, rất giỏi game tap-tap, thích sự hài hước kỳ quặc/bựa/meme và mấy đồ ăn khoái khẩu như **Oreo**, **Sữa chua**.
+- **Người chơi mục tiêu:** **Cự Giải** — biệt danh **Bò** (thích ăn nhiều rau → động từ: *"ăn cỏ"*), hay được gọi thân mật là **Anh yêu**, **cục cưng**, **em bé**. Cung **Cự Giải (🦀)**. Là gamer, rất giỏi game tap-tap, thích sự hài hước kỳ quặc/bựa/meme và mấy đồ ăn khoái khẩu như **Oreo**, **Sữa chua**.
 - **Nhân vật đồng hành (Tác giả):** Cung **Ma Kết (🐐)** — trong game hóa thân thành **Chú Dê lười biếng nhưng yêu thương**.
 - **Tone & Nhịp cảm xúc (Quan trọng):**
   - **KHÔNG** sến súa kiểu cũ, **KHÔNG** cố gồng làm game buồn hay sướt mướt.
@@ -226,8 +228,8 @@ Phong cách tương tác chạm/kéo trực tiếp giống các game **Bác Sĩ 
   - **Chạm lần 1:** Nắp phong bì mở ra, tờ thư nhô lên một nửa.
   - **Chạm lần 2:** Tờ thư rút hẳn ra mở toàn màn hình, cuộn đọc mượt mà.
 - **Nội dung thư (Template sẵn để bạn tự chỉnh lại chữ cho đúng giọng mình):**
-  - Mở đầu bựa nhẹ (nhắc chuyện Hồng Anh vừa vất vả cho Dê ăn cỏ, nhặt đồ Dê ị ra để đi đánh Boss).
-  - Đoạn giữa tâm sự thật lòng, gọi thân mật **Hồng Anh / Anh yêu / cục cưng / em bé**.
+  - Mở đầu bựa nhẹ (nhắc chuyện Cự Giải vừa vất vả cho Dê ăn cỏ, nhặt đồ Dê ị ra để đi đánh Boss).
+  - Đoạn giữa tâm sự thật lòng, gọi thân mật (bỏ — xem quy tắc gọi tên ở STYLE_GUIDE mục 3b).
   - Cuối thư là lời **Tỏ Tình chính thức** kèm hộp chọn tương tác:
     - Nút **[ Đồng ý làm người yêu anh nha ❤️ ]** → Bắn pháo hoa toàn màn hình + hiện thẻ chứng nhận *"Chính thức nhận nuôi con Dê Ma Kết!"* + ảnh kỷ niệm đẹp nhất.
     - Nút **[ Chê 😒 ]** → Mỗi lần bấm vào nút sẽ **nhảy chạy trốn sang chỗ khác + thu nhỏ dần + đổi chữ troll** (*"Ủa bấm nhầm hả?"*, *"Thử lại coi cục cưng"*, *"Nút này bị liệt rồi"*) cho tới khi biến mất!

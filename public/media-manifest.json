@@ -77,12 +77,6 @@
       "focus": 0.65
     }
   ],
-  "easterEgg": {
-    "title": "Kho Tàng Bí Mật Của Dê & Cua 🤫",
-    "description": "Chỗ này dành riêng cho Hồng Anh coi lại mấy pha dìm hàng!",
-    "featuredVideo": "assets/personal/memories/secret_clip.mp4"
-  },
-  "endingPhoto": "assets/personal/memories/couple_best.jpg",
   "letterVideo": {
     "src": "assets/personal/memories/letter.mp4",
     "poster": "assets/personal/memories/letter_poster.jpg"

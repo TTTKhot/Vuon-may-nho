@@ -1,12 +1,3 @@
-const BACKGROUND_PATHS = {
-  bg_start: ['assets/backgrounds/bg_start.jpg', 'assets/backgrounds/bg_start.png'],
-  bg_garden: ['assets/backgrounds/bg_garden.jpg', 'assets/backgrounds/bg_garden.png'],
-  bg_farm: ['assets/backgrounds/bg_farm.jpg', 'assets/backgrounds/bg_farm.png'],
-  bg_boss: ['assets/backgrounds/bg_boss.jpg', 'assets/backgrounds/bg_boss.png'],
-  bg_clinic: ['assets/backgrounds/bg_clinic.jpg', 'assets/backgrounds/bg_clinic.png'],
-  bg_ending: ['assets/backgrounds/bg_ending.jpg', 'assets/backgrounds/bg_ending.png']
-};
-
 // Boss v2: tranh vẽ bằng AI rồi tách nền bằng tools/boss-cutout.html (xem public/assets/AI_ART_PROMPTS.md).
 // Chưa có file nào thì màn Boss tự vẽ trái tim bằng canvas (không hiện hình giữ chỗ).
 // Cắt ảnh meme phủ kín khung w×h, giữ điểm canh mặt theo chiều dọc (focus 0..1 trong manifest)
@@ -43,21 +34,11 @@ const SPRITE_PATHS = {
   goat_lazy: 'assets/sprites/v2_goat_lazy.svg',
   goat_eat: 'assets/sprites/v2_goat_eat.svg',
   goat_strain: 'assets/sprites/v2_goat_strain.svg',
-  veggie_lettuce: 'assets/sprites/veggie_lettuce.png',
-  veggie_carrot: 'assets/sprites/veggie_carrot.png',
-  veggie_broccoli: 'assets/sprites/veggie_broccoli.png',
-  worm_troll: 'assets/sprites/worm_troll.png',
-  snack_oreo: 'assets/sprites/snack_oreo.png',
-  snack_yogurt: 'assets/sprites/snack_yogurt.png',
-  trap_bomb: 'assets/sprites/trap_bomb.png',
   // Súng Tình Yêu vẽ lại bằng SVG (v2, chặng 4) — giữ tên khóa để màn Boss tự đổi theo
   gun_body: 'assets/sprites/v2_gun_body.svg',
   gun_barrel: 'assets/sprites/v2_gun_barrel.svg',
   gun_core: 'assets/sprites/v2_gun_core.svg',
   gun_full: 'assets/sprites/v2_gun_full.svg',
-  tool_tweezers: 'assets/sprites/tool_tweezers.png',
-  tool_swab: 'assets/sprites/tool_swab.png',
-  tool_bandaid: 'assets/sprites/tool_bandaid.png',
 
   // v2 — bộ sticker chibi đồng bộ với crab_idle (xem docs/STYLE_GUIDE.md)
   v2_lettuce: 'assets/sprites/v2_lettuce.svg',
@@ -93,6 +74,8 @@ const SPRITE_PATHS = {
   v2_oreo_plain: 'assets/sprites/v2_oreo_plain.svg',
   v2_yogurt_plain: 'assets/sprites/v2_yogurt_plain.svg',
   v2_bg_carrot: 'assets/sprites/v2_bg_carrot.svg', // nền chặng 2 (390×844)
+  v2_bg_start: 'assets/sprites/v2_bg_start.svg', // nền mở đầu: sân nhà Dê + vườn mây
+  v2_bg_catch: 'assets/sprites/v2_bg_catch.svg', // nền chặng 1: rau rơi từ dải vườn mây
   // chặng 3 — Rình đêm (sân khấu giấy cắt + đèn pin)
   // Dê Trộm: nhân vật phản diện chặng 3, KHÁC Dê của Cua (lông xám tím, mặt nạ đen, khăn đỏ)
   v2_thief_run: 'assets/sprites/v2_thief_run.svg',
@@ -136,6 +119,8 @@ const SVG_RASTER_SIZE_BY_KEY = {
   v2_leaf: 320,
   v2_tray: 448,
   v2_bg_carrot: 1700, // vẽ tràn màn, DPR tối đa 2 → 844×2
+  v2_bg_start: 1700,
+  v2_bg_catch: 1700,
   goat_lazy: 384,
   goat_eat: 384,
   goat_strain: 384,
@@ -163,133 +148,29 @@ const SVG_RASTER_SIZE_BY_KEY = {
   v2_bg_goatpen: 1700
 };
 
-const PLACEHOLDER_STYLE = {
-  crab_idle: { bg: '#ff9ebb', accent: '#ff477e', emoji: '🦀', label: 'Cua' },
-  crab_happy: { bg: '#ffb3c6', accent: '#ff0844', emoji: '🥰', label: 'Cua Vui' },
-  crab_hurt: { bg: '#ffc2d1', accent: '#9b5de5', emoji: '😵', label: 'Cua Choáng' },
-  crab_hide: { bg: '#a7e8bd', accent: '#2b9348', emoji: '🌿', label: 'Cua Núp' },
-  goat_lazy: { bg: '#f5ebe0', accent: '#8d6e63', emoji: '🐐', label: 'Dê Lười' },
-  goat_eat: { bg: '#ffe5d9', accent: '#ff6b9d', emoji: '😋', label: 'Dê Nhai' },
-  goat_strain: { bg: '#ffb5a7', accent: '#ff0844', emoji: '😖', label: 'Dê Rặn' },
-  veggie_lettuce: { bg: '#d8f3dc', accent: '#2d6a4f', emoji: '🥬', label: 'Xà Lách' },
-  veggie_carrot: { bg: '#ffd6a5', accent: '#f77f00', emoji: '🥕', label: 'Cà Rốt' },
-  veggie_broccoli: { bg: '#caffbf', accent: '#38b000', emoji: '🥦', label: 'Bông Cải' },
-  worm_troll: { bg: '#ffccd5', accent: '#c9184a', emoji: '🪱', label: 'Sâu Bựa' },
-  snack_oreo: { bg: '#e2ece9', accent: '#3d1e36', emoji: '🍪', label: 'Oreo' },
-  snack_yogurt: { bg: '#e0fbfc', accent: '#4ea8de', emoji: '🥛', label: 'Sữa Chua' },
-  trap_bomb: { bg: '#e5e5e5', accent: '#141118', emoji: '💣', label: 'Bom Troll' },
-  gun_body: { bg: '#ffe6f0', accent: '#ff6b9d', emoji: '🔧', label: 'Thân Súng' },
-  gun_barrel: { bg: '#ffe6f0', accent: '#ff0844', emoji: '💘', label: 'Nòng Súng' },
-  gun_core: { bg: '#f3d5ff', accent: '#9b5de5', emoji: '💎', label: 'Lõi Tim' },
-  gun_full: { bg: '#ffd6e8', accent: '#ff0844', emoji: '🔫', label: 'MK-1' },
-  tool_tweezers: { bg: '#ffe5ec', accent: '#ff4d6d', emoji: '🔧', label: 'Nhíp' },
-  tool_swab: { bg: '#e0f4ff', accent: '#4ea8de', emoji: '🧴', label: 'Sữa Chua' },
-  tool_bandaid: { bg: '#ffd6e0', accent: '#ff6b9d', emoji: '🩹', label: 'Băng Keo' }
-};
-
 export class AssetManager {
   constructor() {
     this.images = new Map();
-    this.backgrounds = new Map();
     this.placeholders = new Map();
     this.missingSprites = [];
-    this.manifest = { memes: [], memories: [], easterEgg: {}, endingPhoto: '' };
+    this.manifest = { memes: [], memories: [] };
     this.verifiedMemes = [];
     this.verifiedMemories = [];
     this.lastMemeIndex = -1;
     this.memePlaceholders = [];
-    this.endingPhotoSrc = '';
-    this.easterVideoAvailable = false;
   }
 
   async preloadAll() {
     await this._loadManifest();
     await Promise.all([
       this._preloadSprites(),
-      this._preloadBackgrounds(),
       this._verifyPersonalMedia()
     ]);
   }
 
-  async _preloadBackgrounds() {
-    const entries = Object.entries(BACKGROUND_PATHS);
-    await Promise.all(entries.map(async ([key, candidates]) => {
-      for (const src of candidates) {
-        const exists = await this._headAssetValid(src, ['image/']);
-        if (!exists) continue;
-        const img = await new Promise((resolve) => {
-          const el = new Image();
-          el.onload = () => resolve(el);
-          el.onerror = () => resolve(null);
-          el.src = src;
-        });
-        if (img) {
-          this.backgrounds.set(key, img);
-          break;
-        }
-      }
-    }));
-  }
-
-  getBackground(key) {
-    return this.backgrounds.get(key) || null;
-  }
-
+  // Nền dự phòng khi nền SVG của màn thiếu file: đồng cỏ gradient phẳng.
   drawBackground(ctx, key, time = 0, width = 390, height = 844) {
-    const bg = this.getBackground(key);
-    if (bg) {
-      const scale = Math.max(width / bg.width, height / bg.height);
-      const dw = bg.width * scale;
-      const dh = bg.height * scale;
-      ctx.drawImage(bg, (width - dw) / 2, (height - dh) / 2, dw, dh);
-      return true;
-    }
-
-    // Scenic multi-layer Cozy fallback while waiting for remaining AI backgrounds
-    if (key === 'bg_boss') {
-      const g = ctx.createLinearGradient(0, 0, 0, height);
-      g.addColorStop(0, '#140c24');
-      g.addColorStop(0.55, '#261442');
-      g.addColorStop(1, '#1a1025');
-      ctx.fillStyle = g;
-      ctx.fillRect(0, 0, width, height);
-      for (let i = 0; i < 18; i++) {
-        const sx = ((i * 83 + 29) % (width - 20)) + 10;
-        const sy = ((i * 127 + 41) % (height - 80)) + 20;
-        const tw = 0.3 + 0.7 * Math.abs(Math.sin(time * 2 + i));
-        ctx.fillStyle = i % 3 === 0 ? `rgba(255, 209, 102, ${0.45 * tw})` : `rgba(199, 125, 255, ${0.5 * tw})`;
-        ctx.beginPath();
-        ctx.arc(sx, sy, (i % 3) + 1.5, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    } else if (key === 'bg_clinic') {
-      const g = ctx.createLinearGradient(0, 0, 0, height);
-      g.addColorStop(0, '#fff4f7');
-      g.addColorStop(0.55, '#ffe8dc');
-      g.addColorStop(1, '#f8d7c4');
-      ctx.fillStyle = g;
-      ctx.fillRect(0, 0, width, height);
-      ctx.fillStyle = 'rgba(255, 250, 251, 0.55)';
-      ctx.beginPath();
-      ctx.ellipse(width / 2, height * 0.45, 170, 210, 0, 0, Math.PI * 2);
-      ctx.fill();
-    } else if (key === 'bg_ending') {
-      const g = ctx.createLinearGradient(0, 0, 0, height);
-      g.addColorStop(0, '#ffd6e8');
-      g.addColorStop(0.5, '#ffe5d9');
-      g.addColorStop(1, '#fff3d6');
-      ctx.fillStyle = g;
-      ctx.fillRect(0, 0, width, height);
-      for (let i = 0; i < 8; i++) {
-        const bx = ((i * 67 + 25) % (width - 40)) + 20;
-        const by = ((i * 113) % (height - 100)) + 50 + Math.sin(time + i) * 12;
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.32)';
-        ctx.beginPath();
-        ctx.arc(bx, by, 22 + (i % 3) * 12, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    } else {
-      // bg_start dreamy morning meadow
+    {
       const g = ctx.createLinearGradient(0, 0, 0, height);
       g.addColorStop(0, '#ffd8ea');
       g.addColorStop(0.45, '#fff6f9');
@@ -417,14 +298,10 @@ export class AssetManager {
     this.verifiedMemes = memeChecks.filter(Boolean);
 
     const memories = Array.isArray(this.manifest.memories) ? this.manifest.memories : [];
-    this.verifiedMemories = await Promise.all(memories.map(async (mem, idx) => {
+    this.verifiedMemories = await Promise.all(memories.map(async (mem) => {
       const expected = mem.type === 'video' ? ['video/'] : ['image/'];
       const available = await this._headAssetValid(mem.src, expected);
-      return {
-        ...mem,
-        available,
-        placeholderSrc: this._makeMemoryPlaceholder(idx + 1, mem.title || `Mảnh ký ức #${idx + 1}`)
-      };
+      return { ...mem, available };
     }));
 
     // video trong thư (hồi 3)
@@ -436,52 +313,28 @@ export class AssetManager {
       this.letterVideo = { src: lv.src, poster: posterOk ? lv.poster : '', available: ok };
       if (!ok) console.warn('[Assets] chưa có video thư:', lv.src);
     }
-
-    if (this.manifest.endingPhoto) {
-      const ok = await this._headAssetValid(this.manifest.endingPhoto, ['image/']);
-      this.endingPhotoSrc = ok ? this.manifest.endingPhoto : this._makeEndingPlaceholder();
-    } else {
-      this.endingPhotoSrc = this._makeEndingPlaceholder();
-    }
-
-    if (this.manifest.easterEgg?.featuredVideo) {
-      this.easterVideoAvailable = await this._headAssetValid(this.manifest.easterEgg.featuredVideo, ['video/']);
-    }
   }
 
   _buildPlaceholderCanvas(key) {
     if (this.placeholders.has(key)) return this.placeholders.get(key);
-
-    const style = PLACEHOLDER_STYLE[key] || { bg: '#ffe6e6', accent: '#ff6b9d', emoji: '✨', label: key };
     const canvas = document.createElement('canvas');
     canvas.width = 160;
     canvas.height = 160;
     const c = canvas.getContext('2d');
-
-    c.fillStyle = style.bg;
+    c.fillStyle = '#fff3e6';
+    c.strokeStyle = '#3d2326';
+    c.lineWidth = 10;
     c.beginPath();
-    c.arc(80, 80, 68, 0, Math.PI * 2);
+    c.arc(80, 80, 66, 0, Math.PI * 2);
     c.fill();
-
-    c.lineWidth = 6;
-    c.strokeStyle = '#3d1e36';
     c.stroke();
-
-    c.lineWidth = 4;
-    c.strokeStyle = style.accent;
-    c.beginPath();
-    c.arc(80, 80, 58, 0, Math.PI * 2);
-    c.stroke();
-
-    c.font = '56px "Segoe UI Emoji", "Apple Color Emoji", sans-serif';
+    c.fillStyle = '#ff6b9d';
+    c.font = '72px Coiny, sans-serif';
     c.textAlign = 'center';
     c.textBaseline = 'middle';
-    c.fillText(style.emoji, 80, 74);
-
-    c.fillStyle = '#3d1e36';
-    c.font = 'bold 16px "Segoe UI", sans-serif';
-    c.fillText(style.label, 80, 128);
-
+    c.lineWidth = 8;
+    c.strokeText('?', 80, 86);
+    c.fillText('?', 80, 86);
     try {
       canvas.src = canvas.toDataURL('image/png');
     } catch {
@@ -507,75 +360,23 @@ export class AssetManager {
     c.fillRect(0, 0, 240, 180);
     c.strokeStyle = border;
     c.lineWidth = 8;
-    c.strokeRect(4, 4, 232, 172);
+    c.strokeRect(8, 8, 224, 164);
+    c.strokeStyle = '#3d2326';
+    c.lineWidth = 5;
+    c.strokeRect(3, 3, 234, 174);
     const sprite = this.getImage(variantIndex % 2 === 0 ? 'crab_hurt' : 'goat_strain');
     c.drawImage(sprite, 70, 12, 100, 100);
-    c.fillStyle = '#3d1e36';
-    c.font = 'bold 16px "Quicksand", sans-serif';
+    c.fillStyle = '#3d2326';
+    c.font = '22px Coiny, sans-serif';
     c.textAlign = 'center';
     c.textBaseline = 'middle';
-    c.fillText(caption, 120, 144);
+    c.fillText(caption, 120, 146);
     try {
       canvas.src = canvas.toDataURL('image/png');
     } catch {
       canvas.src = '';
     }
     return { src: canvas.src, caption, image: canvas, isPlaceholder: true };
-  }
-
-  _makeMemoryPlaceholder(num, title) {
-    const canvas = document.createElement('canvas');
-    canvas.width = 360;
-    canvas.height = 260;
-    const c = canvas.getContext('2d');
-    const grad = c.createLinearGradient(0, 0, 360, 260);
-    grad.addColorStop(0, '#ffd6e8');
-    grad.addColorStop(1, '#fff3d6');
-    c.fillStyle = grad;
-    c.fillRect(0, 0, 360, 260);
-
-    c.drawImage(this.getImage('crab_happy'), 68, 36, 98, 98);
-    c.drawImage(this.getImage('goat_lazy'), 194, 36, 98, 98);
-    c.fillStyle = '#ff0844';
-    c.beginPath();
-    c.arc(174, 82, 9, 0, Math.PI * 2);
-    c.arc(186, 82, 9, 0, Math.PI * 2);
-    c.moveTo(165, 86);
-    c.lineTo(180, 104);
-    c.lineTo(195, 86);
-    c.fill();
-
-    c.fillStyle = '#3d1e36';
-    c.font = 'bold 20px "Baloo 2", sans-serif';
-    c.textAlign = 'center';
-    c.fillText(title, 180, 176);
-
-    c.fillStyle = '#6f4864';
-    c.font = '600 13px "Quicksand", sans-serif';
-    c.fillText(`Chưa có ảnh/video cho memory_${num}`, 180, 208);
-    return canvas.toDataURL('image/png');
-  }
-
-  _makeEndingPlaceholder() {
-    const canvas = document.createElement('canvas');
-    canvas.width = 360;
-    canvas.height = 240;
-    const c = canvas.getContext('2d');
-    const grad = c.createLinearGradient(0, 0, 360, 240);
-    grad.addColorStop(0, '#ffe6f0');
-    grad.addColorStop(1, '#ffe9d6');
-    c.fillStyle = grad;
-    c.fillRect(0, 0, 360, 240);
-    c.drawImage(this.getImage('crab_happy'), 74, 34, 96, 96);
-    c.drawImage(this.getImage('goat_lazy'), 190, 34, 96, 96);
-    c.fillStyle = '#ff0844';
-    c.font = 'bold 19px "Baloo 2", sans-serif';
-    c.textAlign = 'center';
-    c.fillText('Hồng Anh & Chú Dê Ma Kết', 180, 166);
-    c.fillStyle = '#6f4864';
-    c.font = '600 12.5px "Quicksand", sans-serif';
-    c.fillText('Thả couple_best.jpg để hiện ảnh thật của 2 đứa', 180, 196);
-    return canvas.toDataURL('image/png');
   }
 
   getImage(key) {
@@ -627,25 +428,11 @@ export class AssetManager {
       type: 'image',
       src: '',
       available: false,
-      title: `Mảnh ký ức #${n}`,
-      caption: 'Khoảnh khắc dễ thương của Cua & Dê!',
-      placeholderSrc: this._makeMemoryPlaceholder(n, `Mảnh ký ức #${n}`)
+      caption: ''
     }));
   }
 
   getLetterVideo() {
     return this.letterVideo || { src: '', poster: '', available: false };
-  }
-
-  getEasterEgg() {
-    return {
-      title: this.manifest.easterEgg?.title || '',
-      description: this.manifest.easterEgg?.description || '',
-      featuredVideo: this.easterVideoAvailable ? this.manifest.easterEgg?.featuredVideo : null
-    };
-  }
-
-  getEndingPhoto() {
-    return this.endingPhotoSrc || this._makeEndingPlaceholder();
   }
 }

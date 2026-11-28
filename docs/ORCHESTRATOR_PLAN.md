@@ -149,7 +149,7 @@ Orchestrator **BẮT BUỘC** áp dụng luật sở hữu file dưới đây. K
 1. Bạn thả ảnh meme tự chụp vào `public/assets/personal/memes/`, thả 1–3 video/ảnh kỷ niệm vào `public/assets/personal/memories/`, thả các file `.mp3` meme TikTok (nếu thích) vào `public/assets/sounds/`.
 2. Cập nhật `public/media-manifest.json` và tinh chỉnh lần cuối lời thư tỏ tình trong `src/config/storyContent.js` (nếu cần).
 3. Kiểm tra thực tế trên điện thoại thật (iPhone Safari + Android Chrome).
-4. Deploy lên **Vercel / Netlify / GitHub Pages** → Nhận link gửi cho Hồng Anh!
+4. Deploy lên **Vercel / Netlify / GitHub Pages** → Nhận link gửi cho Cự Giải!
 
 ---
 

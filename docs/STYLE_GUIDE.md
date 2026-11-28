@@ -46,6 +46,15 @@ Chuẩn gốc: `public/assets/sprites/crab_idle.png`. Cái gì đứng cạnh co
 - Thoại nhân vật: ≤ 10 từ/câu, ≤ 3 câu/màn. Câu đùa hay đã có thì giữ, nhưng **không lặp lại câu giống nhau giữa các màn**.
 - Font: `Coiny` cho chữ to/nút, `Mali` cho thoại.
 
+- **Font Coiny vẽ chữ `V` giống hệt `U`** ("VƯỜN" đọc thành "UƯỜN"). Chữ to có `V` quan trọng (logo) dùng `Baloo 2` 800 (đã tải trong `index.html`); tượng thanh ngắn như `VÚT!` chấp nhận được.
+
+## 3b. Quy tắc gọi tên (áp mọi nơi)
+- Người làm là **Ma Kết**, bạn gái là **Cự Giải**. Nhân vật trong game **chỉ** là **Cua** (Cự Giải) và **Dê** (Ma Kết).
+- **Không gọi tên người thật** ở bất cứ đâu trong game: chữ trên màn, `storyContent.js`, caption trong `media-manifest.json`, giấy chứng nhận, huy hiệu, ảnh giữ chỗ, `<title>`. Biệt danh **"Bò"** được phép.
+- Chỗ cần trang trọng (giấy chứng nhận kết hôn) ghi **cung**: `Cua · Cự Giải`, `Dê · Ma Kết`.
+- Đại từ "anh/em" trong câu nhắn tin của Boss (đạn chữ) không phải tên — giữ được.
+- Tài liệu trong repo cũng gọi Cự Giải / Ma Kết.
+
 ## 4. Âm thanh thay chữ (khe âm thanh)
 - Mỗi khoảnh khắc có một **khe** tên cố định, khai báo trong `src/config/soundSlots.js`.
 - Thả file vào `public/assets/sounds/meme/<tên-khe>.mp3` (thêm `<tên-khe>_2.mp3`, `_3.mp3` để game xoay vòng ngẫu nhiên). Không cần sửa code.
@@ -55,6 +64,10 @@ Chuẩn gốc: `public/assets/sprites/crab_idle.png`. Cái gì đứng cạnh co
 ## 5. Nhịp mỗi màn
 `Thẻ mở màn (động từ + mục tiêu + bản đồ hành trình, chạm để bắt đầu)` → `chơi theo 3 đợt tăng dần` → `khoảnh khắc cao trào` → `thẻ phần thưởng + Cua đi tiếp trên bản đồ (chạm để đi tiếp)`.
 Người chơi luôn là người bấm "đi tiếp" — game không tự lướt qua lúc họ đang ngắm.
+
+## 5b. Mở đầu game (StartScene)
+Chất liệu như chặng 1–2 (sticker trên nền SVG phẳng `v2_bg_start.svg`). Kể **bằng hình**, không thoại: Dê ngủ → người chơi đánh thức (chạm, cù) → bụng réo → Dê mơ rau → giấc mơ bay lên **vườn mây** trên trời → Cua đội giỏ đi. Vườn mây là sợi chỉ nối sang chặng 1 (`v2_bg_catch.svg`: rau rơi từ dải vườn mây). Logo vẽ bằng canvas (không nút HTML).
+HUD chung (nút loa, nút cúp, toast huy hiệu, bảng huy hiệu) là sticker viền mực `#3d2326` + viền trắng; **không** kính mờ (`backdrop-filter`), không nút gradient kiểu web. Nút cúp chỉ hiện ở màn Thư.
 
 ## 6. "Juice" bắt buộc
 Nhân vật luôn nhún nhẹ khi đứng yên, nghiêng theo hướng chạy, bẹp-giãn khi hứng/nhảy. Vật rơi có bóng dưới đất. Trúng thưởng: vật bay lên thanh + ô sáng nảy. Trúng bẫy: rung màn + chớp đỏ viền + sticker meme đập vào màn.

@@ -3533,7 +3533,6 @@ export class SneakTrekScene {
     this.rootEl?.remove();
     this.rootEl = null;
     this.btnEls = {};
-    this.app.ui?.dialog?.hide?.();
     this.app.ui?.memePopup?.hide?.();
     if (this.app.uiLayer) this.app.uiLayer.innerHTML = '';
   }

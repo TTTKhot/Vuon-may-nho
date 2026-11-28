@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 844" width="390" height="844">
+  <!-- Nền chặng 1 Hứng rau: rau rơi từ dải VƯỜN MÂY trên cao xuống sân cỏ.
+       Tầng nền: viền #a98f86 mảnh, màu nhạt, giữa màn để trống cho đồ rơi. -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a9dcf7"/>
+      <stop offset="0.45" stop-color="#d4eef8"/>
+      <stop offset="0.8" stop-color="#fdf0e6"/>
+      <stop offset="1" stop-color="#ffe9dc"/>
+    </linearGradient>
+    <linearGradient id="cloud" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#eef2fb"/>
+    </linearGradient>
+    <linearGradient id="hillFar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d6ecc4"/>
+      <stop offset="1" stop-color="#c4e1ae"/>
+    </linearGradient>
+    <linearGradient id="hillNear" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c2e2a3"/>
+      <stop offset="1" stop-color="#acd48c"/>
+    </linearGradient>
+    <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c6e7a0"/>
+      <stop offset="0.5" stop-color="#b4dd89"/>
+      <stop offset="1" stop-color="#9ccd70"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#fff8e6" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#fff8e6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="sun" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#fff6d6" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#fff6d6" stop-opacity="0"/>
+    </radialGradient>
+    <!-- mầm rau mọc trên mây (đồ nền: không mặt) -->
+    <g id="lettuce">
+      <path d="M-13 2 C -18 -10, -8 -20, 0 -14 C 6 -22, 18 -14, 13 2 Z" fill="#a6e05c" stroke="#7fb85e" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M0 0 L0 -12" stroke="#7fb85e" stroke-width="1.8" stroke-linecap="round"/>
+    </g>
+    <g id="carrotTop">
+      <path d="M-2 0 C -8 -10, -10 -16, -6 -20 M0 0 C 0 -10, 1 -18, 4 -22 M2 0 C 7 -8, 11 -12, 14 -14" fill="none" stroke="#5fb83e" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M-6 2 Q 0 -3 6 2 Z" fill="#ff9f43" stroke="#d9772a" stroke-width="1.6" stroke-linejoin="round"/>
+    </g>
+    <g id="broc">
+      <path d="M-2 2 L-1 -8 M2 2 L1 -8" stroke="#7fb85e" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="-6" cy="-12" r="6.5" fill="#7cc95a" stroke="#5e9f45" stroke-width="1.8"/>
+      <circle cx="6" cy="-12" r="6.5" fill="#7cc95a" stroke="#5e9f45" stroke-width="1.8"/>
+      <circle cx="0" cy="-18" r="7" fill="#8ad468" stroke="#5e9f45" stroke-width="1.8"/>
+    </g>
+  </defs>
+
+  <rect width="390" height="844" fill="url(#sky)"/>
+  <ellipse cx="320" cy="250" rx="120" ry="120" fill="url(#sun)"/>
+
+  <!-- mây xa mờ, chỉ ở hai mép -->
+  <g fill="#ffffff" opacity="0.6">
+    <ellipse cx="34" cy="330" rx="44" ry="13"/><ellipse cx="54" cy="320" rx="22" ry="12"/>
+    <ellipse cx="356" cy="420" rx="42" ry="12"/><ellipse cx="338" cy="411" rx="20" ry="11"/>
+    <ellipse cx="22" cy="540" rx="34" ry="10"/><ellipse cx="372" cy="590" rx="30" ry="9"/>
+  </g>
+
+  <!-- DẢI VƯỜN MÂY: rau mọc trên mây, rơi xuống từ đây (đồ rơi xuất hiện ở y≈150) -->
+  <g transform="translate(0 18)">
+    <!-- bóng dưới mây -->
+    <path d="M-10 190 C 40 208, 110 202, 160 208 C 220 214, 300 204, 400 210 L400 200 L-10 196 Z" fill="#b9cfe6" opacity="0.35"/>
+    <!-- lớp mây sau -->
+    <path d="M-20 150 C -10 112, 30 104, 52 118 C 66 90, 110 88, 124 112 C 140 96, 172 98, 180 120 C 196 100, 236 98, 248 122 C 262 98, 304 96, 316 120 C 334 104, 372 106, 380 130 C 396 126, 410 140, 410 150 L410 178 L-20 178 Z"
+          fill="url(#cloud)" stroke="#a98f86" stroke-width="2.2" stroke-linejoin="round" opacity="0.9"/>
+    <!-- luống đất nhỏ trên mây -->
+    <g fill="#d9b48e" stroke="#a98f86" stroke-width="1.8">
+      <ellipse cx="62" cy="124" rx="26" ry="6"/>
+      <ellipse cx="156" cy="118" rx="24" ry="6"/>
+      <ellipse cx="236" cy="122" rx="26" ry="6"/>
+      <ellipse cx="334" cy="124" rx="24" ry="6"/>
+    </g>
+    <use href="#lettuce" x="50" y="124"/><use href="#lettuce" x="72" y="125"/>
+    <use href="#carrotTop" x="146" y="118"/><use href="#carrotTop" x="166" y="119"/>
+    <use href="#broc" x="226" y="122"/><use href="#lettuce" x="248" y="123"/>
+    <use href="#carrotTop" x="324" y="124"/><use href="#broc" x="345" y="125"/>
+    <!-- lớp mây trước, che gốc rau -->
+    <path d="M-20 160 C -6 138, 26 134, 40 146 C 56 128, 92 130, 102 148 C 116 134, 146 134, 154 150 C 170 134, 206 134, 214 152 C 230 136, 262 136, 272 152 C 288 136, 322 138, 330 154 C 348 140, 380 142, 388 158 C 400 156, 410 162, 410 168 L410 180 C 396 196, 372 198, 358 188 C 344 202, 312 202, 300 190 C 284 204, 252 204, 240 192 C 224 206, 190 206, 178 192 C 162 206, 130 204, 118 190 C 102 204, 70 202, 60 190 C 44 202, 14 200, 4 188 C -6 194, -16 190, -20 184 Z"
+          fill="url(#cloud)" stroke="#a98f86" stroke-width="2.5" stroke-linejoin="round"/>
+    <!-- highlight trên mây -->
+    <g fill="#ffffff" opacity="0.9">
+      <ellipse cx="66" cy="150" rx="16" ry="4"/><ellipse cx="182" cy="152" rx="14" ry="4"/>
+      <ellipse cx="298" cy="154" rx="16" ry="4"/>
+    </g>
+    <!-- vài giọt "rơi" mờ dưới mây gợi chỗ rau rơi -->
+    <g fill="#ffffff" opacity="0.55">
+      <circle cx="96" cy="206" r="3"/><circle cx="204" cy="214" r="2.5"/><circle cx="300" cy="208" r="3"/>
+    </g>
+  </g>
+
+  <!-- đồi xa + đồi gần ở đáy -->
+  <path d="M0 640 C 60 604, 130 600, 196 626 C 256 598, 330 596, 390 630 L390 760 L0 760 Z" fill="url(#hillFar)" stroke="#b9d3a6" stroke-width="2"/>
+  <path d="M0 676 C 74 650, 140 656, 204 674 C 270 652, 336 650, 390 668 L390 780 L0 780 Z" fill="url(#hillNear)" stroke="#9cc583" stroke-width="2.5"/>
+
+  <!-- hàng rào ở hai mép -->
+  <path d="M0 704 L84 704 M0 724 L84 724 M306 704 L390 704 M306 724 L390 724" stroke="#a98f86" stroke-width="7" stroke-linecap="round"/>
+  <path d="M0 704 L84 704 M0 724 L84 724 M306 704 L390 704 M306 724 L390 724" stroke="#fff6ec" stroke-width="3.5" stroke-linecap="round"/>
+  <g fill="#fff6ec" stroke="#a98f86" stroke-width="2.5" stroke-linejoin="round">
+    <path d="M2 742 L2 688 L11 678 L20 688 L20 742 Z"/><path d="M30 742 L30 688 L39 678 L48 688 L48 742 Z"/>
+    <path d="M58 742 L58 688 L67 678 L76 688 L76 742 Z"/>
+    <path d="M314 742 L314 688 L323 678 L332 688 L332 742 Z"/><path d="M342 742 L342 688 L351 678 L360 688 L360 742 Z"/>
+    <path d="M370 742 L370 688 L379 678 L388 688 L388 742 Z"/>
+  </g>
+
+  <!-- sân cỏ: Cua chạy ở y≈712, chân ở y≈756 -->
+  <path d="M0 738 C 90 728, 300 728, 390 738 L390 844 L0 844 Z" fill="url(#ground)" stroke="#94c46c" stroke-width="2.5"/>
+  <ellipse cx="195" cy="770" rx="200" ry="70" fill="url(#glow)"/>
+  <g opacity="0.85" fill="none" stroke="#7fb85e" stroke-width="3" stroke-linecap="round">
+    <path d="M22 800 q -4 -12 -9 -16 M22 800 q 1 -14 2 -20 M22 800 q 5 -10 11 -14"/>
+    <path d="M370 790 q -4 -12 -9 -16 M370 790 q 1 -14 2 -20 M370 790 q 5 -10 11 -14"/>
+    <path d="M120 836 q -3 -9 -7 -12 M120 836 q 1 -11 2 -15 M120 836 q 4 -8 8 -11"/>
+    <path d="M286 834 q -3 -9 -7 -12 M286 834 q 1 -11 2 -15 M286 834 q 4 -8 8 -11"/>
+  </g>
+  <g transform="translate(40 818)"><circle r="4.5" cx="-4" fill="#ffc2d6"/><circle r="4.5" cx="4" fill="#ffc2d6"/><circle r="4.5" cy="-4" fill="#ffc2d6"/><circle r="4.5" cy="4" fill="#ffc2d6"/><circle r="3" fill="#ffd166"/></g>
+  <g transform="translate(352 826)"><circle r="4.5" cx="-4" fill="#ffffff"/><circle r="4.5" cx="4" fill="#ffffff"/><circle r="4.5" cy="-4" fill="#ffffff"/><circle r="4.5" cy="4" fill="#ffffff"/><circle r="3" fill="#ffd166"/></g>
+</svg>

@@ -1,10 +1,11 @@
-# HANDOFF — Vườn Mây Nhỏ (game tỏ tình Cua 🦀 & Dê 🐐) — trạng thái 2026-11-28 (Boss v2 xong; Hồi 3 v2 Sổ vá tim + Thư đã làm, chưa commit)
+# HANDOFF — Vườn Mây Nhỏ (game tỏ tình Cua & Dê) — trạng thái 2026-11-28 (mở đầu v2 + soát toàn game + quy tắc gọi tên, chưa commit)
 
 Đọc file này + `docs/STYLE_GUIDE.md` trước khi làm gì. `docs/GDD.md` là ý tưởng gốc; chỗ nào khác file này thì **file này thắng**.
 Bản HANDOFF cũ ("Option B", 3 phong cách cho 3 hồi) đã bỏ — xem lại trong git `0b462aa` nếu cần.
 
 ## 1. Bối cảnh & mục tiêu (người dùng đã chốt)
-- Quà tỏ tình chạy trên điện thoại cho Hồng Anh (Bò/Cua). Bạn ấy **ngồi cạnh** người làm khi chơi, là gamer tay nhanh.
+- Quà tỏ tình chạy trên điện thoại cho **Cự Giải** (biệt danh Bò; nhân vật trong game là **Cua**), người làm là **Ma Kết** (nhân vật **Dê**). Bạn ấy **ngồi cạnh** người làm khi chơi, là gamer tay nhanh.
+- **Quy tắc gọi tên**: trong game không gọi tên người thật ở đâu cả (xem `STYLE_GUIDE.md` mục 3b).
 - Tổng thời gian **tối đa ~15 phút**. Nhịp **chậm, có thời gian ngắm**, hiểu mình đang chơi gì. Không game over.
 - Vấn đề của bản cũ (người dùng chê): đồ họa "phèn kiểu web 2015", lệch phong cách, chữ dài rối mắt, chuyển màn quá nhanh.
 - Ảnh/video/câu đùa cá nhân: **chưa có**, người dùng sẽ tự lục. Một số câu đùa cũ trong `storyContent.js` thấy hay → được giữ.
@@ -16,7 +17,7 @@ Bản HANDOFF cũ ("Option B", 3 phong cách cho 3 hồi) đã bỏ — xem lạ
 - Juice bắt buộc: nhún/nghiêng/bẹp-giãn, bóng dưới đất, vật bay lên thanh có vệt sáng, số +N/-N rõ, rung + chớp đỏ khi dính bẫy.
 
 ## 3. Cấu trúc game mới (bản đồ hành trình 4 điểm trong `storyContent.journey`)
-Start → **Hứng rau** (xong v2) → **Cà rốt 200IQ** (v2, chưa người thật chơi) → **Rình đêm** (gộp Rình trộm + Cat Mario, v2, chưa người thật chơi) → **Đút Dê** (v2, chưa người thật chơi) → Boss → **Sổ vá tim** (truyện ẩn, không có điểm trên bản đồ) → **Thư** (v2, mục 4f).
+**Mở đầu** (v2, mục 4g) → **Hứng rau** (xong v2) → **Cà rốt 200IQ** (v2, chưa người thật chơi) → **Rình đêm** (gộp Rình trộm + Cat Mario, v2, chưa người thật chơi) → **Đút Dê** (v2, chưa người thật chơi) → Boss → **Sổ vá tim** (truyện ẩn, không có điểm trên bản đồ) → **Thư** (v2, mục 4f).
 Bản đồ giờ có **5 điểm**: thêm `boss` (`v2_heart_dark`) ở cuối — hiện "?" tới khi thẻ thưởng chặng 4 lộ ra.
 
 ## 4. Màn Hứng rau — đã xong (bản mẫu chuẩn để nhân ra)
@@ -92,7 +93,7 @@ Người dùng muốn boss là đoạn **hoàn thiện nhất**, nhiều biến 
 **Meme thật** (6 ảnh tự sướng trong `public/assets/personal/memes/`, khai báo ở `media-manifest.json` với `caption`, `tags`, `focus` = điểm canh mặt theo chiều dọc): trêu `troll` = leuleu (Dê lè lưỡi), baby2 (cười đểu); dỗi `sulk` = hu (lườm), meo (mếu), baby1 (chu môi); `cute` = chu; `sticker` = tất cả trừ meo. Dùng ở: chặng 1 meme rơi (troll) + đập màn khi dính bẫy (sulk), chặng 2 sâu kéo tụt (troll), chặng 3 bị Bác bắt (sulk), chặng 4 Dê nhổ (sulk), Boss P3 meme dán màn (sticker, khung polaroid dọc). `AssetManager.getRandomMeme(tag)`, `memeCrop()` (cắt phủ kín giữ mặt); `MemePopup.show({ tag, cooldown, realOnly })` — giãn cách 5–10s. Đã sửa lỗi cũ: hiệu ứng `popZoom` ghi đè `transform` làm thẻ meme lệch phải/bị cắt → keyframes riêng `memePop`.
 Bot trọn màn với đủ tranh + meme: 160s mô phỏng, hẹo 3 lần, gạt 4 meme `[lạc quan]`.
 
-## 4f. Hồi 3 v2 — Sổ vá tim + Thư (chưa commit, chưa người thật chơi)
+## 4f. Hồi 3 v2 — Sổ vá tim + Thư (commit `897401c`, chưa người thật chơi)
 Người dùng chọn hướng **B "Sổ dán kỷ niệm" + vài nét của A** (lõi hồng tsundere, nét nhịp tim), **mức 3**, không làm ảnh mẫu trước. Tỏ tình **ngoài đời**: game chỉ dọn đường tới "Quay sang bên cạnh".
 `src/scenes/act3/DoctorHeartScene.js` (key `doctorHeart`, viết lại hẳn), `EndingLetterScene.js` (viết lại hẳn), số ở `BALANCE.scrapbook` + `BALANCE.letter` (khối `doctorHeart` cũ giữ, không đọc), chữ ở `storyContent.act3.scrapbook` / `act3.letter` (khối cũ `doctorHeart`/`endingLetter` giữ, không đọc), 23 khe âm thanh mới (mục "Hồi 3" trong `soundSlots.js`).
 - **Sổ vá tim** (không câu thoại nào): trang sổ kraft gáy lò xo trên bàn gỗ, 3 mảnh vỏ đen của Boss rơi xuống `THỊCH!`, lõi hồng ló mặt rình. `CÀO!` lớp vỏ (thẻ cào, ≥ `scratchDone` 70%) → lộ ảnh `memory_1..3` → **polaroid phóng to** để ngắm, chạm để cất (≥ `photoMinView`). `GHÉP!` kéo 3 mảnh ảnh vào khuôn tim nét đứt (`snapDist`). **Bất ngờ**: ghép xong mảnh 2 thì lõi hồng `VÚT!` giật mảnh 3, ló mặt ở mép trái/phải/dưới (`peekSeconds`) → `CHẠM!` trúng 3 lần → nó đỏ mặt `HỨ!` trả mảnh. `DÁN!` kéo cuộn băng washi dọc 2 vết nứt (lệch > `tapeTolerance` liên tục `tapeWobbleSeconds` → `NHĂN!` băng rơi, kéo lại từ đầu; thả tay giữa chừng thì kéo tiếp được). **Cao trào** `GIỮ!` tim: nét bút nhịp tim chạy dưới trang, rung máy, lõi hồng tụt xuống từ mép trên đỏ mặt dần; đủ `holdSeconds` → lõi hồng nhào vào giữa tim `THÌNH!` → `GẤP!` vuốt ngang gập sổ → bìa vải hồng có nhãn tim → chạm → Thư.
@@ -102,7 +103,18 @@ Người dùng chọn hướng **B "Sổ dán kỷ niệm" + vài nét của A**
 - **File cá nhân người dùng cần thả** (thiếu thì có ảnh giữ chỗ + cảnh báo console): `public/assets/personal/memories/memory_1.jpg`, `memory_2.jpg`, `memory_3.jpg` (chú thích ngắn tùy chọn: `caption` trong manifest, hiện dưới polaroid; `focus` = điểm canh mặt theo chiều dọc), `letter.mp4` (H.264; tùy chọn `letter_poster.jpg`).
 - Đo bằng bot (mô phỏng `engine.update(1/60)`, gọi thẳng `_onDown/_onMove/_onUp`, cào theo hàng, phản xạ 0,35s, `[lạc quan]`): Sổ vá tim từ lúc được cào tới lúc gập sổ ~40s (cào 3 mảnh ~11s, ngắm 3 ảnh, giật mảnh 3 lần ló, dán 2 băng không nhăn). Thư: kiểm từng bước bằng tay qua DOM (video chưa có file nên chỉ thấy ảnh giữ chỗ). Boss `_finish()` → Sổ vá tim: đã kiểm. Người thật: **chưa biết**. Rủi ro: cào có thể quá nhanh (1 lần quẹt lộ 84% mảnh trái — chỉnh `scratchRadius`/`scratchDone`), video có tiếng trên Xiaomi chưa kiểm, nút Chê chạy trên màn hình nhỏ.
 
+## 4g. Mở đầu v2 + soát toàn game + quy tắc gọi tên (chưa commit, chưa người thật chơi)
+Người dùng chọn hướng **A "Bụng Dê réo" + nét của C "Đánh thức Dê"**, "cái nào tốt/đẹp hơn thì làm, không cần rẻ".
+- **Mở đầu** (`src/scenes/StartScene.js` viết lại, số ở `BALANCE.startIntro`, chữ ở `storyContent.startScreen.stamps`, 12 khe `intro_*`): nền SVG mới `v2_bg_start.svg` (sân nhà Dê, ổ rơm, **vườn mây lơ lửng** trên trời, lối mòn ra mép phải). Logo canvas (Baloo 2 — Coiny vẽ V giống U) → `CHẠM!` Dê: bong bóng mũi `BỤP!`, Dê trở mình (mông quay về Cua) → `CÙ!` (vuốt; chạm cũng tính `rubTapCredit`) → `HÍ HÍ!` → `BỦM!` khói hất Cua lộn vòng, choáng → `CHẠM!` Cua lay Dê → bụng `ỌT ỌT!` → Dê mơ xà lách, cà rốt, bông cải vàng (+ Oreo, sữa chua) → chạm: giấc mơ bay lên vườn mây sáng lên, giỏ rơi `BỘP!` trúng đầu Cua → `ĐI!` → Cua chạy theo lối mòn → chặng 1 (thẻ chặng + bản đồ). Mỗi nhịp chờ chạm (`tapLockSeconds`), tay mờ sau `hintDelaySeconds`. Lịch diễn chạy theo thời gian scene (bot `engine.update` được).
+- **Chặng 1** đổi nền: `v2_bg_catch.svg` (dải vườn mây trên cao — rau rơi từ đó — đồi, rào, sân cỏ), thay `bg_garden.jpg`.
+- **Đã xóa** (git còn giữ): EasterEggModal (+ ô 3 chạm góc trái), DialogBox, GameWidgets, `VisualCoach.showBasketCollect`, `storybook.css`, `ending.css`, ~60 quy tắc CSS chết, 3 nền `.jpg` vẽ tay, 14 sprite `.png` cũ (`veggie_*`, `snack_*`, `trap_bomb`, `worm_troll`, `tool_*`, `gun_*.png`), bảng hình giữ chỗ emoji, ảnh giữ chỗ có chữ kỹ thuật (memory/ending), khối nội dung cũ trong `storyContent` (`petNames`, `sneakyFarmer`, `trapMario`, mọi `legacy`, `doctorHeart`, `endingLetter`, `achievementsLegacy`, `easterEgg`), `easterEgg`/`endingPhoto` trong manifest, font Chakra Petch. Số trong `BALANCE` giữ nguyên.
+- **HUD**: nút loa + nút cúp + nút đóng = sticker viền mực; nút cúp **chỉ hiện ở màn Thư**; toast huy hiệu chỉ còn kiểu sticker; bỏ mọi `backdrop-filter`. Hình giữ chỗ khi thiếu sprite = vòng tròn viền mực + "?".
+- **Giấy chứng nhận**: `Vợ: Cua · Cự Giải`, `Chồng: Dê · Ma Kết`.
+- Đo bằng bot (mô phỏng `engine.update(1/60)`, gọi thẳng `_onDown/_onMove`, `[lạc quan]`): chạm ngay khi được 23,2s; chờ thêm 1,5s mỗi nhịp 28,7s tới lúc vào chặng 1. 9 màn (+ tab bơm máu) mở được, không lỗi console. Người thật: **chưa biết**.
+- Chưa xử lý: 6 ảnh meme cá nhân `public/assets/personal/memes/` **đang được git theo dõi** (.gitignore chỉ chặn `memories/`); thẻ `<audio>` cũ + file `.wav` trong `public/assets/sounds/` chưa soát.
+
 ## 5. Việc tiếp theo (thứ tự đề xuất)
+0. Chơi thử **mở đầu** trên điện thoại (nhịp có chậm quá/nhanh quá không, `CÙ!` có hiểu là vuốt không), thả âm thanh cho khe `intro_*`.
 1. Người dùng chơi thử Hứng rau **và Cà rốt** trên điện thoại thật (đóng vai người chưa biết lời giải), chỉnh `BALANCE.carrot200iq`.
 2. Thả file âm thanh meme cho các khe chặng 2 (xem `idea` trong `soundSlots.js`).
 3. Chơi thử chặng 3 và **chặng 4** trên điện thoại thật; chỉnh `BALANCE.sneakTrek`, `BALANCE.feedGoat` (nhịp thở, giấc mơ `dreamPeriod`, `gutMaxSpeed`, móc câu); thả âm thanh cho khe chặng 3–4 (có sẵn `khoan_tu_tu.wav` cho khe `goat_strain`).
@@ -114,4 +126,4 @@ Người dùng chọn hướng **B "Sổ dán kỷ niệm" + vài nét của A**
 - Pane trình duyệt của app bị ẩn thì `requestAnimationFrame` đứng: mô phỏng bằng `__app.engine.update(1/60)` trong vòng lặp + bot đặt `scene.crab.targetX`.
 - Cổng 5173 bận (phiên khác) → `.claude/launch.json` có `game-dev-2` chạy cổng 5174.
 - Bot Boss: `scratchpad/bot.js` (phiên 2026-11-28, không trong repo) — mô phỏng + chụp canvas gửi server nhỏ; mẫu dùng: nạp file → `__BOT({react})` gọi mỗi khung trước `engine.update`.
-- Build: `npm.cmd run build`. Boss v2: `df27355`. Chặng 4 (truyện tranh): `15866bb`. Chặng 3: `7422b39`. Cà rốt v2: `8d5c826`; Hứng rau v2: `26aec45`; baseline `0b462aa`.
+- Build: `npm.cmd run build`. Hồi 3 v2: `897401c`. Boss v2: `df27355`. Chặng 4 (truyện tranh): `15866bb`. Chặng 3: `7422b39`. Cà rốt v2: `8d5c826`; Hứng rau v2: `26aec45`; baseline `0b462aa`.

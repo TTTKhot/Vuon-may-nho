@@ -3152,7 +3152,6 @@ export class FeedGoatStoryScene {
     this.gut = null;
     this.bp = null;
     this.turnAnim = null;
-    this.app.ui?.dialog?.hide?.();
     this.app.ui?.memePopup?.hide?.();
     if (this.app.uiLayer) this.app.uiLayer.innerHTML = '';
   }

@@ -29,6 +29,15 @@ export const SCENE_KEYS = {
 };
 
 export const BALANCE = {
+  // Mở đầu (StartScene v2): "Bụng Dê réo" + đánh thức Dê. Mỗi nhịp chờ người chơi chạm.
+  startIntro: {
+    tapLockSeconds: 0.9,     // diễn xong một nhịp, chờ bấy nhiêu giây mới nhận chạm (khỏi chạm lố)
+    hintDelaySeconds: 1.2,   // đứng yên bấy lâu thì tay mờ chỉ chỗ chạm/cù
+    rubDistance: 900,        // tổng quãng vuốt (px) trên người Dê để cù xong
+    rubTapCredit: 230,       // chạm thay vì vuốt cũng được tính chừng này px (khỏi kẹt)
+    dreamItemEvery: 0.8      // mỗi món trong giấc mơ hiện cách nhau bấy nhiêu giây
+  },
+
   catchVeggies: {
     // 30 ô năng lượng = 30 ngày. Đầy 30 ô thì Xà Lách Thần rơi xuống.
     cells: 36,

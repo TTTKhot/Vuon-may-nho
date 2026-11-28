@@ -9,7 +9,7 @@ export class AchievementModal {
 
     this.btnEl = document.createElement('button');
     this.btnEl.type = 'button';
-    this.btnEl.className = 'hud-trophy-btn top-bar hidden-clean';
+    this.btnEl.className = 'hud-trophy-btn hidden-clean';
     this.btnEl.title = 'Bảng Thành Tựu';
     this.btnEl.innerHTML = `${ICONS.trophy}<span class="hud-trophy-badge">0</span>`;
     this.btnEl.addEventListener('click', () => this.open());
@@ -21,7 +21,6 @@ export class AchievementModal {
 
   syncScene(sceneKey) {
     this.currentSceneKey = sceneKey;
-    this.btnEl.classList.toggle('top-bar', sceneKey !== 'endingLetter');
     this.refreshBadge();
   }
 
@@ -30,8 +29,8 @@ export class AchievementModal {
     const unlockedCount = list.filter((a) => a.unlocked).length;
     const badge = this.btnEl.querySelector('.hud-trophy-badge');
     if (badge) badge.textContent = `${unlockedCount}/${list.length}`;
-    const shouldHide = unlockedCount === 0 && this.currentSceneKey !== 'endingLetter';
-    this.btnEl.classList.toggle('hidden-clean', shouldHide);
+    // Lúc đang chơi không hiện nút (đỡ rối mắt, khỏi đè HUD của màn) — chỉ hiện ở màn Thư cuối game.
+    this.btnEl.classList.toggle('hidden-clean', this.currentSceneKey !== 'endingLetter');
   }
 
   setHighlighted(active) {
@@ -62,7 +61,7 @@ export class AchievementModal {
             </div>`;
           }).join('')}
         </div>
-        <button type="button" class="hud-modal-close badge-close">✕</button>
+        <button type="button" class="hud-modal-close badge-close" aria-label="Đóng">${ICONS.close}</button>
       </div>
     `;
 

@@ -961,7 +961,7 @@ export class Carrot200IQScene {
 
   // Nền vẽ một lần khi vào màn. Ưu tiên nền SVG riêng của chặng 2 (cùng phong cách sticker, nhạt,
   // chừa giữa cho cà rốt); vẽ ở độ phân giải thật của màn (DPR) cho nét.
-  // Thiếu file → lùi về nền ảnh bg_garden làm mờ (và ghi log để biết).
+  // Thiếu file → lùi về nền gradient dự phòng làm mờ (và ghi log để biết).
   _buildBackdrop() {
     const make = (w, h) => {
       const c = document.createElement('canvas');
@@ -984,7 +984,7 @@ export class Carrot200IQScene {
       c.fillRect(0, 0, W, H);
       return cv;
     }
-    console.warn('[Carrot200IQ] thiếu v2_bg_carrot.svg, dùng nền bg_garden làm mờ');
+    console.warn('[Carrot200IQ] thiếu v2_bg_carrot.svg, dùng nền gradient dự phòng làm mờ');
     // Nền "xóa phông": vẽ ở 1/5 kích thước rồi phóng lên (mờ, chạy được cả Safari không có ctx.filter).
     const small = make(Math.round(W / 5), Math.round(H / 5));
     const sctx = small.getContext('2d');
@@ -1640,7 +1640,6 @@ export class Carrot200IQScene {
     this.unsubs = [];
     for (const id of this.timers) clearTimeout(id);
     this.timers = [];
-    this.app.ui?.dialog?.hide?.();
     this.app.ui?.memePopup?.hide?.();
     if (this.app.uiLayer) this.app.uiLayer.innerHTML = '';
   }

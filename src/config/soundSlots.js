@@ -12,6 +12,20 @@
  * idea         = gợi ý loại tiếng hợp chỗ đó (chỉ để bạn đi tìm, game không đọc).
  */
 export const SOUND_SLOTS = {
+  // —— Mở đầu: Bụng Dê réo ——
+  intro_snore:   { synth: 'boing',   voice: true,  idea: 'Dê ngáy: "khò khò" ngáy to, kéo dài ≤ 1,5s' },
+  intro_pop:     { synth: 'pop',     voice: false, idea: 'Bong bóng mũi vỡ: "bụp" nhỏ' },
+  intro_flip:    { synth: 'boing',   voice: false, idea: 'Dê trở mình: tiếng rơm sột soạt, "bịch"' },
+  intro_giggle:  { synth: 'sparkle', voice: true,  idea: 'Bị cù: cười nắc nẻ "hí hí hí"' },
+  intro_fart:    { synth: 'fart',    voice: true,  idea: 'Dê xì hơi vào mặt Cua: tiếng rắm meme có vang' },
+  intro_ouch:    { synth: 'boing',   voice: true,  idea: 'Cua bị hất văng: "Á!", "Ối dồi ôi"' },
+  intro_growl:   { synth: 'alarm',   voice: true,  idea: 'Bụng Dê réo: "ọt ọt" to, tiếng bụng đói meme' },
+  intro_dream:   { synth: 'choir',   voice: true,  idea: 'Dê mơ món ăn: nhạc mơ màng, harp' },
+  intro_ting:    { synth: 'sparkle', voice: false, idea: 'Mỗi món hiện trong giấc mơ: "ting"' },
+  intro_garden:  { synth: 'rise',    voice: true,  idea: 'Giấc mơ bay lên vườn mây: tiếng "vút" + lấp lánh' },
+  intro_basket:  { synth: 'pop',     voice: false, idea: 'Giỏ rơi trúng đầu Cua: "bộp"' },
+  intro_go:      { synth: 'fanfare', voice: true,  idea: 'Cua lên đường: "Đi thôi!", "Lên đường!", kèn hiệu' },
+
   // —— Chặng 1: Hứng rau ——
   ch1_intro:    { synth: 'fanfare', voice: true,  idea: 'Mở màn: "Let\'s go!", "Bắt đầu thôi!", kèn hiệu' },
   catch_veggie: { synth: 'pop',     voice: false, idea: 'Hứng trúng rau: tiếng "póc", "bụp" ngắn < 0,3s' },

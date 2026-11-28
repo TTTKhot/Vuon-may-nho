@@ -189,7 +189,7 @@ Worker cập nhật chỉ số toàn cục thông qua các phương thức chu�
 
 Để 5 Worker chạy song song và tự kiểm thử màn chơi của mình mà **không phải chơi lại từ Màn 1.1**:
 - Khi mở URL kèm `?dev=1` (hoặc bấm giữ góc trên bên phải 2 giây), một thanh nhỏ nửa trong suốt hiện ra cho phép nhảy tức thì vào bất kỳ `sceneKey` nào trong danh sách 10 scene (kể cả nhảy thẳng vào `bossFight` với tham số `{ startPhase: 1 | 2 | 3 | 4 }`!).
-- Khi deploy bản chính thức gửi cho Hồng Anh (URL bình thường không có `?dev=1`), thanh này ẩn hoàn toàn.
+- Khi deploy bản chính thức gửi cho Cự Giải (URL bình thường không có `?dev=1`), thanh này ẩn hoàn toàn.
 
 ---
 

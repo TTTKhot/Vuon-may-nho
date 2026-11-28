@@ -37,15 +37,10 @@ Mọi file cá nhân của bạn đặt trong `public/assets/personal/` và khai
       "type": "image",
       "src": "assets/personal/memories/memory_3.jpg",
       "title": "Mảnh ký ức #3",
-      "caption": "Và mảnh cuối cùng nè cục cưng..."
+      "caption": "25/11/2026"
     }
   ],
-  "easterEgg": {
-    "title": "Kho Tàng Bí Mật Của Dê & Cua 🤫",
-    "description": "Chỗ này dành riêng cho Hồng Anh coi lại mấy pha dìm hàng!",
-    "featuredVideo": "assets/personal/memories/secret_clip.mp4"
-  },
-  "endingPhoto": "assets/personal/memories/couple_best.jpg"
+  "letterVideo": { "src": "assets/personal/memories/letter.mp4", "poster": "assets/personal/memories/letter_poster.jpg" }
 }
 ```
 
@@ -61,11 +56,11 @@ Mọi file cá nhân của bạn đặt trong `public/assets/personal/` và khai
 
 | Asset Key | Đường dẫn file | Mô tả hình ảnh | Dùng ở màn |
 |---|---|---|---|
-| `crab_idle` | `assets/sprites/crab_idle.png` | Bé Cua Chibi 🦀 má hồng, biểu cảm tinh nghịch (đại diện Hồng Anh) | Toàn game |
+| `crab_idle` | `assets/sprites/crab_idle.png` | Bé Cua Chibi 🦀 má hồng, biểu cảm tinh nghịch (nhân vật của Cự Giải) | Toàn game |
 | `crab_happy` | `assets/sprites/crab_happy.png` | Bé Cua cười tít mắt, giơ 2 càng ăn mừng | Thắng màn / Ending |
 | `crab_hurt` | `assets/sprites/crab_hurt.png` | Bé Cua choáng váng / mếu máo bựa khi dính đạn/bẫy | 1.1, 1.4, Boss |
 | `crab_hide` | `assets/sprites/crab_hide.png` | Bé Cua núp trong bụi cỏ / giả làm cục đá ngó mắt ra | Màn 1.3 |
-| `goat_lazy` | `assets/sprites/goat_lazy.png` | Con Dê Ma Kết Chibi 🐐 nằm ườn lười biếng, mặt nhây | Start, 1.4, 1.5 |
+| `goat_lazy` | `assets/sprites/goat_lazy.png` | Con Dê Chibi (nhân vật của Ma Kết) 🐐 nằm ườn lười biếng, mặt nhây | Start, 1.4, 1.5 |
 | `goat_eat` | `assets/sprites/goat_eat.png` | Con Dê há to miệng nhai rau phồng má | Màn 1.5 |
 | `goat_strain` | `assets/sprites/goat_strain.png` | Con Dê mặt đỏ bừng gồng rặn siêu bựa (chuẩn bị "ị" linh kiện) | Màn 1.5 |
 | `farmer_idle` | `assets/sprites/farmer_idle.png` | Bác Nông Dân Chibi quay lưng lướt điện thoại / tấu hài | Màn 1.3 |
