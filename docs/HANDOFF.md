@@ -57,7 +57,7 @@ Lịch sử quyết định: bản cuộn ngang đầu tiên bị chê "đồ h�
 - Sprite chặng 3: `v2_farmer(_alert)`, `v2_broccoli_gold`, `v2_thief_*`, `v2_paper_{bush,hay,scarecrow,cloud,cloud_evil,tower,shirt,pants,peel}`. Khe âm thanh chặng 3 trong `soundSlots.js` (mục "Chặng 3").
 Đo bằng bot biết lời giải (mô phỏng `engine.update(1/60)`, `[lạc quan]`): cảnh 1 ~13s, cảnh 2 5–12s, cảnh 3 8–12s, rượt 9–26s; cả luồng có thẻ (Cà rốt → chặng 3 → Đút Dê) ~56s mô phỏng. Người thật: **chưa biết** (sẽ lâu hơn nhiều vì phải tìm lối, dính bẫy). Kiểm thử khi pane ẩn: chụp canvas bằng `toDataURL` gửi về server nhỏ trong scratchpad.
 
-## 4d. Chặng 4 Đút Dê — TRUYỆN TRANH TƯƠNG TÁC (hướng A, chưa commit, chưa người thật chơi)
+## 4d. Chặng 4 Đút Dê — TRUYỆN TRANH TƯƠNG TÁC (hướng A, commit `15866bb`, chưa người thật chơi)
 `src/scenes/act1/FeedGoatStoryScene.js` (key `feedGoatStory`), số ở `BALANCE.feedGoat`, chữ ở `storyContent.act1.feedGoatStory` (bản storybook cũ giữ trong `legacy`). Luồng: chặng 3 → thẻ chặng 4 (`chapterIndex: 3`) → 3 trang chơi + 1 trang lắp súng → `showReward` (súng MK-1) → **Boss** (giữ như cũ).
 Lịch sử: bản "Mức 2" (một màn hình, ná + xoa bụng vòng tròn) bị chê "hơi dễ, nhàm, juice chưa mạnh, đồ họa chưa tới — muốn interactive storybook" → người dùng chọn **A: truyện tranh tương tác**, yêu cầu thêm "dễ hiểu, rõ đối tượng" + "lắp súng có thao tác rõ". Bản Mức 2 lưu ở scratchpad phiên (không trong repo).
 - **Chất liệu = cuốn truyện tranh**: giấy kem có vân + gáy sách, khung viền mực (vẽ dần khi trang mới hiện), chấm bán sắc, chữ tượng thanh trong khung nổ kiểu manga, khung cận cảnh bật ra (ăn `ỰC!`, nhổ `PHỤT!`, phun lửa `PHỪNG!`, khoe linh kiện `BỦM!`), **người chơi tự lật trang** (góc trang cong + tay mờ vuốt). Mỗi trang = 1 khung chính (chuồng Dê) + 1 khung khay món ở dưới + ô tiêu đề (Cua · 3 linh kiện · súng).
@@ -75,11 +75,12 @@ Lịch sử: bản "Mức 2" (một màn hình, ná + xoa bụng vòng tròn) b�
 ## 5. Việc tiếp theo (thứ tự đề xuất)
 1. Người dùng chơi thử Hứng rau **và Cà rốt** trên điện thoại thật (đóng vai người chưa biết lời giải), chỉnh `BALANCE.carrot200iq`.
 2. Thả file âm thanh meme cho các khe chặng 2 (xem `idea` trong `soundSlots.js`).
-3. Chơi thử chặng 3 và **chặng 4** trên điện thoại thật; chỉnh `BALANCE.sneakTrek`, `BALANCE.feedGoat` (nhịp thở, `windR`/`suck`, `tickleSpeed`, móc câu); thả âm thanh cho khe chặng 3–4 (có sẵn `khoan_tu_tu.wav` cho khe `goat_strain`).
-4. Boss / Bác sĩ / Thư theo v2 (Boss còn đồ họa cũ: chuyển từ chặng 4 sang thấy lệch phong cách). Thu thập ảnh/video cá nhân rồi gắn vào `public/media-manifest.json`.
+3. Chơi thử chặng 3 và **chặng 4** trên điện thoại thật; chỉnh `BALANCE.sneakTrek`, `BALANCE.feedGoat` (nhịp thở, giấc mơ `dreamPeriod`, `gutMaxSpeed`, móc câu); thả âm thanh cho khe chặng 3–4 (có sẵn `khoan_tu_tu.wav` cho khe `goat_strain`).
+4. **Đang làm tiếp: Boss** (`src/scenes/act2/BossFightScene.js`, còn đồ họa cũ, lệch phong cách khi chuyển từ chặng 4 sang). Người dùng muốn **xác định lại ý tưởng + đồ họa trước khi code**. Điểm nối đã có: súng MK-1 (`gun_full` SVG), Trái Tim Hắc Hóa (`v2_heart_dark`) đã cài ở chặng 4 (cửa sổ ×2 + xé trang), điểm `boss` cuối bản đồ hành trình.
+5. Bác sĩ / Thư theo v2. Thu thập ảnh/video cá nhân rồi gắn vào `public/media-manifest.json`.
 
 ## 6. Cách chạy & kiểm
 - `npm.cmd run dev` → `http://localhost:5173/?dev=1&scene=catchVeggies` (`?dev=1` hiện menu nhảy màn và gắn `window.__app`).
 - Pane trình duyệt của app bị ẩn thì `requestAnimationFrame` đứng: mô phỏng bằng `__app.engine.update(1/60)` trong vòng lặp + bot đặt `scene.crab.targetX`.
 - Cổng 5173 bận (phiên khác) → `.claude/launch.json` có `game-dev-2` chạy cổng 5174.
-- Build: `npm.cmd run build`. Chặng 4 (truyện tranh): chưa commit. Chặng 3: `7422b39`. Cà rốt v2: `8d5c826`; Hứng rau v2: `26aec45`; baseline `0b462aa`.
+- Build: `npm.cmd run build`. Chặng 4 (truyện tranh): `15866bb`. Chặng 3: `7422b39`. Cà rốt v2: `8d5c826`; Hứng rau v2: `26aec45`; baseline `0b462aa`.
