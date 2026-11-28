@@ -72,7 +72,7 @@ Lịch sử: bản "Mức 2" (một màn hình, ná + xoa bụng vòng tròn) b�
 - Sprite mới (từ bản trước, vẫn dùng): `v2_goat_inhale/exhale/giggle`, `v2_gun_body/barrel/core/full` (khóa `gun_*` trỏ SVG → Boss đổi theo, Boss vẽ súng giữ tỉ lệ 3:2), `v2_heart_dark`, nền `v2_bg_goatpen.svg` (vẽ lệch lên 44px trong khung chính). Khe âm thanh chặng 4: 33 khe (thêm `tray_pick`, `dream_switch`, `goat_spit/burp/fire`, `page_turn`, `ink_in`, `screw_turn`, `barrel_ram`, `core_charge`, `gun_fire`, `page_rip`).
 Đo bằng bot (mô phỏng `engine.update(1/60)`, gọi thẳng `_onDown/_onMove/_onUp`, `[lạc quan]` vì bot biết lực kéo lý tưởng): biết lời giải 61s; canh nhịp + lệch tay ±10px + trễ 0,3s + rung ±10px khi đẩy ruột 61–65s; bắn bừa không canh nhịp, chọn món bừa 231s (bị hất 56 lần, dính câu 10). Đẩy ruột: rung ±25–30px vẫn qua; đẩy cố định 280px/s qua màn 72s (bị đạp 1 lần nhờ trợ giúp nới ngưỡng); đẩy cố định 400px/s vẫn kẹt ở trang 3 (trần 364px/s) — người thật phải chậm lại. Kéo nòng chậm bị bật lại đúng ý. Đã sửa lỗi chạm trong lúc khựng hình bị nuốt. Người thật: **chưa biết** — rủi ro: dò lực kéo khi chỉ có 4 chấm, đọc giấc mơ + nhịp thở cùng lúc ở trang 3 (khói che), ngưỡng đẩy ruột 260px/s có thể chặt với người chơi tay nhanh.
 
-## 4e. Boss v2 — Tim Hắc Hóa (luồng chơi + tranh AI 2 đợt + meme thật, CHƯA commit)
+## 4e. Boss v2 — Tim Hắc Hóa (luồng chơi + tranh AI 2 đợt + meme thật, commit `df27355`, chưa người thật chơi)
 `src/scenes/act2/BossFightScene.js` (viết lại hẳn), `HealStoryScene.js` (tab bơm máu viết lại), số ở `BALANCE.bossFight.v2`
 (khóa cũ của bossFight giữ nguyên, bản v2 không đọc), chữ ở `storyContent.act2.bossFight` (bản cũ trong `legacy`), 45 khe `boss_*`/`tug_*`/`heal_*`… trong `soundSlots.js`.
 Người dùng muốn boss là đoạn **hoàn thiện nhất**, nhiều biến tấu kiểu Undertale/Cuphead/Just Shapes & Beats; boss **tsundere** (miệng đuổi, luật níu kéo, không nói "thích/yêu"); có thoại + biến hình giữa phase để rảnh tay ngắm; Cua chỉ đi trái-phải (trừ phase mất súng).
@@ -104,4 +104,4 @@ Bot trọn màn với đủ tranh + meme: 160s mô phỏng, hẹo 3 lần, gạt
 - Pane trình duyệt của app bị ẩn thì `requestAnimationFrame` đứng: mô phỏng bằng `__app.engine.update(1/60)` trong vòng lặp + bot đặt `scene.crab.targetX`.
 - Cổng 5173 bận (phiên khác) → `.claude/launch.json` có `game-dev-2` chạy cổng 5174.
 - Bot Boss: `scratchpad/bot.js` (phiên 2026-11-28, không trong repo) — mô phỏng + chụp canvas gửi server nhỏ; mẫu dùng: nạp file → `__BOT({react})` gọi mỗi khung trước `engine.update`.
-- Build: `npm.cmd run build`. Chặng 4 (truyện tranh): `15866bb`. Chặng 3: `7422b39`. Cà rốt v2: `8d5c826`; Hứng rau v2: `26aec45`; baseline `0b462aa`.
+- Build: `npm.cmd run build`. Boss v2: `df27355`. Chặng 4 (truyện tranh): `15866bb`. Chặng 3: `7422b39`. Cà rốt v2: `8d5c826`; Hứng rau v2: `26aec45`; baseline `0b462aa`.
