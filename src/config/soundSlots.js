@@ -162,7 +162,34 @@ export const SOUND_SLOTS = {
   finish_miss:       { synth: 'boing',   voice: false, idea: 'Kết liễu lệch nhịp: tiếng "bụp" lép' },
   boss_shatter:      { synth: 'choir',   voice: true,  idea: 'Vỏ tim vỡ tan: tiếng kính vỡ + thánh ca' },
   boss_flee:         { synth: 'boing',   voice: true,  idea: 'Lõi tim đỏ mặt bỏ chạy: "Vút!", tiếng chạy trốn hoạt hình' },
-  shard_pick:        { synth: 'sparkle', voice: false, idea: 'Nhặt mảnh tim: tiếng "ting" trong trẻo' }
+  shard_pick:        { synth: 'sparkle', voice: false, idea: 'Nhặt mảnh tim: tiếng "ting" trong trẻo' },
+
+  // —— Hồi 3: Sổ vá tim ——
+  book_drop:     { synth: 'boom',    voice: false, idea: '3 mảnh vỏ rơi bịch xuống trang sổ' },
+  scratch:       { synth: 'pop',     voice: false, idea: 'Cào lớp đen: tiếng sột soạt, cào giấy (rất ngắn, phát liên tục)' },
+  photo_reveal:  { synth: 'sparkle', voice: true,  idea: 'Lộ ảnh kỷ niệm: "ting", "wow", tiếng nhạc hộp' },
+  photo_zoom:    { synth: 'rise',    voice: false, idea: 'Ảnh phóng to ra giữa: tiếng vút nhẹ' },
+  core_peek:     { synth: 'boing',   voice: true,  idea: 'Lõi hồng ló mặt: "Hứ", "lêu lêu", tiếng hí hửng' },
+  core_snatch:   { synth: 'boing',   voice: true,  idea: 'Lõi hồng giật mảnh bỏ chạy: "Vút!", tiếng chạy hoạt hình' },
+  core_caught:   { synth: 'pop',     voice: true,  idea: 'Chạm trúng lõi hồng: "Á!", "Ui da", tiếng bóp còi' },
+  core_give:     { synth: 'choir',   voice: true,  idea: 'Lõi hồng trả mảnh, đỏ mặt: "Hứ!", "Cho mượn thôi đó"' },
+  piece_pick:    { synth: 'pop',     voice: false, idea: 'Nhấc mảnh ảnh lên' },
+  piece_snap:    { synth: 'sparkle', voice: false, idea: 'Mảnh khớp vào khuôn: tiếng "cạch" + ting' },
+  tape_pull:     { synth: 'rise',    voice: false, idea: 'Kéo băng dính: tiếng xé băng keo rẹt rẹt' },
+  tape_wrinkle:  { synth: 'fart',    voice: true,  idea: 'Băng nhăn rơi: "Ơ...", tiếng vò giấy' },
+  tape_stick:    { synth: 'sparkle', voice: false, idea: 'Dán xong một vết: tiếng vỗ bộp + ting' },
+  heart_beat:    { synth: 'pop',     voice: false, idea: 'Tim đập khi giữ: "thình" trầm ngắn' },
+  heart_alive:   { synth: 'choir',   voice: true,  idea: 'Tim sống lại, lõi hồng nhào vào: nhạc lãng mạn, "awww"' },
+  book_close:    { synth: 'boom',    voice: false, idea: 'Gấp sổ: tiếng sập bìa sách' },
+
+  // —— Hồi 3: Thư ——
+  letter_open:   { synth: 'sparkle', voice: false, idea: 'Mở phong bì: tiếng xé giấy, nhạc hộp' },
+  card_flip:     { synth: 'rise',    voice: false, idea: 'Lật thư: tiếng lật giấy' },
+  turn_side:     { synth: 'choir',   voice: true,  idea: '"Quay sang bên cạnh": nhạc nền lắng, tiếng tim đập' },
+  reject_cross:  { synth: 'boing',   voice: true,  idea: 'Bấm Chê lần đầu: "Không có cửa đâu", tiếng gạch bút' },
+  reject_run:    { synth: 'boing',   voice: true,  idea: 'Nút Chê chạy trốn: "Vèo", "Bắt được tui hông?"' },
+  accept:        { synth: 'fanfare', voice: true,  idea: 'Bấm Đồng ý: nhạc cưới, pháo hoa, "Yeah!"' },
+  seal_stamp:    { synth: 'boom',    voice: false, idea: 'Đóng dấu giấy chứng nhận: tiếng cộp' }
 };
 
 export const SOUND_SLOT_DIR = 'assets/sounds/meme';

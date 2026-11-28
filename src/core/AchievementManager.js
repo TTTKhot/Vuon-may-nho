@@ -1,7 +1,8 @@
 import { BALANCE } from '../config/gameConfig.js';
 
 export class AchievementManager {
-  constructor({ hudLayer, state, audio, content }) {
+  constructor({ hudLayer, state, audio, content, assets }) {
+    this.assets = assets;
     this.hudLayer = hudLayer;
     this.state = state;
     this.audio = audio;
@@ -25,16 +26,17 @@ export class AchievementManager {
     }));
   }
 
+  // Thành tựu v2: mỗi mục khai báo `stat` + `min` trong storyContent.achievements
+  // (min là số, true, hoặc đường dẫn trong BALANCE như 'catchVeggies.comboAchievementTarget').
   evaluate(stats) {
-    if (stats.centerSniperTaps >= 5) this.unlock('sniper');
-    if (stats.maxCatchCombo >= BALANCE.catchVeggies.comboAchievementTarget) this.unlock('perfect');
-    if (stats.bossPhase1BestSec !== null && stats.bossPhase1BestSec < BALANCE.bossFight.speedrunThresholdSec) {
-      this.unlock('speedrun');
+    for (const def of Object.values(this.content.achievements || {})) {
+      if (!def.stat) continue;
+      const v = stats[def.stat];
+      let min = def.min;
+      if (typeof min === 'string') min = min.split('.').reduce((o, k) => o?.[k], BALANCE);
+      const ok = min === true ? v === true : typeof v === 'number' && typeof min === 'number' && v >= min;
+      if (ok) this.unlock(def.id);
     }
-    if (stats.marioDeaths >= BALANCE.trapMario.deathAchievementTarget) this.unlock('cat_mario');
-    if (stats.healTriggeredCount >= 1) this.unlock('snack_lover');
-    if (stats.totalTaps >= 100) this.unlock('click_god');
-    if (stats.gameCompleted) this.unlock('patient');
   }
 
   unlock(achievementId) {
@@ -57,13 +59,11 @@ export class AchievementManager {
 
     const el = document.createElement('div');
     el.className = 'achievement-toast';
+    el.classList.add('v2');
+    const img = def.sprite ? this.assets?.getImageSrc?.(def.sprite) : '';
     el.innerHTML = `
-      <div class="achievement-toast-icon">${def.icon}</div>
-      <div>
-        <div class="achievement-toast-title">Mở khóa thành tựu!</div>
-        <div class="achievement-toast-name">${def.name}</div>
-        <div class="achievement-toast-desc">${def.desc}</div>
-      </div>
+      <div class="achievement-toast-icon">${img ? `<img src="${img}" alt="">` : def.icon || '★'}</div>
+      <div class="achievement-toast-name">${def.name}</div>
     `;
     this.hudLayer.appendChild(el);
     this.activeToast = el;

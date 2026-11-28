@@ -427,6 +427,16 @@ export class AssetManager {
       };
     }));
 
+    // video trong thư (hồi 3)
+    const lv = this.manifest.letterVideo;
+    this.letterVideo = null;
+    if (lv?.src) {
+      const ok = await this._headAssetValid(lv.src, ['video/']);
+      const posterOk = lv.poster ? await this._headAssetValid(lv.poster, ['image/']) : false;
+      this.letterVideo = { src: lv.src, poster: posterOk ? lv.poster : '', available: ok };
+      if (!ok) console.warn('[Assets] chưa có video thư:', lv.src);
+    }
+
     if (this.manifest.endingPhoto) {
       const ok = await this._headAssetValid(this.manifest.endingPhoto, ['image/']);
       this.endingPhotoSrc = ok ? this.manifest.endingPhoto : this._makeEndingPlaceholder();
@@ -621,6 +631,10 @@ export class AssetManager {
       caption: 'Khoảnh khắc dễ thương của Cua & Dê!',
       placeholderSrc: this._makeMemoryPlaceholder(n, `Mảnh ký ức #${n}`)
     }));
+  }
+
+  getLetterVideo() {
+    return this.letterVideo || { src: '', poster: '', available: false };
   }
 
   getEasterEgg() {

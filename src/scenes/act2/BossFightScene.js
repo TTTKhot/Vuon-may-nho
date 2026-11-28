@@ -1453,6 +1453,7 @@ export class BossFightScene {
         s.vy = rand(-520, -360);
         s.vr = rand(-8, 8);
         this.stats.flicked += 1;
+        this.app.state?.bump?.('memesFlicked');
         this._slot('sticker_flick', { volume: 0.7 });
         this._stamp(this.S.flick, s.x, s.y - 40, { size: 34, color: '#ffd166', life: 0.6 });
         return true;

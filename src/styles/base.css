@@ -866,3 +866,64 @@ html, body {
   from { opacity: 0; }
   to { opacity: 1; }
 }
+
+
+/* —— v2: toast huy hiệu + bảng huy hiệu sticker —— */
+.achievement-toast.v2 {
+  width: auto;
+  max-width: 300px;
+  padding: 6px 16px 6px 6px;
+  border-radius: 999px;
+  background: #fffaf3;
+  border: 3px solid #3d2326;
+  color: #3d2326;
+  box-shadow: 0 4px 0 #3d2326;
+}
+.achievement-toast.v2 .achievement-toast-icon {
+  width: 44px; height: 44px; border-radius: 50%;
+  background: #ffd166; border: 2.5px solid #3d2326;
+  display: flex; align-items: center; justify-content: center; overflow: hidden;
+}
+.achievement-toast.v2 .achievement-toast-icon img { width: 38px; height: 38px; object-fit: contain; }
+.achievement-toast.v2 .achievement-toast-name { font-family: Coiny, sans-serif; font-weight: 400; font-size: 16px; }
+.badge-board-backdrop { background: rgba(61, 35, 38, 0.55); }
+.badge-board {
+  position: relative;
+  width: 340px; max-height: 720px; overflow-y: auto;
+  padding: 26px 16px 18px;
+  background: #ecd3ad;
+  background-image: radial-gradient(rgba(122, 86, 80, 0.12) 1px, transparent 1.4px);
+  background-size: 9px 9px;
+  border-radius: 10px;
+  box-shadow: 0 8px 0 rgba(61, 35, 38, 0.35);
+  transform: rotate(-1deg);
+  animation: badgeBoardIn 0.3s ease-out;
+}
+@keyframes badgeBoardIn { from { transform: scale(0.6) rotate(-6deg); opacity: 0; } to { transform: rotate(-1deg); opacity: 1; } }
+.badge-board-tape {
+  position: absolute; top: -12px; left: 50%; width: 120px; height: 28px; margin-left: -60px;
+  background: rgba(255, 143, 171, 0.8); transform: rotate(3deg);
+  background-image: radial-gradient(#fff 2px, transparent 2.5px); background-size: 14px 14px;
+}
+.badge-board-title {
+  font-family: Coiny, sans-serif; font-size: 30px; text-align: center; color: #fffaf3;
+  -webkit-text-stroke: 6px #3d2326; paint-order: stroke fill; margin-bottom: 12px;
+}
+.badge-board-title span { color: #ffd166; font-size: 22px; }
+.badge-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px 8px; }
+.badge { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.badge-disc {
+  position: relative; width: 78px; height: 78px; border-radius: 50%;
+  background: #fffaf3; border: 4px solid #3d2326; box-shadow: 0 0 0 4px #fff, 0 5px 0 4px rgba(61,35,38,0.25);
+  display: flex; align-items: center; justify-content: center; overflow: hidden;
+}
+.badge.on .badge-disc { background: radial-gradient(circle at 35% 30%, #fff3c4, #ffd166 60%, #ffb703); }
+.badge.on:nth-child(odd) .badge-disc { transform: rotate(-6deg); }
+.badge.on:nth-child(even) .badge-disc { transform: rotate(5deg); }
+.badge-disc img { width: 64px; height: 64px; object-fit: contain; }
+.badge.off .badge-disc img { filter: grayscale(1) brightness(0.2); opacity: 0.25; }
+.badge-disc b { position: absolute; font-family: Coiny, sans-serif; font-size: 34px; color: #a98f86; }
+.badge-name { margin-top: 6px; font-family: Coiny, sans-serif; font-size: 12.5px; line-height: 1.1; color: #3d2326; }
+.badge.off .badge-name { color: #a98f86; }
+.badge-desc { font-family: Mali, sans-serif; font-size: 10.5px; font-weight: 600; color: #7a5650; line-height: 1.2; margin-top: 2px; }
+.badge-close { position: absolute; top: 8px; right: 10px; }

@@ -104,6 +104,14 @@ export class GameState {
     this._achievementManager?.evaluate(this.stats);
   }
 
+  // đếm chung cho thành tựu v2 (wormPulls, goatSpits, memesFlicked, rejectTaps…)
+  bump(key, n = 1) {
+    this.stats[key] = (Number(this.stats[key]) || 0) + n;
+    this._save();
+    this._achievementManager?.evaluate(this.stats);
+    return this.stats[key];
+  }
+
   markGameCompleted() {
     this.stats.gameCompleted = true;
     this._save();

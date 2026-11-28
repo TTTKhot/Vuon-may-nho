@@ -51,7 +51,7 @@ async function bootstrap() {
   const audio = new AudioManager({ hudLayer });
   const input = new InputManager({ stageEl, state, audio });
   const particles = new ParticleSystem();
-  const achievements = new AchievementManager({ hudLayer, state, audio, content: STORY_CONTENT });
+  const achievements = new AchievementManager({ hudLayer, state, audio, content: STORY_CONTENT, assets });
   const scenes = new SceneManager({ uiLayer, hudLayer, app });
   const engine = new Engine({ stageEl, canvas, app });
 

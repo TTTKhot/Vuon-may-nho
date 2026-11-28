@@ -233,7 +233,7 @@ export const BALANCE = {
       // Cua + súng MK-1
       crabHp: 3,
       iFrames: 1.4, // giây miễn thương sau khi dính đòn
-      fireInterval: 0.13, // tự bắn
+      fireInterval: 0.1, // tự bắn
       shotSpeed: 760,
       superPerHit: 0.011, // mỗi phát trúng nạp siêu đạn
       superPerGold: 0.34, // hứng tim vàng "lỡ tay"
@@ -249,7 +249,7 @@ export const BALANCE = {
       spikeUp: 0.6,
       thornFlight: 1.15, // gai ném: thời gian bay (giây)
       // Phase 2 — Nhịp Tim: bị cướp súng, đi khắp màn hình để né
-      p2Beats: 44,
+      p2Beats: 60,
       p2Bpm: [96, 136],
       ringSpeed: [250, 330],
       ringGap: 136, // bề rộng khe (px) — hằng số theo px nên xa hay gần đều lách được
@@ -266,8 +266,8 @@ export const BALANCE = {
       flipEndBeat: 38,
       swayMax: 0.24, // lắc sàn đấu (radian)
       // Giành lại súng (bấm liên tục)
-      tugTap: 0.013, // ~90 cú bấm nếu bấm 7 cú/giây
-      tugPull: 0.045, // boss kéo về mỗi giây (yếu dần theo thời gian, tối thiểu 40%)
+      tugTap: 0.012, // ~90 cú bấm nếu bấm 7 cú/giây
+      tugPull: 0.06, // boss kéo về mỗi giây (yếu dần theo thời gian, tối thiểu 40%)
       tugStart: 0.3,
       tugYankAt: 0.04,
       tugAfterYank: 0.36,
@@ -291,5 +291,25 @@ export const BALANCE = {
   },
   doctorHeart: {
     heartbeatHoldSeconds: 3.0
+  },
+  // v2: Sổ vá tim (DoctorHeartScene) + Thư (EndingLetterScene). Khối doctorHeart ở trên là bản cũ, không còn đọc.
+  scrapbook: {
+    scratchRadius: 20,       // bán kính nét cào (px)
+    scratchDone: 0.8,        // cào sạch bao nhiêu phần thì lộ ảnh
+    photoMinView: 1.5,       // ảnh phóng to phải đứng ít nhất bấy nhiêu giây mới chạm đóng được
+    snapDist: 42,            // kéo mảnh cách chỗ khớp bao nhiêu px thì hít vào
+    peekSeconds: 1.35,       // lõi hồng ló mặt bao lâu (giữ mảnh thứ 3)
+    peekGap: [0.7, 1.5],     // nghỉ giữa 2 lần ló
+    catchesNeeded: 3,        // chạm trúng mấy lần thì trả mảnh
+    tapeTolerance: 20,       // lệch khỏi vết nứt bao nhiêu px thì băng nhăn
+    tapeWobbleSeconds: 0.2,  // lệch liên tục bấy nhiêu giây mới tính
+    holdSeconds: 4,        // giữ tim bao lâu
+    holdDecay: 0.8,          // thả tay thì tụt bao nhiêu phần mỗi giây
+    hintIdle: 5              // đứng yên bấy nhiêu giây thì tay mờ diễn lại
+  },
+  letter: {
+    flipAfter: 3,            // video chạy ít nhất bấy nhiêu giây mới hiện LẬT! (hết video thì hiện luôn)
+    buttonsAfter: 3.5,       // mặt sau hiện bao lâu thì 2 nút mới trồi lên
+    rejectRuns: 5            // nút Chê chạy mấy lần thì biến mất
   }
 };

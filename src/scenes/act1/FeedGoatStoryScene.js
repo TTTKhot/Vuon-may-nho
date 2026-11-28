@@ -794,6 +794,7 @@ export class FeedGoatStoryScene {
     f.vy = 200;
     f.vr = 18;
     this.stats.wrong++;
+    this.app.state?.bump?.('goatSpits');
     this.fails[this.page]++;
     this.goat.shake = 1;
     this._freeze(0.08);

@@ -342,6 +342,7 @@ export class Carrot200IQScene {
     this.tunnel = { t: 0 };
     this.dropDelay = TUNNEL_SECONDS;
     this.yanks += 1;
+    this.app.state?.bump?.('wormPulls');
     this.fails += 1;
     const before = this._filledCells();
     this.pull = CFG.wormResetTo;

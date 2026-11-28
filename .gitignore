@@ -5,3 +5,6 @@ dist/
 
 # Ảnh gốc AI (lớn) — chỉ dùng để tách nền bằng tools/boss-cutout.html; bản đã tách nằm ở public/assets/sprites/boss/
 art_raw/
+
+# ảnh/video kỷ niệm cá nhân (không đưa lên git)
+public/assets/personal/memories/

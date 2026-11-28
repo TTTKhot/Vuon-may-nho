@@ -59,23 +59,22 @@
       "id": "shard_1",
       "type": "image",
       "src": "assets/personal/memories/memory_1.jpg",
-      "title": "Mảnh ký ức #1",
-      "caption": "Khoảnh khắc đầu tiên thấy mặt Cua lườm Dê cực gắt..."
+      "caption": "13/01/2026",
+      "focus": 0.45
     },
     {
       "id": "shard_2",
-      "type": "video",
-      "src": "assets/personal/memories/memory_2.mp4",
-      "poster": "assets/personal/memories/memory_2_poster.jpg",
-      "title": "Mảnh ký ức #2",
-      "caption": "Một khoảnh khắc siêu cưng của tụi mình..."
+      "type": "image",
+      "src": "assets/personal/memories/memory_2.jpg",
+      "caption": "14/03/2026",
+      "focus": 0.55
     },
     {
       "id": "shard_3",
       "type": "image",
       "src": "assets/personal/memories/memory_3.jpg",
-      "title": "Mảnh ký ức #3",
-      "caption": "Và mảnh cuối cùng nè cục cưng..."
+      "caption": "25/11/2026",
+      "focus": 0.65
     }
   ],
   "easterEgg": {
@@ -83,5 +82,9 @@
     "description": "Chỗ này dành riêng cho Hồng Anh coi lại mấy pha dìm hàng!",
     "featuredVideo": "assets/personal/memories/secret_clip.mp4"
   },
-  "endingPhoto": "assets/personal/memories/couple_best.jpg"
+  "endingPhoto": "assets/personal/memories/couple_best.jpg",
+  "letterVideo": {
+    "src": "assets/personal/memories/letter.mp4",
+    "poster": "assets/personal/memories/letter_poster.jpg"
+  }
 }

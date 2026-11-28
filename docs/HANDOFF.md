@@ -1,4 +1,4 @@
-# HANDOFF — Vườn Mây Nhỏ (game tỏ tình Cua 🦀 & Dê 🐐) — trạng thái 2026-11-28 (Boss v2: luồng chơi + tranh AI 2 đợt + meme thật đã ghép)
+# HANDOFF — Vườn Mây Nhỏ (game tỏ tình Cua 🦀 & Dê 🐐) — trạng thái 2026-11-28 (Boss v2 xong; Hồi 3 v2 Sổ vá tim + Thư đã làm, chưa commit)
 
 Đọc file này + `docs/STYLE_GUIDE.md` trước khi làm gì. `docs/GDD.md` là ý tưởng gốc; chỗ nào khác file này thì **file này thắng**.
 Bản HANDOFF cũ ("Option B", 3 phong cách cho 3 hồi) đã bỏ — xem lại trong git `0b462aa` nếu cần.
@@ -16,7 +16,7 @@ Bản HANDOFF cũ ("Option B", 3 phong cách cho 3 hồi) đã bỏ — xem lạ
 - Juice bắt buộc: nhún/nghiêng/bẹp-giãn, bóng dưới đất, vật bay lên thanh có vệt sáng, số +N/-N rõ, rung + chớp đỏ khi dính bẫy.
 
 ## 3. Cấu trúc game mới (bản đồ hành trình 4 điểm trong `storyContent.journey`)
-Start → **Hứng rau** (xong v2) → **Cà rốt 200IQ** (v2, chưa người thật chơi) → **Rình đêm** (gộp Rình trộm + Cat Mario, v2, chưa người thật chơi) → **Đút Dê** (v2, chưa người thật chơi) → Boss → Bác sĩ vá tim + Thư tỏ tình.
+Start → **Hứng rau** (xong v2) → **Cà rốt 200IQ** (v2, chưa người thật chơi) → **Rình đêm** (gộp Rình trộm + Cat Mario, v2, chưa người thật chơi) → **Đút Dê** (v2, chưa người thật chơi) → Boss → **Sổ vá tim** (truyện ẩn, không có điểm trên bản đồ) → **Thư** (v2, mục 4f).
 Bản đồ giờ có **5 điểm**: thêm `boss` (`v2_heart_dark`) ở cuối — hiện "?" tới khi thẻ thưởng chặng 4 lộ ra.
 
 ## 4. Màn Hứng rau — đã xong (bản mẫu chuẩn để nhân ra)
@@ -92,12 +92,22 @@ Người dùng muốn boss là đoạn **hoàn thiện nhất**, nhiều biến 
 **Meme thật** (6 ảnh tự sướng trong `public/assets/personal/memes/`, khai báo ở `media-manifest.json` với `caption`, `tags`, `focus` = điểm canh mặt theo chiều dọc): trêu `troll` = leuleu (Dê lè lưỡi), baby2 (cười đểu); dỗi `sulk` = hu (lườm), meo (mếu), baby1 (chu môi); `cute` = chu; `sticker` = tất cả trừ meo. Dùng ở: chặng 1 meme rơi (troll) + đập màn khi dính bẫy (sulk), chặng 2 sâu kéo tụt (troll), chặng 3 bị Bác bắt (sulk), chặng 4 Dê nhổ (sulk), Boss P3 meme dán màn (sticker, khung polaroid dọc). `AssetManager.getRandomMeme(tag)`, `memeCrop()` (cắt phủ kín giữ mặt); `MemePopup.show({ tag, cooldown, realOnly })` — giãn cách 5–10s. Đã sửa lỗi cũ: hiệu ứng `popZoom` ghi đè `transform` làm thẻ meme lệch phải/bị cắt → keyframes riêng `memePop`.
 Bot trọn màn với đủ tranh + meme: 160s mô phỏng, hẹo 3 lần, gạt 4 meme `[lạc quan]`.
 
+## 4f. Hồi 3 v2 — Sổ vá tim + Thư (chưa commit, chưa người thật chơi)
+Người dùng chọn hướng **B "Sổ dán kỷ niệm" + vài nét của A** (lõi hồng tsundere, nét nhịp tim), **mức 3**, không làm ảnh mẫu trước. Tỏ tình **ngoài đời**: game chỉ dọn đường tới "Quay sang bên cạnh".
+`src/scenes/act3/DoctorHeartScene.js` (key `doctorHeart`, viết lại hẳn), `EndingLetterScene.js` (viết lại hẳn), số ở `BALANCE.scrapbook` + `BALANCE.letter` (khối `doctorHeart` cũ giữ, không đọc), chữ ở `storyContent.act3.scrapbook` / `act3.letter` (khối cũ `doctorHeart`/`endingLetter` giữ, không đọc), 23 khe âm thanh mới (mục "Hồi 3" trong `soundSlots.js`).
+- **Sổ vá tim** (không câu thoại nào): trang sổ kraft gáy lò xo trên bàn gỗ, 3 mảnh vỏ đen của Boss rơi xuống `THỊCH!`, lõi hồng ló mặt rình. `CÀO!` lớp vỏ (thẻ cào, ≥ `scratchDone` 70%) → lộ ảnh `memory_1..3` → **polaroid phóng to** để ngắm, chạm để cất (≥ `photoMinView`). `GHÉP!` kéo 3 mảnh ảnh vào khuôn tim nét đứt (`snapDist`). **Bất ngờ**: ghép xong mảnh 2 thì lõi hồng `VÚT!` giật mảnh 3, ló mặt ở mép trái/phải/dưới (`peekSeconds`) → `CHẠM!` trúng 3 lần → nó đỏ mặt `HỨ!` trả mảnh. `DÁN!` kéo cuộn băng washi dọc 2 vết nứt (lệch > `tapeTolerance` liên tục `tapeWobbleSeconds` → `NHĂN!` băng rơi, kéo lại từ đầu; thả tay giữa chừng thì kéo tiếp được). **Cao trào** `GIỮ!` tim: nét bút nhịp tim chạy dưới trang, rung máy, lõi hồng tụt xuống từ mép trên đỏ mặt dần; đủ `holdSeconds` → lõi hồng nhào vào giữa tim `THÌNH!` → `GẤP!` vuốt ngang gập sổ → bìa vải hồng có nhãn tim → chạm → Thư.
+- **Thư**: phong bì kraft dấu sáp tim rơi xuống `MỞ!` → lá thư bay ra phát **video** (`media-manifest.json` → `letterVideo`, gọi `play()` ngay trong cú chạm để điện thoại cho phát có tiếng; nhạc nền tắt khi xem) → `LẬT!` (hiện sau `flipAfter` giây hoặc khi hết video) → mặt sau **"QUAY SANG BÊN CẠNH"** + mũi tên + Dê ở phía `storyContent.act3.letter.turnSide` (mặc định `right` — **người dùng kiểm lại mình ngồi bên nào**) → sau `buttonsAfter` giây trồi 2 nút. `CHÊ` lần 1: lõi hồng nhảy ra gạch chữ; bấm tiếp: nút chạy trốn, nhỏ dần, sau `rejectRuns` lần thì biến mất. `ĐỒNG Ý` → pháo giấy + **Giấy chứng nhận kết hôn** (vui, "Vườn Mây Nhỏ cấp", ngày tự điền, ảnh memory đầu tiên, dấu `ĐÃ DUYỆT` đóng xuống) + nút `HUY HIỆU`.
+- Dev: `goTo('doctorHeart', { start: 'assemble' | 'snatch' | 'tape' | 'hold' })`.
+- **Thành tựu v2**: `storyContent.achievements` giờ là 9 huy hiệu sticker (`sprite`, `stat`, `min`; bản emoji cũ ở `achievementsLegacy`). `AchievementManager.evaluate` đọc chung `stat ≥ min`; `GameState.bump(key)` để đếm mới: `wormPulls` (Cà rốt), `goatSpits` (Đút Dê), `memesFlicked` (Boss), `rejectTaps` (Thư). Toast gọn (sticker + tên), bảng huy hiệu kiểu trang sổ (chưa mở = bóng xám "???").
+- **File cá nhân người dùng cần thả** (thiếu thì có ảnh giữ chỗ + cảnh báo console): `public/assets/personal/memories/memory_1.jpg`, `memory_2.jpg`, `memory_3.jpg` (chú thích ngắn tùy chọn: `caption` trong manifest, hiện dưới polaroid; `focus` = điểm canh mặt theo chiều dọc), `letter.mp4` (H.264; tùy chọn `letter_poster.jpg`).
+- Đo bằng bot (mô phỏng `engine.update(1/60)`, gọi thẳng `_onDown/_onMove/_onUp`, cào theo hàng, phản xạ 0,35s, `[lạc quan]`): Sổ vá tim từ lúc được cào tới lúc gập sổ ~40s (cào 3 mảnh ~11s, ngắm 3 ảnh, giật mảnh 3 lần ló, dán 2 băng không nhăn). Thư: kiểm từng bước bằng tay qua DOM (video chưa có file nên chỉ thấy ảnh giữ chỗ). Boss `_finish()` → Sổ vá tim: đã kiểm. Người thật: **chưa biết**. Rủi ro: cào có thể quá nhanh (1 lần quẹt lộ 84% mảnh trái — chỉnh `scratchRadius`/`scratchDone`), video có tiếng trên Xiaomi chưa kiểm, nút Chê chạy trên màn hình nhỏ.
+
 ## 5. Việc tiếp theo (thứ tự đề xuất)
 1. Người dùng chơi thử Hứng rau **và Cà rốt** trên điện thoại thật (đóng vai người chưa biết lời giải), chỉnh `BALANCE.carrot200iq`.
 2. Thả file âm thanh meme cho các khe chặng 2 (xem `idea` trong `soundSlots.js`).
 3. Chơi thử chặng 3 và **chặng 4** trên điện thoại thật; chỉnh `BALANCE.sneakTrek`, `BALANCE.feedGoat` (nhịp thở, giấc mơ `dreamPeriod`, `gutMaxSpeed`, móc câu); thả âm thanh cho khe chặng 3–4 (có sẵn `khoan_tu_tu.wav` cho khe `goat_strain`).
 4. **Đang làm: Boss v2 (mục 4e)** — người dùng chơi thử trên điện thoại (Honor 200; máy bạn gái Xiaomi 15T, có bật tiếng) → chỉnh độ khó P2, thả âm thanh cho khe `boss_*`, ảnh meme cá nhân, sửa câu `whisper`.
-5. Bác sĩ / Thư theo v2. Thu thập ảnh/video cá nhân rồi gắn vào `public/media-manifest.json`.
+5. **Hồi 3 v2 (mục 4f)**: thả 3 ảnh + 1 video, kiểm `turnSide`, chơi thử Boss → Sổ vá tim → Thư trên Xiaomi 15T có tiếng (video phát có tiếng không?), thả âm thanh cho khe Hồi 3.
 
 ## 6. Cách chạy & kiểm
 - `npm.cmd run dev` → `http://localhost:5173/?dev=1&scene=catchVeggies` (`?dev=1` hiện menu nhảy màn và gắn `window.__app`).

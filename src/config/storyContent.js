@@ -343,6 +343,37 @@ export const STORY_CONTENT = {
   },
 
   act3: {
+    // —— v2: Sổ vá tim (DoctorHeartScene) — gần như không chữ, chỉ động từ + tượng thanh ——
+    scrapbook: {
+      stamps: {
+        scratch: 'CÀO!', ting: 'TING!', fit: 'GHÉP!', snap: 'KHỚP!', snatch: 'VÚT!', tap: 'CHẠM!',
+        caught: 'BẮT!', hmph: 'HỨ!', tape: 'DÁN!', wrinkle: 'NHĂN!', stick: 'DÍNH!', hold: 'GIỮ!',
+        beat: 'THÌNH!', fold: 'GẤP!', thud: 'THỊCH!'
+      }
+    },
+    // —— v2: Thư (EndingLetterScene) — video kỷ niệm → lật thư → "Quay sang bên cạnh" → Đồng ý / Chê ——
+    letter: {
+      stamps: { open: 'MỞ!', flip: 'LẬT!', run: 'VÈO!' },
+      turnText: 'QUAY SANG BÊN CẠNH',
+      // phía người làm (Dê) ngồi so với người chơi: 'right' hoặc 'left' — mũi tên chỉ theo
+      turnSide: 'right',
+      acceptBtn: 'ĐỒNG Ý',
+      rejectBtn: 'CHÊ',
+      certificate: {
+        title: 'GIẤY CHỨNG NHẬN KẾT HÔN',
+        issuer: 'Vườn Mây Nhỏ cấp',
+        rows: [
+          ['Vợ', 'Cua · Hồng Anh'],
+          ['Chồng', 'Dê'],
+          ['Ngày', '{date}'],
+          ['Hiệu lực', 'Trọn đời'],
+          ['Quyền lợi', 'Oreo & sữa chua không giới hạn']
+        ],
+        seal: 'ĐÃ DUYỆT',
+        badgesBtn: 'HUY HIỆU'
+      }
+    },
+
     doctorHeart: {
       part1Title: '3.1 • 3 Mảnh Vỡ Kỷ Niệm',
       part1Hint: 'Chạm vào từng mảnh tim phát sáng để mở ký ức bên trong',
@@ -412,7 +443,21 @@ export const STORY_CONTENT = {
     }
   },
 
+  // Thành tựu v2: huy hiệu sticker (sprite), mở bằng `stat` ≥ `min` (xem AchievementManager.evaluate).
+  // Bản cũ (emoji, trỏ màn đã xóa) giữ ở achievementsLegacy, không còn đọc.
   achievements: {
+    perfect: { id: 'perfect', sprite: 'v2_lettuce', name: 'Tay Hứng Thần', desc: '10 món liền không trượt', stat: 'maxCatchCombo', min: 'catchVeggies.comboAchievementTarget' },
+    worm: { id: 'worm', sprite: 'v2_worm_happy', name: 'Bị Sâu Lừa', desc: 'Bị kéo tụt 3 lần vẫn cố', stat: 'wormPulls', min: 3 },
+    caught: { id: 'caught', sprite: 'v2_farmer_alert', name: 'Khách Quen Của Bác', desc: 'Bị soi trúng 5 lần', stat: 'marioDeaths', min: 5 },
+    spit: { id: 'spit', sprite: 'v2_goat_exhale', name: 'Ăn Nước Miếng Dê', desc: 'Bị Dê nhổ 3 lần', stat: 'goatSpits', min: 3 },
+    heal: { id: 'heal', sprite: 'v2_yogurt_plain', name: 'Tín Đồ Sữa Chua', desc: 'Hẹo xong bơm máu', stat: 'healTriggeredCount', min: 1 },
+    meme: { id: 'meme', sprite: 'boss_face_smug', name: 'Gạt Meme Như Gió', desc: 'Gạt 5 meme lúc đánh Boss', stat: 'memesFlicked', min: 5 },
+    click: { id: 'click', sprite: 'crab_idle', name: 'Click God', desc: 'Chạm màn hình 600 lần', stat: 'totalTaps', min: 600 },
+    stubborn: { id: 'stubborn', sprite: 'boss_face_tantrum', name: 'Cứng Đầu', desc: 'Cố bấm Chê 3 lần', stat: 'rejectTaps', min: 3 },
+    wed: { id: 'wed', sprite: 'crab_happy', name: 'Về Chung Một Nhà', desc: 'Đồng ý rồi nha!', stat: 'gameCompleted', min: true }
+  },
+
+  achievementsLegacy: {
     sniper: {
       id: 'sniper',
       icon: '🎯',
