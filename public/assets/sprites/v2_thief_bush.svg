@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 104" width="240" height="208">
+  <!-- Bụi cỏ biết đi: Dê Trộm đội bụi giấy, mọc 4 chân, mặt nạ ló ra. Đáy chân ở y=104. -->
+  <g stroke="#3d2326" stroke-width="5" stroke-linecap="round">
+    <path d="M30 70 L24 98"/><path d="M48 72 L50 100"/><path d="M72 72 L70 100"/><path d="M90 70 L98 96"/>
+  </g>
+  <g stroke="#b8aac9" stroke-width="3" stroke-linecap="round">
+    <path d="M30 70 L24 98"/><path d="M48 72 L50 100"/><path d="M72 72 L70 100"/><path d="M90 70 L98 96"/>
+  </g>
+  <g fill="#3d2326"><ellipse cx="24" cy="99" rx="5" ry="3.4"/><ellipse cx="50" cy="101" rx="5" ry="3.4"/><ellipse cx="70" cy="101" rx="5" ry="3.4"/><ellipse cx="98" cy="97" rx="5" ry="3.4"/></g>
+  <path d="M4 80 C 0 60, 12 46, 26 50 C 28 30, 52 22, 62 38 C 72 20, 100 24, 100 46 C 116 46, 122 66, 116 80 Z" fill="#4f8a55"/>
+  <path d="M10 80 C 8 64, 18 54, 30 58 C 32 40, 52 34, 60 48 C 70 32, 94 36, 94 54 C 108 54, 114 70, 110 80 Z" fill="#6fae63"/>
+  <path d="M22 80 C 22 70, 30 64, 40 68 C 44 56, 60 54, 66 64 C 74 56, 90 60, 90 72 C 98 72, 102 78, 100 80 Z" fill="#8fca77"/>
+  <!-- mặt nạ ló khỏi bụi -->
+  <path d="M38 46 Q 60 40 82 46 L 82 56 Q 60 52 38 56 Z" fill="#2b2433"/>
+  <ellipse cx="52" cy="50" rx="5" ry="3.6" fill="#fff"/><ellipse cx="68" cy="50" rx="5" ry="3.6" fill="#fff"/>
+  <circle cx="54" cy="50.5" r="2.2" fill="#3d2326"/><circle cx="70" cy="50.5" r="2.2" fill="#3d2326"/>
+  <path d="M48 36 C 46 30, 47 26, 50 24 M72 36 C 74 30, 73 26, 70 24" fill="none" stroke="#5e4d68" stroke-width="4" stroke-linecap="round"/>
+</svg>

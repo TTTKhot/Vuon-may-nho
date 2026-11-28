@@ -16,7 +16,7 @@ Bản HANDOFF cũ ("Option B", 3 phong cách cho 3 hồi) đã bỏ — xem lạ
 - Juice bắt buộc: nhún/nghiêng/bẹp-giãn, bóng dưới đất, vật bay lên thanh có vệt sáng, số +N/-N rõ, rung + chớp đỏ khi dính bẫy.
 
 ## 3. Cấu trúc game mới (bản đồ hành trình 4 điểm trong `storyContent.journey`)
-Start → **Hứng rau** (xong v2) → **Cà rốt 200IQ** (v2, chưa người thật chơi) → **Rình trộm + Cat Mario gộp thành 1 chặng** → Đút Dê lắp súng → Boss → Bác sĩ vá tim + Thư tỏ tình.
+Start → **Hứng rau** (xong v2) → **Cà rốt 200IQ** (v2, chưa người thật chơi) → **Rình đêm** (gộp Rình trộm + Cat Mario, v2, chưa người thật chơi) → Đút Dê lắp súng → Boss → Bác sĩ vá tim + Thư tỏ tình.
 
 ## 4. Màn Hứng rau — đã xong (bản mẫu chuẩn để nhân ra)
 `src/scenes/act1/CatchVeggiesScene.js`, số cân bằng ở `BALANCE.catchVeggies` (`gameConfig.js`; **người dùng đã tự chỉnh**: 36 ô, bẫy dày hơn, mưa bom 7 làn khe 2, bom mưa -3, miễn thương 0,5s — chú thích trong file còn ghi số cũ, người dùng bảo để vậy).
@@ -38,14 +38,32 @@ Sâu gắn với gò đất (người dùng thấy sâu "không ăn nhập" vớ
 Khe âm thanh mới: 22 khe `ch2_*`, `carrot_*`, `worm_*`, `cloud_*`, `sun_*`, `bait_*`, `rhythm_*`, `leaf_reveal`, `soil_dry`.
 Đo bằng bot (mô phỏng, `[lạc quan]`): biết lời giải 18,5s; mò sai theo kịch bản soạn sẵn 65s; bấm nhịp ẩu (±0,25s) phần nhịp 15–54 chạm, cả màn 27–72s. Ngồi yên 40s → gợi ý nấc 3. Người thật: **chưa biết** — rủi ro chính là kẹt ở khóa ao / che mặt trời.
 
+## 4c. Chặng 3 Rình đêm — v2 bản "3 cảnh sân khấu + rượt" (chưa commit, chưa người thật chơi)
+`src/scenes/act1/SneakTrekScene.js` (key `sneakTrek`), số ở `BALANCE.sneakTrek`, chữ ở `storyContent.act1.sneakTrek`. Hai màn cũ `SneakyFarmerScene`/`TrapMarioScene` đã xóa (Cat Mario cũ còn lỗi `transitioned` chưa khai báo); khối số `sneakyFarmer`/`trapMario` vẫn giữ.
+Lịch sử quyết định: bản cuộn ngang đầu tiên bị chê "đồ họa chưa liên kết, chơi thiếu kịch tính, Dê xuất hiện khó hiểu" → người dùng chọn phương án A: mỗi cảnh trọn một màn hình, khó hơn, bẫy bựa, có leo cao; không cần làm rõ Bác đang làm gì (gamer chỉ nhìn đèn mà né).
+- **Sân khấu giấy**: diềm rèm trên + rèm hai bên, sàn/ván/kiện rơm là giấy mép xé có bóng đổ, đồ trên que chống, vân giấy. Hết cảnh rèm kéo lại (nghỉ ngắm). Nhân vật là sticker viền trắng cắt bế.
+- **Luật**: cử động trong vùng sáng → "!" + tim đập, quá `susSeconds` (0,3s) → BẮT, về checkpoint của cảnh; dừng kịp → "PHÙ!". Đứng yên an toàn (Cua hóa bụi), trừ ruộng nước (đứng yên vẫn gợn sóng). Mọi đồ giấy đổ bóng thật (tia từ đèn tới tâm Cua cắt hình chữ nhật của vật), kể cả ván, kiện rơm, quần áo, mây.
+- **Cảnh 1 Chiều tà – Sân rơm**: lần soi đầu dàn dựng + quay chậm + "ĐỨNG IM!"; lần hai quét chậm + "NÚP BÓNG!" + bóng Cua mờ đi trong bóng đống rơm. Bụi cỏ biết đi (Dê Trộm đội bụi, chạy đúng lối ra nhưng bỏ qua ván giả). Ván giả trông như lối tắt.
+- **Cảnh 2 Chạng vạng – Tháp rơm leo dọc**: Bác trên thang quét đèn lên xuống; ván sụp giữa tầng 2; bù nhìn phản bội; quần đùi phơi bay mất khi đèn bật lúc Cua núp sau nó; **khối tàng hình là lối lên duy nhất** (cụng đầu = choáng rơi xuống, đáp trên = lộ); Dê Trộm ngồi đỉnh gặm mũ bù nhìn, đá kiện rơm lăn qua ván P4 (đè = bẹp một nhịp).
+- **Cảnh 3 Đêm – Ruộng nước**: Bác lội ruộng đi tuần cầm **đèn lồng** (luôn sáng, bóng dài kiểu múa rối bóng), định kỳ giơ đèn lên cao (sáng rộng, lộ cả mây thấp). Leo mây giấy di động; mây giữa **lật úp** nếu đứng quá 0,9s; mây ác vồ khi đứng ở bậc giữa chòi. Dê Trộm ló mặt nạ sau bông cải theo nhịp.
+- **Dê Trộm cướp**: quay chậm, camera kéo sát, Dê ló mặt nạ trên ngọn bông cải, nói câu thoại, ngoạm rồi nhảy qua đầu Cua (~4s) → rèm → rượt.
+- **Rượt**: cuộn ngang, đèn pha quét cả sân khấu; trúng Dê Trộm thì nó **đứng hình** (lần đầu quay chậm), tắt đèn còn lóa 0,75s → lao tới chạm. Dồn vào mép sân khấu thì nó **nhảy qua đầu chạy ngược** → bắt buộc dùng đèn. Dê Trộm ném vỏ chuối (dẫm = trượt vèo).
+- **Dê Trộm ≠ Dê của Cua**: lông xám tím, mặt nạ đen, khăn đỏ chấm bi, sừng ngắn sẫm (`v2_thief_run/sit/bush`). Dê của Cua (kem, sừng vàng) giờ là SVG cho toàn game (`goat_lazy/eat/strain` → `v2_goat_*.svg`), chỉ ở bản đồ + màn Đút Dê.
+- Gợi ý theo số lần dính cùng bẫy (`hintFails`): lộ bẫy → vòng chỗ nhảy → bóng Cua diễn mẫu.
+- **Góp ý lần 5 (cảnh 3 "hơi dễ" + lỗi chạm bông cải lúc bị mây đen đánh vẫn qua màn)**: đã chặn — vào cảnh cướp thì dọn mọi mối nguy (mây ác về chỗ, xóa phân/kiện rơm, hết choáng) và mọi hàm bị đánh/bị bắt chỉ chạy khi đang chơi; bị đánh trước thì không vào cảnh cướp. Cảnh 3 khó hơn: **Bác nghe tiếng lội nước** (Cua cử động trong ruộng trong `hearRadius`) → quay về phía đó, rảo bước ×`hurryFactor`, nghe đủ `hearSeconds` là giơ đèn ngay; **Dê Trộm ló lên ném phân từ đỉnh chòi** khi Cua lên mây/bậc chòi (`thiefThrowEvery`, ló mặt báo trước 0,45s, không ném lúc Bác giơ đèn); mây lật cũng trôi qua lại; Bác giơ đèn dày hơn, sáng rộng hơn.
+- **Góp ý lần 4 (cảnh 2 "soi theo nhịp dễ né, bẫy chưa đủ thách thức")**: Bác soi mỗi lượt một kiểu (`scanPatterns`): quét thường / quét xong **quay lại liền** ngược chiều không báo / **dò từng tầng** (giật tới từng tầng, soi `stepHold`s) / **chớp đèn** (`snapChance`: chỉ giật tay 0,4s rồi rọi thẳng chỗ Cua). **Đèn lồng giấy con lắc** giữa tháp luôn sáng (`room.lamp`): bóng các tầng ván quét qua lại theo nhịp lắc; ánh sáng giờ gộp nhiều nguồn bằng một mặt nạ (`maskCv`). **Gà mái ngủ** trên tầng 1 và tầng 3 (`room.hens`): đi bộ sát ~0,15s (không phải cú đáp) → "TÁC TÁC!" → Bác soi ngay chỗ gà; kiện rơm lăn trúng gà cũng làm gà kêu. Gà tầng 1 buộc đi đường vòng: nửa trái ván tầng 2 → nhảy qua ván sụp. Bot biết sẵn đường (không canh đèn lồng) qua cảnh 2 mất 9–86s, bị bắt 1–9 lần `[lạc quan]` → có thể đang quá khó, chỉnh `poopEvery`, `snapChance`, `scanPatterns`, `room.lamp.r` sau khi người thật chơi.
+- **Góp ý lần 3 (đã sửa)**: lối ra có dấu (cửa/ô sáng + mũi tên giấy nảy). Mỗi cảnh chỉ còn checkpoint ở chỗ xuất phát (rượt: 2). Dính bẫy giờ **hất văng + choáng ~1s (sao xoay) + Bác soi ngay về phía tiếng động** (văng giữa đèn = bị bắt); sau mỗi lần dính có ~0,6s miễn bẫy để không bị khóa choáng. **Dê Trộm ị vào mặt** (cảnh 2 khi Cua ở tầng 1–2; tầng 3–4 thì đá kiện rơm; rượt: xen kẽ với vỏ chuối): "BỦM!", màn hình dính bẩn, văng ra. Dê Trộm không giở trò lúc Bác đang soi (đứng yên né đèn vẫn đúng). Rượt: bỏ khóa đèn vào Dê Trộm — chỉ đứng hình khi đèn đang rọi trúng + lóa 0,6s, rồi quen đèn 2,5s → phải áp sát sẵn; bot "đứng chờ xa rồi chạy lại" 0/3 lần thắng trong 90s, bot chủ động thắng sau 19–31s `[lạc quan]`.
+- Sprite chặng 3: `v2_farmer(_alert)`, `v2_broccoli_gold`, `v2_thief_*`, `v2_paper_{bush,hay,scarecrow,cloud,cloud_evil,tower,shirt,pants,peel}`. Khe âm thanh chặng 3 trong `soundSlots.js` (mục "Chặng 3").
+Đo bằng bot biết lời giải (mô phỏng `engine.update(1/60)`, `[lạc quan]`): cảnh 1 ~13s, cảnh 2 5–12s, cảnh 3 8–12s, rượt 9–26s; cả luồng có thẻ (Cà rốt → chặng 3 → Đút Dê) ~56s mô phỏng. Người thật: **chưa biết** (sẽ lâu hơn nhiều vì phải tìm lối, dính bẫy). Kiểm thử khi pane ẩn: chụp canvas bằng `toDataURL` gửi về server nhỏ trong scratchpad.
+
 ## 5. Việc tiếp theo (thứ tự đề xuất)
 1. Người dùng chơi thử Hứng rau **và Cà rốt** trên điện thoại thật (đóng vai người chưa biết lời giải), chỉnh `BALANCE.carrot200iq`.
 2. Thả file âm thanh meme cho các khe chặng 2 (xem `idea` trong `soundSlots.js`).
-3. Gộp Rình trộm + Cat Mario; vẽ lại Dê & Bác nông dân bằng SVG (hiện là hình ghép ellipse, lệch phong cách).
+3. Chơi thử chặng 3 trên điện thoại thật; chỉnh `BALANCE.sneakTrek` (nhịp soi, mây, kiện rơm, Dê Trộm). Thả âm thanh cho các khe chặng 3.
 4. Boss / Bác sĩ / Thư theo v2. Thu thập ảnh/video cá nhân rồi gắn vào `public/media-manifest.json`.
 
 ## 6. Cách chạy & kiểm
 - `npm.cmd run dev` → `http://localhost:5173/?dev=1&scene=catchVeggies` (`?dev=1` hiện menu nhảy màn và gắn `window.__app`).
 - Pane trình duyệt của app bị ẩn thì `requestAnimationFrame` đứng: mô phỏng bằng `__app.engine.update(1/60)` trong vòng lặp + bot đặt `scene.crab.targetX`.
 - Cổng 5173 bận (phiên khác) → `.claude/launch.json` có `game-dev-2` chạy cổng 5174.
-- Build: `npm.cmd run build`. Cà rốt v2: `8d5c826`; Hứng rau v2: `26aec45`; baseline `0b462aa`.
+- Build: `npm.cmd run build`. Chặng 3: chưa commit. Cà rốt v2: `8d5c826`; Hứng rau v2: `26aec45`; baseline `0b462aa`.

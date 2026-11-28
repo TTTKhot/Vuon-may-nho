@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 128 128" width="256" height="256">
+  <!-- DÊ TRỘM ngồi nhai, nhìn thẳng (mặt nạ đen, khăn đỏ). Miệng ở khoảng (55, 80). -->
+  <defs>
+    <linearGradient id="fur" x1="0" y1="0" x2="0.2" y2="1">
+      <stop offset="0" stop-color="#efe8f6"/>
+      <stop offset="0.6" stop-color="#cbbfda"/>
+      <stop offset="1" stop-color="#9f8fb4"/>
+    </linearGradient>
+    <linearGradient id="horn" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8f7b99"/>
+      <stop offset="1" stop-color="#5e4d68"/>
+    </linearGradient>
+    <g id="horns">
+      <path d="M42 38 C 38 30, 38 22, 43 17 C 45 25, 47 31, 49 36 Z"/>
+      <path d="M61 36 C 63 30, 66 24, 71 19 C 73 26, 71 32, 68 38 Z"/>
+    </g>
+    <g id="body">
+      <ellipse cx="80" cy="94" rx="38" ry="22"/>
+      <path d="M114 84 L126 74 L122 88 Z"/>
+      <ellipse cx="42" cy="112" rx="13" ry="7"/>
+      <ellipse cx="70" cy="114" rx="13" ry="7"/>
+      <ellipse cx="22" cy="60" rx="14" ry="7" transform="rotate(-24 22 60)"/>
+      <ellipse cx="88" cy="58" rx="14" ry="7" transform="rotate(24 88 58)"/>
+      <circle cx="55" cy="64" r="31"/>
+      <path d="M51 92 L55 101 L59 92 Z"/>
+    </g>
+  </defs>
+  <use xlink:href="#horns" href="#horns" fill="#3d2326" stroke="#3d2326" stroke-width="8" stroke-linejoin="round"/>
+  <use xlink:href="#body" href="#body" fill="#3d2326" stroke="#3d2326" stroke-width="8" stroke-linejoin="round"/>
+  <use xlink:href="#horns" href="#horns" fill="url(#horn)"/>
+  <use xlink:href="#body" href="#body" fill="url(#fur)"/>
+  <ellipse cx="21" cy="60" rx="8" ry="3.2" fill="#e7a3c0" transform="rotate(-24 21 60)"/>
+  <ellipse cx="89" cy="58" rx="8" ry="3.2" fill="#e7a3c0" transform="rotate(24 89 58)"/>
+  <path d="M85 72 A31 31 0 0 1 65.6 93" fill="none" stroke="#3d2326" stroke-width="3" stroke-linecap="round"/>
+  <!-- khăn đỏ -->
+  <path d="M30 84 Q 55 100 82 84 L 80 92 Q 55 106 32 92 Z" fill="#e5484d" stroke="#3d2326" stroke-width="2.6" stroke-linejoin="round"/>
+  <circle cx="44" cy="92" r="1.8" fill="#fff"/><circle cx="56" cy="96" r="1.8" fill="#fff"/><circle cx="68" cy="92" r="1.8" fill="#fff"/>
+  <ellipse cx="55" cy="77" rx="15" ry="10" fill="#f4eef9"/>
+  <ellipse cx="42" cy="44" rx="9" ry="5" fill="#fff" opacity="0.7" transform="rotate(-25 42 44)"/>
+  <!-- mặt nạ trộm -->
+  <path d="M24 54 Q 55 46 86 54 L 86 67 Q 55 61 24 67 Z" fill="#2b2433" stroke="#3d2326" stroke-width="2" stroke-linejoin="round"/>
+  <ellipse cx="44" cy="59" rx="6" ry="4.4" fill="#fff"/>
+  <ellipse cx="66" cy="59" rx="6" ry="4.4" fill="#fff"/>
+  <circle cx="46" cy="59.6" r="2.6" fill="#3d2326"/>
+  <circle cx="68" cy="59.6" r="2.6" fill="#3d2326"/>
+  <path d="M36 50 L49 54 M61 54 L74 50" stroke="#3d2326" stroke-width="3" stroke-linecap="round"/>
+  <ellipse cx="33" cy="74" rx="5" ry="3.4" fill="#ff8fab" opacity="0.55"/>
+  <ellipse cx="77" cy="74" rx="5" ry="3.4" fill="#ff8fab" opacity="0.55"/>
+  <path d="M46 80 Q 55 86 64 78" fill="none" stroke="#3d2326" stroke-width="3" stroke-linecap="round"/>
+  <rect x="52" y="81.5" width="5" height="5" rx="1" fill="#fff" stroke="#3d2326" stroke-width="1.6"/>
+</svg>

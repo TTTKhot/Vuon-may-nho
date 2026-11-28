@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 76" width="160" height="152">
+  <!-- Áo phơi trên dây (giấy). Kẹp ở trên, y=4. -->
+  <path d="M22 8 L34 4 Q 40 12 46 4 L58 8 L76 22 L66 34 L60 28 L60 72 L20 72 L20 28 L14 34 L4 22 Z" fill="#7fb3e6"/>
+  <path d="M20 44 L60 44 L60 52 L20 52 Z" fill="#a9cdf0"/>
+  <path d="M34 4 Q 40 14 46 4" fill="none" stroke="#5a8fc4" stroke-width="3"/>
+  <rect x="28" y="0" width="6" height="10" rx="2" fill="#ffd166"/><rect x="46" y="0" width="6" height="10" rx="2" fill="#ffd166"/>
+</svg>

@@ -20,8 +20,7 @@ export const SCENE_KEYS = {
   START: 'start',
   CATCH_VEGGIES: 'catchVeggies',
   CARROT_200IQ: 'carrot200iq',
-  SNEAKY_FARMER: 'sneakyFarmer',
-  TRAP_MARIO: 'trapMario',
+  SNEAK_TREK: 'sneakTrek', // chặng 3: gộp Rình trộm + Cat Mario
   FEED_GOAT_STORY: 'feedGoatStory',
   BOSS_FIGHT: 'bossFight',
   HEAL_STORY: 'healStory',
@@ -97,6 +96,59 @@ export const BALANCE = {
     climaxReturnAt: 3, // tới nhịp này thì sâu ăn xong món ngon đầu tiên và quay lại (một lần)
     ringPeriod: [1.35, 0.95], // giây cho một vòng sáng thu nhỏ: nhịp đầu → nhịp cuối
     ringTolerance: 0.15 // chạm lệch tối đa ± giây so với lúc vòng khớp vạch
+  },
+  sneakTrek: {
+    // —— Chặng 3: Rình đêm (3 cảnh sân khấu giấy + rượt Dê Trộm). Vật lý lấy như trapMario. ——
+    moveSpeed: 162,
+    jumpVelocity: -495,
+    gravity: 1180,
+    respawnDelay: 0.9,
+    respawnSafeSeconds: 1.0, // vừa hồi sinh: chừng này giây không bị soi bắt
+    // Theo chặng: 0 cảnh 1 chiều tà, 1 cảnh 2 chạng vạng, 2 cảnh 3 đêm (đèn lồng), 3 rượt Dê Trộm
+    phoneSeconds: [[3.4, 4.6], [2.2, 3.4], [2.2, 3.2], [1.8, 2.6]], // Bác lơ là (cảnh 3: đi tuần giữa hai lần giơ đèn)
+    warnSeconds: [1.2, 1.0, 0.9, 0.85], // ?! (+ đèn pin nháy) trước khi soi
+    scanSeconds: [[2.0, 2.5], [2.2, 2.8], [2.2, 2.8], [2.4, 3.0]], // đèn pin quét một lượt đi về
+    fakeChance: [0, 0.35, 0, 0.2], // quay giả rồi hắt xì
+    // Cảnh 2: mỗi lượt soi chọn một kiểu (trọng số) — quét thường / quét xong quay lại liền / dò từng tầng
+    scanPatterns: [null, { sweep: 2, double: 3, step: 3 }, null, null],
+    stepHold: 0.6, // "dò từng tầng": soi mỗi tầng chừng này giây
+    snapChance: [0, 0.22, 0, 0], // chớp đèn: chỉ giật tay báo rất ngắn rồi rọi thẳng chỗ Cua
+    snapWarnSeconds: 0.4,
+    snapSeconds: 0.9,
+    henAwakeSeconds: 3, // gà mái giật mình kêu chừng này giây rồi ngủ lại
+    spotSpread: 12, // nửa góc vệt đèn pin (độ)
+    spotRange: 520,
+    lanternRadius: 185, // cảnh 3: đèn lồng luôn sáng quanh Bác
+    lanternRaiseRadius: 320, // giơ đèn lên cao: sáng rộng hơn, lộ cả Cua đứng trên mây thấp
+    lanternRaiseSeconds: 2.4,
+    farmerWalkSpeed: 38,
+    hearRadius: 230, // cảnh 3: Cua lội nước trong tầm này thì Bác nghe thấy
+    hearSeconds: 0.5, // nghe đủ lâu chừng này thì giơ đèn ngay
+    hurryFactor: 2.4, // nghe tiếng nước thì rảo bước về phía đó
+    thiefThrowEvery: 3.0, // cảnh 3: Dê Trộm ném phân từ đỉnh chòi khi Cua lên mây/bậc chòi
+    susSeconds: 0.3, // cử động trong đèn quá chừng này giây thì bị bắt ("!" + tim đập trước đó)
+    scanGrace: 0.12,
+    assistAfterCaught: 2, // bị bắt chừng này lần trong một cảnh → báo trước lâu hơn
+    assistWarnBonus: 0.5,
+    waterSlow: 0.55, // lội ruộng nước: tốc độ Cua nhân hệ số này (đứng yên vẫn gợn sóng → vẫn lộ)
+    crumbleDelay: 0.06, // ván giả / đất sụp gần như ngay khi đặt chân
+    flipCloudSeconds: 0.9, // đứng trên mây lật quá chừng này thì bị hất
+    flipBackSeconds: 1.6,
+    cloudSpeed: 45, // mây giấy di động
+    cloudWindup: 0.9, // mây ác lượn tới rồi khựng 0,5s cuối trước khi bổ nhào
+    stunSeconds: 0.9, // bị bẫy hất văng (cụng đầu, kiện rơm, mây lật, bị ị trúng) + Bác soi ngay về phía tiếng động
+    hitImmuneSeconds: 0.6, // sau khi hết choáng, thêm chừng này giây không dính kiện rơm/phân (khỏi bị khóa choáng)
+    poopEvery: 2.8, // cảnh 2: Dê Trộm ị nhắm vào Cua khi Cua ở tầng 1–2 (tầng 3–4 thì đá kiện rơm), không giở trò lúc Bác soi
+    baleEvery: 3.2, // Dê Trộm đá kiện rơm
+    baleSpeed: 150,
+    goatSpeed: 190, // Dê Trộm chạy nhanh hơn Cua (162): phải nhờ đèn pha làm nó đứng hình
+    goatLead: 240,
+    goatDazeSeconds: 0.6, // đèn quét qua rồi Dê Trộm còn lóa chừng này giây (không còn khóa đèn vào Dê)
+    goatImmuneSeconds: 2.5, // tỉnh lại thì quen đèn chừng này giây: phải áp sát sẵn lúc đèn quét qua
+    peelCooldown: 3.5, // Dê Trộm ném vỏ chuối
+    slideSeconds: 0.55,
+    hintFails: [2, 3, 4], // dính cùng một bẫy: lộ bẫy → vòng chỗ nhảy → bóng Cua diễn mẫu
+    cells: 16
   },
   sneakyFarmer: {
     walkSpeed: 94,

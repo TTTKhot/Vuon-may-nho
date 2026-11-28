@@ -17,6 +17,14 @@ Chuẩn gốc: `public/assets/sprites/crab_idle.png`. Cái gì đứng cạnh co
 - **Một điểm tụ**: vùng sáng ấm sau vật chính của màn.
 - **Gom nhóm** đồ cùng loại (vd 3 mồi trên một khay) thay vì rải đều khắp mép màn.
 
+## 1c. Chất liệu riêng cho một chặng (vd chặng 3 giấy cắt)
+- Được đổi chất liệu nền (giấy cắt, …) nếu **hiệu ứng của chất liệu chính là luật chơi** (chặng 3: đồ giấy đổ bóng → bóng là chỗ núp; đèn pin → vùng sáng là nguy hiểm và cũng là chỗ lộ bẫy). Không đổi chỉ để trang trí.
+- Giữ liên kết với cả game: nhân vật vẫn là sticker chibi cũ, thêm **viền trắng cắt bế** khi đứng trên nền chất liệu khác; màu giấy lấy từ bảng màu mục 2.
+- Đồ giấy không viền mực, tách lớp bằng bóng đổ mềm. Đồ giấy hóa thành kẻ xấu (mây ác, bù nhìn) thì được có mặt vì lúc đó nó là nhân vật.
+- Màn có màn hình dọc: ưu tiên **cảnh trọn một màn hình** (thấy hết đèn/bẫy, leo dọc được) hơn cuộn ngang chỉ thấy ~250px phía trước; chuyển cảnh bằng rèm sân khấu.
+- Nhân vật phụ cùng loài với nhân vật chính phải **khác hẳn ngay từ hình dáng** (vd Dê Trộm: xám tím, mặt nạ đen, khăn đỏ ≠ Dê của Cua: kem, sừng vàng, mặt lim dim).
+- Nhân vật phản diện xuất hiện ở cao trào phải được cài từ trước (≥ 2 lần ló mặt) và có một nhịp quay chậm để người chơi hiểu chuyện.
+
 ## 2. Màu
 | Vai trò | Màu |
 |---|---|

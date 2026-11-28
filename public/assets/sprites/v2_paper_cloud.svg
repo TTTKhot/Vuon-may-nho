@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 90" width="320" height="180">
+  <!-- Mây giấy treo dây (chặng 3): bóng của nó di động, che cho Cua. Lỗ treo dây ở (44,40) và (116,40). -->
+  <path d="M10 76 C 0 60, 14 42, 32 46 C 34 22, 64 12, 80 30 C 92 10, 128 14, 128 40 C 148 38, 160 60, 150 76 Z" fill="#c9c0e6"/>
+  <path d="M18 76 C 10 62, 22 50, 36 54 C 40 34, 64 26, 78 40 C 90 24, 120 28, 120 48 C 136 48, 146 64, 140 76 Z" fill="#ece8fb"/>
+  <path d="M40 46 C 46 38, 56 34, 64 36" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+  <circle cx="44" cy="40" r="3" fill="#b3a8d6"/><circle cx="116" cy="40" r="3" fill="#b3a8d6"/>
+</svg>

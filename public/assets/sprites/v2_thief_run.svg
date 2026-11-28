@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 128 128" width="256" height="256">
+  <!-- DÊ TRỘM (không phải Dê của Cua): lông xám tím, mặt nạ đen, khăn đỏ, sừng ngắn sẫm. Chạy sang phải; miệng ở khoảng (110, 64). -->
+  <defs>
+    <linearGradient id="fur" x1="0" y1="0" x2="0.2" y2="1">
+      <stop offset="0" stop-color="#efe8f6"/>
+      <stop offset="0.6" stop-color="#cbbfda"/>
+      <stop offset="1" stop-color="#9f8fb4"/>
+    </linearGradient>
+    <linearGradient id="horn" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8f7b99"/>
+      <stop offset="1" stop-color="#5e4d68"/>
+    </linearGradient>
+    <g id="horns">
+      <path d="M84 30 C 82 22, 77 18, 71 18 C 75 22, 77 27, 79 33 Z"/>
+      <path d="M96 27 C 97 20, 95 14, 90 11 C 91 17, 91 22, 90 29 Z"/>
+    </g>
+    <g id="body">
+      <ellipse cx="84" cy="100" rx="6" ry="14" transform="rotate(-30 84 100)"/>
+      <ellipse cx="70" cy="102" rx="6" ry="13" transform="rotate(18 70 102)"/>
+      <ellipse cx="36" cy="98" rx="6" ry="14" transform="rotate(38 36 98)"/>
+      <ellipse cx="27" cy="95" rx="6" ry="13" transform="rotate(-28 27 95)"/>
+      <ellipse cx="54" cy="78" rx="35" ry="20" transform="rotate(-8 54 78)"/>
+      <path d="M22 66 L8 58 L14 70 L6 74 L20 74 Z"/>
+      <ellipse cx="68" cy="45" rx="14" ry="6" transform="rotate(14 68 45)"/>
+      <circle cx="92" cy="50" r="26"/>
+      <path d="M96 74 L99 82 L103 73 Z"/>
+    </g>
+  </defs>
+  <g fill="none" stroke="#c7b9d6" stroke-width="3.4" stroke-linecap="round" opacity="0.9">
+    <path d="M2 86 L12 86"/><path d="M0 100 L14 100"/>
+  </g>
+  <use xlink:href="#horns" href="#horns" fill="#3d2326" stroke="#3d2326" stroke-width="8" stroke-linejoin="round"/>
+  <use xlink:href="#body" href="#body" fill="#3d2326" stroke="#3d2326" stroke-width="8" stroke-linejoin="round"/>
+  <use xlink:href="#horns" href="#horns" fill="url(#horn)"/>
+  <use xlink:href="#body" href="#body" fill="url(#fur)"/>
+  <ellipse cx="91" cy="112" rx="5" ry="3.4" fill="#3d2326" transform="rotate(-30 91 112)"/>
+  <ellipse cx="66" cy="114" rx="5" ry="3.4" fill="#3d2326" transform="rotate(18 66 114)"/>
+  <ellipse cx="28" cy="109" rx="5" ry="3.4" fill="#3d2326" transform="rotate(38 28 109)"/>
+  <ellipse cx="33" cy="106" rx="5" ry="3.4" fill="#3d2326" transform="rotate(-28 33 106)"/>
+  <ellipse cx="67" cy="45" rx="8" ry="3" fill="#e7a3c0" transform="rotate(14 67 45)"/>
+  <!-- khăn đỏ chấm bi quàng cổ -->
+  <path d="M70 62 Q 84 76 100 70 L 98 78 Q 84 84 68 72 Z" fill="#e5484d" stroke="#3d2326" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M72 70 L62 84 L76 78 Z" fill="#e5484d" stroke="#3d2326" stroke-width="2.6" stroke-linejoin="round"/>
+  <circle cx="80" cy="72" r="1.8" fill="#fff"/><circle cx="90" cy="74" r="1.8" fill="#fff"/><circle cx="68" cy="78" r="1.6" fill="#fff"/>
+  <ellipse cx="104" cy="61" rx="13" ry="9.5" fill="#f4eef9"/>
+  <ellipse cx="80" cy="35" rx="8" ry="4.5" fill="#fff" opacity="0.7" transform="rotate(-30 80 35)"/>
+  <ellipse cx="44" cy="66" rx="11" ry="4" fill="#fff" opacity="0.45" transform="rotate(-10 44 66)"/>
+  <!-- mặt nạ trộm -->
+  <path d="M74 40 Q 95 34 118 40 L 118 52 Q 95 47 74 52 Z" fill="#2b2433" stroke="#3d2326" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M74 44 L66 40 M74 48 L65 50" stroke="#2b2433" stroke-width="3" stroke-linecap="round"/>
+  <ellipse cx="89" cy="46" rx="5.2" ry="4" fill="#fff"/>
+  <ellipse cx="105" cy="46" rx="5.2" ry="4" fill="#fff"/>
+  <circle cx="91" cy="46.5" r="2.4" fill="#3d2326"/>
+  <circle cx="107" cy="46.5" r="2.4" fill="#3d2326"/>
+  <path d="M83 37 L94 41 M99 41 L111 37" stroke="#3d2326" stroke-width="3" stroke-linecap="round"/>
+  <ellipse cx="114" cy="56" rx="4.5" ry="3.2" fill="#ff8fab" opacity="0.55"/>
+  <!-- cười gian, răng thỏ -->
+  <path d="M97 64 Q 106 70 114 62" fill="none" stroke="#3d2326" stroke-width="3" stroke-linecap="round"/>
+  <rect x="103" y="65.5" width="5" height="5" rx="1" fill="#fff" stroke="#3d2326" stroke-width="1.6"/>
+</svg>

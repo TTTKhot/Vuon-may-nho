@@ -12,11 +12,10 @@ const SPRITE_PATHS = {
   crab_happy: 'assets/sprites/crab_happy.png',
   crab_hurt: 'assets/sprites/crab_hurt.png',
   crab_hide: 'assets/sprites/crab_hide.png',
-  goat_lazy: 'assets/sprites/goat_lazy.png',
-  goat_eat: 'assets/sprites/goat_eat.png',
-  goat_strain: 'assets/sprites/goat_strain.png',
-  farmer_idle: 'assets/sprites/farmer_idle.png',
-  farmer_alert: 'assets/sprites/farmer_alert.png',
+  // Dê vẽ lại bằng SVG (v2) cho toàn game — giữ nguyên tên khóa để mọi màn tự đổi theo
+  goat_lazy: 'assets/sprites/v2_goat_lazy.svg',
+  goat_eat: 'assets/sprites/v2_goat_eat.svg',
+  goat_strain: 'assets/sprites/v2_goat_strain.svg',
   veggie_lettuce: 'assets/sprites/veggie_lettuce.png',
   veggie_carrot: 'assets/sprites/veggie_carrot.png',
   veggie_broccoli: 'assets/sprites/veggie_broccoli.png',
@@ -65,7 +64,26 @@ const SPRITE_PATHS = {
   v2_clock_plain: 'assets/sprites/v2_clock_plain.svg',
   v2_oreo_plain: 'assets/sprites/v2_oreo_plain.svg',
   v2_yogurt_plain: 'assets/sprites/v2_yogurt_plain.svg',
-  v2_bg_carrot: 'assets/sprites/v2_bg_carrot.svg' // nền chặng 2 (390×844)
+  v2_bg_carrot: 'assets/sprites/v2_bg_carrot.svg', // nền chặng 2 (390×844)
+  // chặng 3 — Rình đêm (sân khấu giấy cắt + đèn pin)
+  // Dê Trộm: nhân vật phản diện chặng 3, KHÁC Dê của Cua (lông xám tím, mặt nạ đen, khăn đỏ)
+  v2_thief_run: 'assets/sprites/v2_thief_run.svg',
+  v2_thief_sit: 'assets/sprites/v2_thief_sit.svg',
+  v2_thief_bush: 'assets/sprites/v2_thief_bush.svg',
+  v2_paper_shirt: 'assets/sprites/v2_paper_shirt.svg',
+  v2_paper_pants: 'assets/sprites/v2_paper_pants.svg',
+  v2_paper_peel: 'assets/sprites/v2_paper_peel.svg',
+  v2_hen_sleep: 'assets/sprites/v2_hen_sleep.svg',
+  v2_hen_awake: 'assets/sprites/v2_hen_awake.svg',
+  v2_farmer: 'assets/sprites/v2_farmer.svg',
+  v2_farmer_alert: 'assets/sprites/v2_farmer_alert.svg',
+  v2_broccoli_gold: 'assets/sprites/v2_broccoli_gold.svg',
+  v2_paper_bush: 'assets/sprites/v2_paper_bush.svg',
+  v2_paper_hay: 'assets/sprites/v2_paper_hay.svg',
+  v2_paper_scarecrow: 'assets/sprites/v2_paper_scarecrow.svg',
+  v2_paper_cloud: 'assets/sprites/v2_paper_cloud.svg',
+  v2_paper_cloud_evil: 'assets/sprites/v2_paper_cloud_evil.svg',
+  v2_paper_tower: 'assets/sprites/v2_paper_tower.svg'
 };
 
 // SVG được vẽ ra canvas một lần ở độ phân giải này (cạnh dài, px) để drawImage mỗi khung hình nhẹ và nét.
@@ -82,7 +100,22 @@ const SVG_RASTER_SIZE_BY_KEY = {
   v2_sun: 384,
   v2_leaf: 320,
   v2_tray: 448,
-  v2_bg_carrot: 1700 // vẽ tràn màn, DPR tối đa 2 → 844×2
+  v2_bg_carrot: 1700, // vẽ tràn màn, DPR tối đa 2 → 844×2
+  goat_lazy: 384,
+  goat_eat: 384,
+  goat_strain: 384,
+  v2_thief_run: 384,
+  v2_thief_sit: 384,
+  v2_thief_bush: 320,
+  v2_farmer: 320,
+  v2_farmer_alert: 320,
+  v2_broccoli_gold: 384,
+  v2_paper_bush: 320,
+  v2_paper_hay: 320,
+  v2_paper_scarecrow: 384,
+  v2_paper_cloud: 384,
+  v2_paper_cloud_evil: 384,
+  v2_paper_tower: 640
 };
 
 const PLACEHOLDER_STYLE = {
@@ -93,8 +126,6 @@ const PLACEHOLDER_STYLE = {
   goat_lazy: { bg: '#f5ebe0', accent: '#8d6e63', emoji: '🐐', label: 'Dê Lười' },
   goat_eat: { bg: '#ffe5d9', accent: '#ff6b9d', emoji: '😋', label: 'Dê Nhai' },
   goat_strain: { bg: '#ffb5a7', accent: '#ff0844', emoji: '😖', label: 'Dê Rặn' },
-  farmer_idle: { bg: '#fefae0', accent: '#bc6c25', emoji: '👨‍🌾', label: 'Nông Dân' },
-  farmer_alert: { bg: '#ffd166', accent: '#ff0844', emoji: '🔦', label: 'Soi Đèn!' },
   veggie_lettuce: { bg: '#d8f3dc', accent: '#2d6a4f', emoji: '🥬', label: 'Xà Lách' },
   veggie_carrot: { bg: '#ffd6a5', accent: '#f77f00', emoji: '🥕', label: 'Cà Rốt' },
   veggie_broccoli: { bg: '#caffbf', accent: '#38b000', emoji: '🥦', label: 'Bông Cải' },

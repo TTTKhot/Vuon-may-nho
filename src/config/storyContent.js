@@ -15,7 +15,7 @@ export const STORY_CONTENT = {
   journey: [
     { id: 'catch', sprite: 'v2_lettuce' },
     { id: 'carrot', sprite: 'v2_carrot' },
-    { id: 'trek', sprite: 'veggie_broccoli' },
+    { id: 'trek', sprite: 'v2_broccoli_gold' },
     { id: 'goat', sprite: 'goat_lazy' }
   ],
 
@@ -85,6 +85,46 @@ export const STORY_CONTENT = {
       }
     },
 
+    sneakTrek: {
+      // v2 — chặng 3: 3 cảnh sân khấu giấy + rượt Dê Trộm (KHÁC Dê của Cua: mặt nạ đen, khăn đỏ).
+      chapterLabel: 'CHẶNG 3',
+      verb: 'RÌNH!',
+      rewardName: 'Bông Cải Hoàng Kim',
+      // 3 câu thoại duy nhất của màn (≤ 10 từ)
+      lines: {
+        farmerCatch: 'Ủa, con cua nhà ai đi rón rén vậy?',
+        thiefSnatch: 'Hí hí, bông cải này của Dê Trộm!',
+        thiefCaught: 'Thôi thôi trả nè... chia đôi nha?'
+      },
+      stamps: {
+        warn: '?!',
+        sneeze: 'HẮT XÌ!',
+        freeze: 'ĐỨNG IM!',
+        hide: 'NÚP BÓNG!',
+        phew: 'PHÙ!',
+        caught: 'BẮT!',
+        fall: ['Á!', 'ỦA?', 'TÕM!'],
+        bonk: 'CỐC!',
+        crack: 'RẮC!',
+        betray: 'PHẢN BỘI!',
+        pants: 'QUẦN BAY!',
+        hihi: 'HÍ HÍ!',
+        bale: 'BỊCH!',
+        poop: 'BỦM!',
+        hen: 'TÁC TÁC!',
+        flip: 'LẬT!',
+        cloud: 'BẸP!',
+        slide: 'TRƯỢT!',
+        dusk: 'TỐI DẦN...',
+        night: 'ĐÊM!',
+        snatch: 'CƯỚP!',
+        chase: 'ĐUỔI!',
+        goatFreeze: 'ĐỨNG HÌNH!',
+        win: 'HOÀNG KIM!'
+      }
+    },
+
+    // Hai màn cũ đã gộp vào sneakTrek (file scene đã xóa). Giữ nội dung để còn lấy lại câu đùa.
     sneakyFarmer: {
       title: '',
       instruction: 'Giữ để đi • Thả để núp',

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 120" width="200" height="240">
+  <!-- Đống rơm giấy (cao nên bóng dài). Đáy ở y=120. -->
+  <path d="M4 120 C 2 80, 18 30, 50 22 C 82 30, 98 80, 96 120 Z" fill="#d9a33f"/>
+  <path d="M12 120 C 10 84, 24 40, 50 32 C 76 40, 90 84, 88 120 Z" fill="#f2c35c"/>
+  <path d="M22 120 C 22 92, 32 58, 50 50 C 68 58, 78 92, 78 120 Z" fill="#f8d77e"/>
+  <g fill="none" stroke="#d9a33f" stroke-width="2.6" stroke-linecap="round">
+    <path d="M30 70 L36 62"/><path d="M60 58 L66 66"/><path d="M40 92 L46 84"/><path d="M64 96 L70 88"/><path d="M24 104 L30 98"/>
+  </g>
+  <path d="M46 22 L44 8 M52 22 L56 6 M50 22 L50 4" stroke="#d9a33f" stroke-width="3" stroke-linecap="round"/>
+  <rect x="8" y="78" width="84" height="7" rx="3.5" fill="#c9784a"/>
+</svg>

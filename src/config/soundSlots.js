@@ -50,7 +50,37 @@ export const SOUND_SLOTS = {
   rhythm_hit:    { synth: 'pop',     voice: false, idea: 'Chạm đúng nhịp: tiếng trống "bụp", "tùng"' },
   rhythm_miss:   { synth: 'boing',   voice: false, idea: 'Chạm trượt nhịp: tiếng "bịch", "oẳng"' },
   carrot_launch: { synth: 'rise',    voice: true,  idea: 'Cà rốt bay vút lên: "Yeet", "Bay nè", tiếng tên lửa' },
-  ch2_win:       { synth: 'choir',   voice: true,  idea: 'Cà Rốt 200IQ đáp xuống: "Thiên tài", "IQ vô cực", thánh ca' }
+  ch2_win:       { synth: 'choir',   voice: true,  idea: 'Cà Rốt 200IQ đáp xuống: "Thiên tài", "IQ vô cực", thánh ca' },
+
+  // —— Chặng 3: Rình đêm ——
+  ch3_intro:        { synth: 'fanfare', voice: true,  idea: 'Mở màn chặng 3: nhạc rình rập kiểu điệp viên, "suỵt"' },
+  sneak_step:       { synth: 'pop',     voice: false, idea: 'Bước rón rén: tiếng "tắc" rất nhỏ < 0,2s' },
+  farmer_warn:      { synth: 'alarm',   voice: true,  idea: 'Bác giật mình quay lại: "Ai đó?", nhạc giật mình' },
+  farmer_light:     { synth: 'pop',     voice: false, idea: 'Bật đèn pin: tiếng "tách"' },
+  farmer_sneeze:    { synth: 'boing',   voice: true,  idea: 'Bác quay giả rồi hắt xì: "Hắt xì!"' },
+  caught:           { synth: 'alarm',   voice: true,  idea: 'Bị soi trúng: còi cảnh sát meme, "Bắt được rồi nha!"' },
+  trap_floor:       { synth: 'fart',    voice: true,  idea: 'Đất sụp: "Ơ ơ ơ...", tiếng rơi tõm' },
+  trap_bonk:        { synth: 'boing',   voice: true,  idea: 'Cụng đầu khối tàng hình: tiếng "cốc", "Ủa alo?"' },
+  scarecrow_betray: { synth: 'boing',   voice: true,  idea: 'Bù nhìn xoay ngang bỏ rơi: "Phản bội!", "Et tu, Brute?"' },
+  cloud_evil:       { synth: 'boom',    voice: true,  idea: 'Mây hóa ác bổ nhào: cười ác, tiếng "bẹp"' },
+  checkpoint:       { synth: 'sparkle', voice: false, idea: 'Tới bụi cỏ an toàn: tiếng "ting" nhỏ' },
+  wave_dusk:        { synth: 'rise',    voice: true,  idea: 'Trời chạng vạng: nhạc căng dần, tiếng dế' },
+  wave_night:       { synth: 'alarm',   voice: true,  idea: 'Trời tối hẳn: tiếng cú kêu, "Đêm rồi..."' },
+  goat_snatch:      { synth: 'boing',   voice: true,  idea: 'Dê Trộm cướp bông cải: "Của tui!", tiếng dê "beee" gian xảo' },
+  goat_freeze:      { synth: 'sparkle', voice: true,  idea: 'Dê Trộm bị soi đứng hình: "Đơ...", tiếng dừng hình' },
+  goat_caught:      { synth: 'choir',   voice: true,  idea: 'Tóm được Dê Trộm: "Bắt được rồi!"' },
+  sus_beat:         { synth: 'pop',     voice: false, idea: 'Đang bị đèn nhìn thấy: tiếng tim đập "thình thịch" ngắn' },
+  phew:             { synth: 'sparkle', voice: false, idea: 'Dừng kịp, thoát: "phù", thở phào' },
+  thief_laugh:      { synth: 'boing',   voice: true,  idea: 'Dê Trộm cười: "hí hí", "hehe" gian' },
+  bale_kick:        { synth: 'boing',   voice: false, idea: 'Kiện rơm lăn xuống: "bịch", tiếng lăn lộc cộc' },
+  cloud_flip:       { synth: 'fart',    voice: true,  idea: 'Mây lật úp hất Cua: "ối", tiếng lật' },
+  pants_fly:        { synth: 'sparkle', voice: true,  idea: 'Quần bay mất: tiếng gió "vù", "ủa cái quần"' },
+  peel_slide:       { synth: 'boing',   voice: true,  idea: 'Dẫm vỏ chuối: tiếng trượt "xoẹt" kiểu hoạt hình' },
+  curtain:          { synth: 'rise',    voice: false, idea: 'Rèm sân khấu kéo: tiếng "soạt" + trống nhỏ' },
+  thief_poop:       { synth: 'fart',    voice: false, idea: 'Dê Trộm ị: tiếng rặn "éc" + "bủm" nhỏ' },
+  poop_hit:         { synth: 'fart',    voice: true,  idea: 'Bị ị trúng mặt: "BỦM!", "ọe", tiếng meme ghê ghê' },
+  hen_cluck:        { synth: 'boing',   voice: true,  idea: 'Gà mái giật mình: "TÁC TÁC TÁC", tiếng gà hoảng loạn' },
+  ch3_win:          { synth: 'choir',   voice: true,  idea: 'Bông Cải Hoàng Kim bừng sáng: thánh ca, "Hallelujah"' }
 };
 
 export const SOUND_SLOT_DIR = 'assets/sounds/meme';

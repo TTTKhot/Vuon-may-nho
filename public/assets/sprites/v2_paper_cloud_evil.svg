@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 90" width="320" height="180">
+  <!-- Mây giấy hóa ác: lúc này nó là nhân vật xấu nên có mặt (lông mày xếch, cười đểu). -->
+  <path d="M10 76 C 0 60, 14 42, 32 46 C 34 22, 64 12, 80 30 C 92 10, 128 14, 128 40 C 148 38, 160 60, 150 76 Z" fill="#3d3058"/>
+  <path d="M18 76 C 10 62, 22 50, 36 54 C 40 34, 64 26, 78 40 C 90 24, 120 28, 120 48 C 136 48, 146 64, 140 76 Z" fill="#5b4a7a"/>
+  <path d="M10 76 L150 76 L140 86 L128 78 L116 88 L104 78 L92 88 L80 78 L68 88 L56 78 L44 88 L32 78 L20 86 Z" fill="#3d3058"/>
+  <path d="M52 44 L70 52 M108 44 L90 52" stroke="#3d2326" stroke-width="5" stroke-linecap="round"/>
+  <ellipse cx="64" cy="57" rx="5" ry="5.5" fill="#ffd166"/><ellipse cx="96" cy="57" rx="5" ry="5.5" fill="#ffd166"/>
+  <circle cx="64" cy="57" r="2.2" fill="#3d2326"/><circle cx="96" cy="57" r="2.2" fill="#3d2326"/>
+  <path d="M62 67 Q 80 78 98 66 Z" fill="#fff" stroke="#3d2326" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M70 69 L72 74 M80 71 L80 76 M90 69 L88 74" stroke="#3d2326" stroke-width="1.8" stroke-linecap="round"/>
+</svg>

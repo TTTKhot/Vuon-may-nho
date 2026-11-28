@@ -570,7 +570,7 @@ export class Carrot200IQScene {
         chapterIndex: 1,
         rewardSprite: 'v2_carrot_200iq',
         rewardName: this.content.rewardName,
-        onContinue: () => this.app.scenes.goTo(SCENE_KEYS.SNEAKY_FARMER)
+        onContinue: () => this.app.scenes.goTo(SCENE_KEYS.SNEAK_TREK)
       });
     }, 2300));
   }

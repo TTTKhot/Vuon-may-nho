@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 128 128" width="256" height="256">
+  <!-- Dê nhai rau (goat_eat) -->
+  <defs>
+    <linearGradient id="fur" x1="0" y1="0" x2="0.2" y2="1">
+      <stop offset="0" stop-color="#fffdf6"/>
+      <stop offset="0.6" stop-color="#f6e8d4"/>
+      <stop offset="1" stop-color="#e2c9aa"/>
+    </linearGradient>
+    <linearGradient id="horn" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe39a"/>
+      <stop offset="1" stop-color="#f0a640"/>
+    </linearGradient>
+    <g id="horns">
+      <path d="M40 40 C 33 30, 33 18, 41 11 C 44 21, 46 30, 49 37 Z"/>
+      <path d="M61 37 C 64 29, 68 20, 76 13 C 81 22, 77 32, 70 40 Z"/>
+    </g>
+    <g id="body">
+      <ellipse cx="80" cy="94" rx="38" ry="22"/>
+      <circle cx="116" cy="84" r="7"/>
+      <ellipse cx="42" cy="112" rx="13" ry="7"/>
+      <ellipse cx="70" cy="114" rx="13" ry="7"/>
+      <ellipse cx="22" cy="60" rx="14" ry="7" transform="rotate(-24 22 60)"/>
+      <ellipse cx="88" cy="58" rx="14" ry="7" transform="rotate(24 88 58)"/>
+      <circle cx="55" cy="64" r="31"/>
+      <circle cx="55" cy="35" r="8"/>
+      <circle cx="47" cy="38" r="6"/>
+      <circle cx="63" cy="38" r="6"/>
+      <path d="M50 92 L55 105 L60 92 Z"/>
+    </g>
+  </defs>
+  <use xlink:href="#horns" href="#horns" fill="#3d2326" stroke="#3d2326" stroke-width="8" stroke-linejoin="round"/>
+  <use xlink:href="#body" href="#body" fill="#3d2326" stroke="#3d2326" stroke-width="8" stroke-linejoin="round"/>
+  <use xlink:href="#horns" href="#horns" fill="url(#horn)"/>
+  <use xlink:href="#body" href="#body" fill="url(#fur)"/>
+  <ellipse cx="21" cy="60" rx="8" ry="3.2" fill="#ffb8c8" transform="rotate(-24 21 60)"/>
+  <ellipse cx="89" cy="58" rx="8" ry="3.2" fill="#ffb8c8" transform="rotate(24 89 58)"/>
+  <path d="M85 72 A31 31 0 0 1 65.6 93" fill="none" stroke="#3d2326" stroke-width="3" stroke-linecap="round"/>
+  <path d="M36 108 Q 42 104 48 108 M64 110 Q 70 106 76 110" fill="none" stroke="#c9ab8a" stroke-width="2.4" stroke-linecap="round"/>
+  <ellipse cx="55" cy="78" rx="15" ry="10" fill="#fff8ee"/>
+  <ellipse cx="42" cy="46" rx="9" ry="5" fill="#fff" opacity="0.8" transform="rotate(-25 42 46)"/>
+  <ellipse cx="78" cy="80" rx="10" ry="4" fill="#fff" opacity="0.55" transform="rotate(-8 78 80)"/>
+  <ellipse cx="36" cy="72" rx="6.5" ry="4" fill="#ff8fab" opacity="0.6"/>
+  <ellipse cx="74" cy="72" rx="6.5" ry="4" fill="#ff8fab" opacity="0.6"/>
+  <!-- nhai: mắt cười híp, má phồng, lá rau thò ra -->
+  <ellipse cx="36" cy="71" rx="8" ry="5" fill="#ff8fab" opacity="0.7"/>
+  <ellipse cx="74" cy="71" rx="8" ry="5" fill="#ff8fab" opacity="0.7"/>
+  <path d="M39 62 Q 45 55 51 62 M59 62 Q 65 55 71 62" fill="none" stroke="#3d2326" stroke-width="3.4" stroke-linecap="round"/>
+  <path d="M47 78 Q 55 92 65 78 Z" fill="#c2475f" stroke="#3d2326" stroke-width="2.6" stroke-linejoin="round"/>
+  <ellipse cx="56" cy="84" rx="4.5" ry="2.6" fill="#ff8fab"/>
+  <path d="M63 80 C 72 72, 84 74, 88 80 C 82 86, 72 86, 63 80 Z" fill="#8be05c" stroke="#3d2326" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M66 80 L84 79" fill="none" stroke="#4fa733" stroke-width="1.8" stroke-linecap="round"/>
+  <circle cx="44" cy="90" r="1.8" fill="#8be05c"/><circle cx="40" cy="86" r="1.4" fill="#8be05c"/>
+</svg>
