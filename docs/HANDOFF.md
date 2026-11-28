@@ -38,7 +38,7 @@ Sâu gắn với gò đất (người dùng thấy sâu "không ăn nhập" vớ
 Khe âm thanh mới: 22 khe `ch2_*`, `carrot_*`, `worm_*`, `cloud_*`, `sun_*`, `bait_*`, `rhythm_*`, `leaf_reveal`, `soil_dry`.
 Đo bằng bot (mô phỏng, `[lạc quan]`): biết lời giải 18,5s; mò sai theo kịch bản soạn sẵn 65s; bấm nhịp ẩu (±0,25s) phần nhịp 15–54 chạm, cả màn 27–72s. Ngồi yên 40s → gợi ý nấc 3. Người thật: **chưa biết** — rủi ro chính là kẹt ở khóa ao / che mặt trời.
 
-## 4c. Chặng 3 Rình đêm — v2 bản "3 cảnh sân khấu + rượt" (chưa commit, chưa người thật chơi)
+## 4c. Chặng 3 Rình đêm — v2 bản "3 cảnh sân khấu + rượt" (commit `7422b39`, người dùng đã chơi thử, thấy ổn)
 `src/scenes/act1/SneakTrekScene.js` (key `sneakTrek`), số ở `BALANCE.sneakTrek`, chữ ở `storyContent.act1.sneakTrek`. Hai màn cũ `SneakyFarmerScene`/`TrapMarioScene` đã xóa (Cat Mario cũ còn lỗi `transitioned` chưa khai báo); khối số `sneakyFarmer`/`trapMario` vẫn giữ.
 Lịch sử quyết định: bản cuộn ngang đầu tiên bị chê "đồ họa chưa liên kết, chơi thiếu kịch tính, Dê xuất hiện khó hiểu" → người dùng chọn phương án A: mỗi cảnh trọn một màn hình, khó hơn, bẫy bựa, có leo cao; không cần làm rõ Bác đang làm gì (gamer chỉ nhìn đèn mà né).
 - **Sân khấu giấy**: diềm rèm trên + rèm hai bên, sàn/ván/kiện rơm là giấy mép xé có bóng đổ, đồ trên que chống, vân giấy. Hết cảnh rèm kéo lại (nghỉ ngắm). Nhân vật là sticker viền trắng cắt bế.
@@ -59,11 +59,11 @@ Lịch sử quyết định: bản cuộn ngang đầu tiên bị chê "đồ h�
 ## 5. Việc tiếp theo (thứ tự đề xuất)
 1. Người dùng chơi thử Hứng rau **và Cà rốt** trên điện thoại thật (đóng vai người chưa biết lời giải), chỉnh `BALANCE.carrot200iq`.
 2. Thả file âm thanh meme cho các khe chặng 2 (xem `idea` trong `soundSlots.js`).
-3. Chơi thử chặng 3 trên điện thoại thật; chỉnh `BALANCE.sneakTrek` (nhịp soi, mây, kiện rơm, Dê Trộm). Thả âm thanh cho các khe chặng 3.
+3. Làm lại màn Đút Dê lắp súng theo v2 (chặng 4 trên bản đồ, `chapterIndex: 3`). Chỉnh `BALANCE.sneakTrek` khi chơi trên điện thoại thật; thả âm thanh cho các khe chặng 3.
 4. Boss / Bác sĩ / Thư theo v2. Thu thập ảnh/video cá nhân rồi gắn vào `public/media-manifest.json`.
 
 ## 6. Cách chạy & kiểm
 - `npm.cmd run dev` → `http://localhost:5173/?dev=1&scene=catchVeggies` (`?dev=1` hiện menu nhảy màn và gắn `window.__app`).
 - Pane trình duyệt của app bị ẩn thì `requestAnimationFrame` đứng: mô phỏng bằng `__app.engine.update(1/60)` trong vòng lặp + bot đặt `scene.crab.targetX`.
 - Cổng 5173 bận (phiên khác) → `.claude/launch.json` có `game-dev-2` chạy cổng 5174.
-- Build: `npm.cmd run build`. Chặng 3: chưa commit. Cà rốt v2: `8d5c826`; Hứng rau v2: `26aec45`; baseline `0b462aa`.
+- Build: `npm.cmd run build`. Chặng 3: `7422b39`. Cà rốt v2: `8d5c826`; Hứng rau v2: `26aec45`; baseline `0b462aa`.
