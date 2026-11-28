@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 128 128" width="256" height="256">
+  <!-- Trái Tim Hắc Hóa (điềm báo Boss, chặng 4 + bản đồ): tím đen, vết nứt đỏ, lông mày xếch, cười đểu -->
+  <defs>
+    <linearGradient id="dark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6a3a6e"/>
+      <stop offset="0.55" stop-color="#46284f"/>
+      <stop offset="1" stop-color="#2a1830"/>
+    </linearGradient>
+    <path id="h" d="M64 112 C 38 94, 14 78, 14 52 C 14 32, 30 20, 46 20 C 55 20, 61 25, 64 32 C 67 25, 73 20, 82 20 C 98 20, 114 32, 114 52 C 114 78, 90 94, 64 112 Z"/>
+  </defs>
+  <use href="#h" xlink:href="#h" fill="#3d2326" stroke="#3d2326" stroke-width="8" stroke-linejoin="round"/>
+  <use href="#h" xlink:href="#h" fill="url(#dark)"/>
+  <!-- vết nứt phát sáng -->
+  <path d="M64 32 L 58 46 L 68 56 L 60 70 L 66 80" fill="none" stroke="#ff0844" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M64 32 L 58 46 L 68 56 L 60 70 L 66 80" fill="none" stroke="#ffb3c6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="36" cy="36" rx="9" ry="4.5" fill="#fff" opacity="0.35" transform="rotate(-30 36 36)"/>
+  <!-- mặt ác -->
+  <path d="M30 50 L 50 58 M98 50 L 78 58" stroke="#3d2326" stroke-width="5" stroke-linecap="round"/>
+  <ellipse cx="42" cy="64" rx="6" ry="5" fill="#ff4d4d" stroke="#3d2326" stroke-width="2.4"/>
+  <ellipse cx="86" cy="64" rx="6" ry="5" fill="#ff4d4d" stroke="#3d2326" stroke-width="2.4"/>
+  <circle cx="43.5" cy="62.5" r="1.6" fill="#fff"/>
+  <circle cx="87.5" cy="62.5" r="1.6" fill="#fff"/>
+  <path d="M44 80 Q 64 92 86 76" fill="none" stroke="#3d2326" stroke-width="3.4" stroke-linecap="round"/>
+  <path d="M52 84 L 55 90 L 58 86 M72 85 L 75 90 L 78 83" fill="#fffaf3" stroke="#3d2326" stroke-width="1.8" stroke-linejoin="round"/>
+</svg>

@@ -16,7 +16,8 @@ export const STORY_CONTENT = {
     { id: 'catch', sprite: 'v2_lettuce' },
     { id: 'carrot', sprite: 'v2_carrot' },
     { id: 'trek', sprite: 'v2_broccoli_gold' },
-    { id: 'goat', sprite: 'goat_lazy' }
+    { id: 'goat', sprite: 'goat_lazy' },
+    { id: 'boss', sprite: 'v2_heart_dark' } // điểm cuối: lộ ra ở thẻ thưởng chặng 4
   ],
 
   startScreen: {
@@ -167,49 +168,90 @@ export const STORY_CONTENT = {
     },
 
     feedGoatStory: {
-      step1Title: '',
-      step1Subtitle: '',
-      goatDemandLine: 'Nằm thở thôi cũng mệt, ai đút gì ăn nấy...',
-      goatStrainLine: 'Khoan từ từ, khoan từ từ...',
-      poopBadgeText: 'BỦM!!',
-      veggies: [
-        {
-          id: 'lettuce',
-          spriteKey: 'veggie_lettuce',
-          name: 'Xà Lách Thần',
-          eatLine: 'Há sẵn mồm rồi nè, phục vụ tới bến đi sếp',
-          strainLine: 'Khoan từ từ, khoan từ từ... 😳',
-          poopLine: 'Ê đau bụng ngang nha... BỦM!! Nhặt [Thân Súng] lẹ đi còn nóng hổi!',
-          partId: 'body'
-        },
-        {
-          id: 'carrot',
-          spriteKey: 'veggie_carrot',
-          name: 'Cà Rốt 200IQ',
-          eatLine: 'Nằm thở thôi cũng mệt, ai đút gì ăn nấy...',
-          strainLine: 'Ê khoan từ từ, khoan từ từ!! 😳',
-          poopLine: 'Ê đau bụng ngang nha... BỦM!! Nhặt [Nòng Súng] lẹ đi còn nóng hổi!',
-          partId: 'barrel'
-        },
-        {
-          id: 'broccoli',
-          spriteKey: 'veggie_broccoli',
-          name: 'Bông Cải Hoàng Kim',
-          eatLine: 'Há sẵn mồm rồi nè, phục vụ tới bến đi sếp!',
-          strainLine: 'Khoan từ từ, khoan từ từ... căng quá!! 😳',
-          poopLine: 'Ê đau bụng ngang nha... BỦM!! Nhặt [Lõi Năng Lượng Tim] lẹ đi còn nóng hổi!',
-          partId: 'core'
-        }
-      ],
-      step2Title: 'Bản Vẽ Kỹ Thuật: Lắp Ráp Vũ Khí',
-      step2Subtitle: 'Kéo 3 linh kiện Dê vừa "ị" ra vào đúng vị trí trên bản vẽ!',
-      gunParts: [
-        { id: 'body', spriteKey: 'gun_body', name: 'Thân Súng' },
-        { id: 'barrel', spriteKey: 'gun_barrel', name: 'Nòng Súng' },
-        { id: 'core', spriteKey: 'gun_core', name: 'Lõi Năng Lượng Tim' }
-      ],
-      weaponName: 'SIÊU SÚNG TÌNH YÊU MK-1',
-      completeLine: 'Hoàn thành SIÊU SÚNG TÌNH YÊU MK-1! Ủa... sao tự nhiên trời tối sầm vậy?!'
+      // v2 — chặng 4: truyện tranh tương tác (mỗi đợt một trang). Ná thun đút Dê theo hơi thở + giấc mơ của Dê. Chữ trên màn chỉ là động từ / tượng thanh.
+      chapterLabel: 'CHẶNG 4',
+      verb: 'ĐÚT!',
+      rewardName: 'Siêu Súng Tình Yêu MK-1',
+      stamps: {
+        eat: 'ỰC!',
+        blow: 'PHÙ!',
+        bonk: 'CỐC!',
+        rub: 'XOA!',
+        tickle: 'HÍ HÍ!',
+        kick: 'BỐP!',
+        poop: 'BỦM!',
+        fart: 'PỪ...!',
+        hook: 'CÂU!',
+        splat: 'BẸP!',
+        assemble: 'LẮP!',
+        beat: 'THÌNH!',
+        win: 'MK-1!',
+        spit: 'PHỤT!',
+        burp: 'Ợ!',
+        fire: 'PHỪNG!',
+        pick: 'CHỌN!',
+        pull: 'KÉO!',
+        turn: 'LẬT!',
+        place: 'ĐẶT!',
+        screw: 'VẶN!',
+        ram: 'ĐẨY!',
+        charge: 'NẠP!',
+        shoot: 'BẮN!',
+        clack: 'CẠCH!',
+        rip: 'XOẠC!'
+      },
+      // ≤ 3 câu/màn, ≤ 10 từ/câu (câu Dê lười + "Khoan từ từ" giữ từ bản cũ)
+      lines: {
+        goatDemand: 'Nằm thở thôi cũng mệt, ai đút gì ăn nấy...',
+        goatStrain: 'Khoan từ từ, khoan từ từ...',
+        thiefHook: 'Bông cải vàng... câu phát dính luôn!'
+      },
+      // Bản cũ (storybook kéo-thả) — giữ để còn lấy lại câu đùa, scene v2 không đọc.
+      legacy: {
+        step1Title: '',
+        step1Subtitle: '',
+        goatDemandLine: 'Nằm thở thôi cũng mệt, ai đút gì ăn nấy...',
+        goatStrainLine: 'Khoan từ từ, khoan từ từ...',
+        poopBadgeText: 'BỦM!!',
+        veggies: [
+          {
+            id: 'lettuce',
+            spriteKey: 'veggie_lettuce',
+            name: 'Xà Lách Thần',
+            eatLine: 'Há sẵn mồm rồi nè, phục vụ tới bến đi sếp',
+            strainLine: 'Khoan từ từ, khoan từ từ... 😳',
+            poopLine: 'Ê đau bụng ngang nha... BỦM!! Nhặt [Thân Súng] lẹ đi còn nóng hổi!',
+            partId: 'body'
+          },
+          {
+            id: 'carrot',
+            spriteKey: 'veggie_carrot',
+            name: 'Cà Rốt 200IQ',
+            eatLine: 'Nằm thở thôi cũng mệt, ai đút gì ăn nấy...',
+            strainLine: 'Ê khoan từ từ, khoan từ từ!! 😳',
+            poopLine: 'Ê đau bụng ngang nha... BỦM!! Nhặt [Nòng Súng] lẹ đi còn nóng hổi!',
+            partId: 'barrel'
+          },
+          {
+            id: 'broccoli',
+            spriteKey: 'veggie_broccoli',
+            name: 'Bông Cải Hoàng Kim',
+            eatLine: 'Há sẵn mồm rồi nè, phục vụ tới bến đi sếp!',
+            strainLine: 'Khoan từ từ, khoan từ từ... căng quá!! 😳',
+            poopLine: 'Ê đau bụng ngang nha... BỦM!! Nhặt [Lõi Năng Lượng Tim] lẹ đi còn nóng hổi!',
+            partId: 'core'
+          }
+        ],
+        step2Title: 'Bản Vẽ Kỹ Thuật: Lắp Ráp Vũ Khí',
+        step2Subtitle: 'Kéo 3 linh kiện Dê vừa "ị" ra vào đúng vị trí trên bản vẽ!',
+        gunParts: [
+          { id: 'body', spriteKey: 'gun_body', name: 'Thân Súng' },
+          { id: 'barrel', spriteKey: 'gun_barrel', name: 'Nòng Súng' },
+          { id: 'core', spriteKey: 'gun_core', name: 'Lõi Năng Lượng Tim' }
+        ],
+        weaponName: 'SIÊU SÚNG TÌNH YÊU MK-1',
+        completeLine: 'Hoàn thành SIÊU SÚNG TÌNH YÊU MK-1! Ủa... sao tự nhiên trời tối sầm vậy?!'
+      }
     }
   },
 

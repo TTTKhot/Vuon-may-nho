@@ -23,10 +23,11 @@ const SPRITE_PATHS = {
   snack_oreo: 'assets/sprites/snack_oreo.png',
   snack_yogurt: 'assets/sprites/snack_yogurt.png',
   trap_bomb: 'assets/sprites/trap_bomb.png',
-  gun_body: 'assets/sprites/gun_body.png',
-  gun_barrel: 'assets/sprites/gun_barrel.png',
-  gun_core: 'assets/sprites/gun_core.png',
-  gun_full: 'assets/sprites/gun_full.png',
+  // Súng Tình Yêu vẽ lại bằng SVG (v2, chặng 4) — giữ tên khóa để màn Boss tự đổi theo
+  gun_body: 'assets/sprites/v2_gun_body.svg',
+  gun_barrel: 'assets/sprites/v2_gun_barrel.svg',
+  gun_core: 'assets/sprites/v2_gun_core.svg',
+  gun_full: 'assets/sprites/v2_gun_full.svg',
   tool_tweezers: 'assets/sprites/tool_tweezers.png',
   tool_swab: 'assets/sprites/tool_swab.png',
   tool_bandaid: 'assets/sprites/tool_bandaid.png',
@@ -83,7 +84,13 @@ const SPRITE_PATHS = {
   v2_paper_scarecrow: 'assets/sprites/v2_paper_scarecrow.svg',
   v2_paper_cloud: 'assets/sprites/v2_paper_cloud.svg',
   v2_paper_cloud_evil: 'assets/sprites/v2_paper_cloud_evil.svg',
-  v2_paper_tower: 'assets/sprites/v2_paper_tower.svg'
+  v2_paper_tower: 'assets/sprites/v2_paper_tower.svg',
+  // chặng 4 — Đút Dê (hơi thở Dê là luật chơi)
+  v2_goat_inhale: 'assets/sprites/v2_goat_inhale.svg',
+  v2_goat_exhale: 'assets/sprites/v2_goat_exhale.svg',
+  v2_goat_giggle: 'assets/sprites/v2_goat_giggle.svg',
+  v2_heart_dark: 'assets/sprites/v2_heart_dark.svg', // điềm báo Boss (cửa sổ chuồng + bản đồ)
+  v2_bg_goatpen: 'assets/sprites/v2_bg_goatpen.svg' // nền chặng 4 (390×844)
 };
 
 // SVG được vẽ ra canvas một lần ở độ phân giải này (cạnh dài, px) để drawImage mỗi khung hình nhẹ và nét.
@@ -115,7 +122,17 @@ const SVG_RASTER_SIZE_BY_KEY = {
   v2_paper_scarecrow: 384,
   v2_paper_cloud: 384,
   v2_paper_cloud_evil: 384,
-  v2_paper_tower: 640
+  v2_paper_tower: 640,
+  v2_goat_inhale: 384,
+  v2_goat_exhale: 384,
+  v2_goat_giggle: 384,
+  gun_body: 320,
+  gun_barrel: 320,
+  gun_core: 320,
+  gun_full: 512,
+  v2_heart_dark: 384,
+  v2_lettuce_god: 320,
+  v2_bg_goatpen: 1700
 };
 
 const PLACEHOLDER_STYLE = {

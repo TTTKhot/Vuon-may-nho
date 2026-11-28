@@ -23,7 +23,10 @@ Chuẩn gốc: `public/assets/sprites/crab_idle.png`. Cái gì đứng cạnh co
 - Đồ giấy không viền mực, tách lớp bằng bóng đổ mềm. Đồ giấy hóa thành kẻ xấu (mây ác, bù nhìn) thì được có mặt vì lúc đó nó là nhân vật.
 - Màn có màn hình dọc: ưu tiên **cảnh trọn một màn hình** (thấy hết đèn/bẫy, leo dọc được) hơn cuộn ngang chỉ thấy ~250px phía trước; chuyển cảnh bằng rèm sân khấu.
 - Nhân vật phụ cùng loài với nhân vật chính phải **khác hẳn ngay từ hình dáng** (vd Dê Trộm: xám tím, mặt nạ đen, khăn đỏ ≠ Dê của Cua: kem, sừng vàng, mặt lim dim).
-- Nhân vật phản diện xuất hiện ở cao trào phải được cài từ trước (≥ 2 lần ló mặt) và có một nhịp quay chậm để người chơi hiểu chuyện.
+- Nhân vật phản diện xuất hiện ở cao trào phải được cài từ trước (≥ 2 lần ló mặt) và có một nhịp quay chậm để người chơi hiểu chuyện. Phản diện của **chặng sau** (vd Boss) cài bằng điềm báo ở chặng trước (chặng 4: tim đen ló ở cửa sổ 2 lần).
+- Chất liệu **truyện tranh** (chặng 4): mỗi đợt một trang, khung viền mực; khoảnh khắc lớn bật **khung cận cảnh** nghiêng có vạch tốc độ; chữ tượng thanh nằm trong **khung nổ**; người chơi tự lật trang. Luật của chất liệu: khung là không gian (đồ vật đi qua rãnh giữa khung, kẻ xấu thò tay qua viền, phá khung = cao trào). Mỗi lúc tối đa 2 khung lớn để đồ vẫn to.
+- Mỗi thao tác mới (chạm, kéo, vẽ vòng, vuốt nhanh, giữ) có **1 động từ to + tay mờ diễn mẫu** ngay lần đầu; đối tượng đang cần thao tác **sáng viền / nhấp nháy**, đối tượng chưa tới lượt mờ đi.
+- Hiệu ứng có thể là một thứ **vô hình được làm hiện hình** (chặng 4: hơi thở Dê = rơm vụn + vòng gió + bong bóng mũi). Mỗi trạng thái của luật phải đọc được bằng ít nhất 2 dấu hiệu (mặt nhân vật + hạt/vòng). Khi một sự kiện che mất dấu hiệu chính (khói che mặt Dê), dấu hiệu còn lại vẽ **trên** lớp che và sáng hơn — che để làm khó, không để mù luật.
 
 ## 2. Màu
 | Vai trò | Màu |

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 128 128" width="256" height="256">
+  <!-- Thân Súng Tình Yêu (v2): thân hồng bo tròn + báng cầm + vòng cò hình tim. Linh kiện, không có mặt -->
+  <defs>
+    <linearGradient id="pink" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffb3cf"/>
+      <stop offset="0.55" stop-color="#ff7aa8"/>
+      <stop offset="1" stop-color="#e8507f"/>
+    </linearGradient>
+    <linearGradient id="grip" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffe39a"/>
+      <stop offset="1" stop-color="#f0a640"/>
+    </linearGradient>
+    <path id="frame" d="M22 42 Q 22 30 36 30 L 98 30 Q 110 30 110 42 L 110 62 Q 110 72 98 72 L 36 72 Q 22 72 22 60 Z"/>
+    <path id="handle" d="M34 66 L 58 66 L 52 108 Q 51 116 42 116 L 34 116 Q 25 116 26 106 Z"/>
+    <path id="guard" d="M62 70 C 62 92, 86 92, 84 76 C 84 70, 76 70, 74 76" />
+  </defs>
+  <use href="#handle" xlink:href="#handle" fill="#3d2326" stroke="#3d2326" stroke-width="8" stroke-linejoin="round"/>
+  <use href="#frame" xlink:href="#frame" fill="#3d2326" stroke="#3d2326" stroke-width="8" stroke-linejoin="round"/>
+  <use href="#guard" xlink:href="#guard" fill="none" stroke="#3d2326" stroke-width="10" stroke-linecap="round"/>
+  <use href="#guard" xlink:href="#guard" fill="none" stroke="#ffd166" stroke-width="4.5" stroke-linecap="round"/>
+  <use href="#handle" xlink:href="#handle" fill="url(#grip)"/>
+  <use href="#frame" xlink:href="#frame" fill="url(#pink)"/>
+  <path d="M33 80 L 49 80 M32 92 L 47 92 M30 104 L 45 104" stroke="#c98a35" stroke-width="3" stroke-linecap="round"/>
+  <path d="M30 52 L 102 52" stroke="#ffd166" stroke-width="5" stroke-linecap="round"/>
+  <path d="M30 52 L 102 52" stroke="#fff4c2" stroke-width="1.6" stroke-linecap="round" opacity="0.8"/>
+  <!-- ổ lắp lõi tim -->
+  <path d="M74 40 C 74 35, 81 34, 82 39 C 83 34, 90 35, 90 40 C 90 46, 82 50, 82 50 C 82 50, 74 46, 74 40 Z" fill="#6b3b5a" stroke="#3d2326" stroke-width="2.6" stroke-linejoin="round"/>
+  <ellipse cx="40" cy="38" rx="10" ry="4.5" fill="#fff" opacity="0.8" transform="rotate(-8 40 38)"/>
+  <circle cx="100" cy="64" r="3" fill="#3d2326" opacity="0.5"/>
+</svg>

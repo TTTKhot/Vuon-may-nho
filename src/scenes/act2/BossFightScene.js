@@ -1576,7 +1576,10 @@ export class BossFightScene {
     const gunImg = this.app.assets.getImage('gun_full');
 
     ctx.drawImage(crabImg, -27, -25, 54, 54);
-    ctx.drawImage(gunImg, -16, -42, 32, 32);
+    // gun_full là SVG v2 khổ ngang 3:2 (chặng 4) → giữ tỉ lệ, không bóp vuông
+    const gunW = 38;
+    const gunH = gunW * ((gunImg.height || 2) / (gunImg.width || 3));
+    ctx.drawImage(gunImg, -gunW / 2, -26 - gunH / 2, gunW, gunH);
     ctx.restore();
   }
 

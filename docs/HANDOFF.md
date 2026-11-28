@@ -1,4 +1,4 @@
-# HANDOFF — Vườn Mây Nhỏ (game tỏ tình Cua 🦀 & Dê 🐐) — trạng thái 2026-11-28
+# HANDOFF — Vườn Mây Nhỏ (game tỏ tình Cua 🦀 & Dê 🐐) — trạng thái 2026-11-28 (sau chặng 4)
 
 Đọc file này + `docs/STYLE_GUIDE.md` trước khi làm gì. `docs/GDD.md` là ý tưởng gốc; chỗ nào khác file này thì **file này thắng**.
 Bản HANDOFF cũ ("Option B", 3 phong cách cho 3 hồi) đã bỏ — xem lại trong git `0b462aa` nếu cần.
@@ -16,7 +16,8 @@ Bản HANDOFF cũ ("Option B", 3 phong cách cho 3 hồi) đã bỏ — xem lạ
 - Juice bắt buộc: nhún/nghiêng/bẹp-giãn, bóng dưới đất, vật bay lên thanh có vệt sáng, số +N/-N rõ, rung + chớp đỏ khi dính bẫy.
 
 ## 3. Cấu trúc game mới (bản đồ hành trình 4 điểm trong `storyContent.journey`)
-Start → **Hứng rau** (xong v2) → **Cà rốt 200IQ** (v2, chưa người thật chơi) → **Rình đêm** (gộp Rình trộm + Cat Mario, v2, chưa người thật chơi) → Đút Dê lắp súng → Boss → Bác sĩ vá tim + Thư tỏ tình.
+Start → **Hứng rau** (xong v2) → **Cà rốt 200IQ** (v2, chưa người thật chơi) → **Rình đêm** (gộp Rình trộm + Cat Mario, v2, chưa người thật chơi) → **Đút Dê** (v2, chưa người thật chơi) → Boss → Bác sĩ vá tim + Thư tỏ tình.
+Bản đồ giờ có **5 điểm**: thêm `boss` (`v2_heart_dark`) ở cuối — hiện "?" tới khi thẻ thưởng chặng 4 lộ ra.
 
 ## 4. Màn Hứng rau — đã xong (bản mẫu chuẩn để nhân ra)
 `src/scenes/act1/CatchVeggiesScene.js`, số cân bằng ở `BALANCE.catchVeggies` (`gameConfig.js`; **người dùng đã tự chỉnh**: 36 ô, bẫy dày hơn, mưa bom 7 làn khe 2, bom mưa -3, miễn thương 0,5s — chú thích trong file còn ghi số cũ, người dùng bảo để vậy).
@@ -56,14 +57,29 @@ Lịch sử quyết định: bản cuộn ngang đầu tiên bị chê "đồ h�
 - Sprite chặng 3: `v2_farmer(_alert)`, `v2_broccoli_gold`, `v2_thief_*`, `v2_paper_{bush,hay,scarecrow,cloud,cloud_evil,tower,shirt,pants,peel}`. Khe âm thanh chặng 3 trong `soundSlots.js` (mục "Chặng 3").
 Đo bằng bot biết lời giải (mô phỏng `engine.update(1/60)`, `[lạc quan]`): cảnh 1 ~13s, cảnh 2 5–12s, cảnh 3 8–12s, rượt 9–26s; cả luồng có thẻ (Cà rốt → chặng 3 → Đút Dê) ~56s mô phỏng. Người thật: **chưa biết** (sẽ lâu hơn nhiều vì phải tìm lối, dính bẫy). Kiểm thử khi pane ẩn: chụp canvas bằng `toDataURL` gửi về server nhỏ trong scratchpad.
 
+## 4d. Chặng 4 Đút Dê — TRUYỆN TRANH TƯƠNG TÁC (hướng A, chưa commit, chưa người thật chơi)
+`src/scenes/act1/FeedGoatStoryScene.js` (key `feedGoatStory`), số ở `BALANCE.feedGoat`, chữ ở `storyContent.act1.feedGoatStory` (bản storybook cũ giữ trong `legacy`). Luồng: chặng 3 → thẻ chặng 4 (`chapterIndex: 3`) → 3 trang chơi + 1 trang lắp súng → `showReward` (súng MK-1) → **Boss** (giữ như cũ).
+Lịch sử: bản "Mức 2" (một màn hình, ná + xoa bụng vòng tròn) bị chê "hơi dễ, nhàm, juice chưa mạnh, đồ họa chưa tới — muốn interactive storybook" → người dùng chọn **A: truyện tranh tương tác**, yêu cầu thêm "dễ hiểu, rõ đối tượng" + "lắp súng có thao tác rõ". Bản Mức 2 lưu ở scratchpad phiên (không trong repo).
+- **Chất liệu = cuốn truyện tranh**: giấy kem có vân + gáy sách, khung viền mực (vẽ dần khi trang mới hiện), chấm bán sắc, chữ tượng thanh trong khung nổ kiểu manga, khung cận cảnh bật ra (ăn `ỰC!`, nhổ `PHỤT!`, phun lửa `PHỪNG!`, khoe linh kiện `BỦM!`), **người chơi tự lật trang** (góc trang cong + tay mờ vuốt). Mỗi trang = 1 khung chính (chuồng Dê) + 1 khung khay món ở dưới + ô tiêu đề (Cua · 3 linh kiện · súng).
+- **Khung là không gian (luật)**: chạm món ở khung khay → món bay qua rãnh vào ná; món bị thổi/nhổ ngược lao ra khỏi khung vào "ống kính"; Dê Trộm ngồi khung riêng thò cần câu qua viền; khói rắm tràn khỏi khung; cao trào phát bắn thử **xé toạc trang** lộ Trái Tim Hắc Hóa.
+- **Hơi thở Dê** (giữ từ bản trước, vẽ lại kiểu truyện): hít = nét gió xanh cuộn vào mồm có mũi tên; thở = luồng hơi đỏ lượn sóng + bong bóng mũi; nghỉ = `Z z`, mồm khép. Cú ném đầu tiên luôn bị thổi ngược (dạy luật).
+- **Giấc mơ của Dê** (mới, tư duy): bong bóng suy nghĩ hiện món Dê muốn, có cung đếm giờ, rung báo trước khi đổi (`dreamPeriod` 0 / 4,2 / 3,0s). Đút sai → `PHỤT!` nhổ trúng Cua + `Ợ!` mất 1 món đã ăn. Ớt (bẫy, trang 2–3) → Dê phun lửa cháy đen Cua + mất 1 món. Cà Rốt 200IQ bay ngược trái–phải. Cần `feeds` 3/2/2 món đúng.
+- **Bụng Dê** (thay xoa vòng tròn): cận cảnh bụng, đẩy cục linh kiện theo ống ruột tới cửa ra (ngôi sao); ruột ngoằn ngoèo dần (`GUT_PATHS`). Lệch ống quá `gutTolerance` hoặc đẩy nhanh hơn `gutMaxSpeed` (đo quãng tiến thật trong 0,3s, rung tay không tính) liên tục `tickleSeconds` → Dê nhột đạp `BỐP!`, tụt 35% đường; mỗi lần bị đạp ngưỡng tốc độ nới 12% (tối đa +40%). Khung mặt Dê nhỏ ở góc báo nhột.
+- Trang 3: rắm thần + Dê lăn sang phải + khung Dê Trộm câu trộm (dính = cướp, ném phân, màn bẩn). Tim đen ló ở cửa sổ sau trang 1 và 2; Dê Trộm ló từ mép khung trang 1–2.
+- **Trang cuối – bản vẽ lắp súng** (thao tác rõ từng bước, mỗi bước 1 động từ to + tay mờ diễn mẫu): `ĐẶT!` kéo thân từ khay vào ô sáng → `VẶN!` vẽ vòng quanh con ốc 2 vòng → `ĐẶT!` nòng → `ĐẨY!` vuốt **nhanh** sang trái (kéo chậm thì nòng bật lại) → `ĐẶT!` lõi tim → `NẠP!` giữ 1,4s (thả sớm thì tụt) → `BẮN!` chạm → tia tim → `XOẠC!` xé trang → `THÌNH!` ×2 → thẻ thưởng.
+- Juice: khựng hình (hit-stop) khi trúng/bị đánh/lắp khớp, rung khung, khung cận, món lao vào ống kính, vệt sáng linh kiện bay lên ô.
+- Gợi ý (`hintFails` 2/4/6 lần trượt trong trang): vòng nhịp quanh mồm + món đúng giấc mơ trên khay sáng lên → đường bay đầy đủ → tay mờ diễn mẫu cú kéo + vòng "thả ngay". Tay mờ cũng hiện lần đầu mỗi động tác hoặc khi đứng yên.
+- Sprite mới (từ bản trước, vẫn dùng): `v2_goat_inhale/exhale/giggle`, `v2_gun_body/barrel/core/full` (khóa `gun_*` trỏ SVG → Boss đổi theo, Boss vẽ súng giữ tỉ lệ 3:2), `v2_heart_dark`, nền `v2_bg_goatpen.svg` (vẽ lệch lên 44px trong khung chính). Khe âm thanh chặng 4: 33 khe (thêm `tray_pick`, `dream_switch`, `goat_spit/burp/fire`, `page_turn`, `ink_in`, `screw_turn`, `barrel_ram`, `core_charge`, `gun_fire`, `page_rip`).
+Đo bằng bot (mô phỏng `engine.update(1/60)`, gọi thẳng `_onDown/_onMove/_onUp`, `[lạc quan]` vì bot biết lực kéo lý tưởng): biết lời giải 61s; canh nhịp + lệch tay ±10px + trễ 0,3s + rung ±10px khi đẩy ruột 61–65s; bắn bừa không canh nhịp, chọn món bừa 231s (bị hất 56 lần, dính câu 10). Đẩy ruột: rung ±25–30px vẫn qua; đẩy cố định 280px/s qua màn 72s (bị đạp 1 lần nhờ trợ giúp nới ngưỡng); đẩy cố định 400px/s vẫn kẹt ở trang 3 (trần 364px/s) — người thật phải chậm lại. Kéo nòng chậm bị bật lại đúng ý. Đã sửa lỗi chạm trong lúc khựng hình bị nuốt. Người thật: **chưa biết** — rủi ro: dò lực kéo khi chỉ có 4 chấm, đọc giấc mơ + nhịp thở cùng lúc ở trang 3 (khói che), ngưỡng đẩy ruột 260px/s có thể chặt với người chơi tay nhanh.
+
 ## 5. Việc tiếp theo (thứ tự đề xuất)
 1. Người dùng chơi thử Hứng rau **và Cà rốt** trên điện thoại thật (đóng vai người chưa biết lời giải), chỉnh `BALANCE.carrot200iq`.
 2. Thả file âm thanh meme cho các khe chặng 2 (xem `idea` trong `soundSlots.js`).
-3. Làm lại màn Đút Dê lắp súng theo v2 (chặng 4 trên bản đồ, `chapterIndex: 3`). Chỉnh `BALANCE.sneakTrek` khi chơi trên điện thoại thật; thả âm thanh cho các khe chặng 3.
-4. Boss / Bác sĩ / Thư theo v2. Thu thập ảnh/video cá nhân rồi gắn vào `public/media-manifest.json`.
+3. Chơi thử chặng 3 và **chặng 4** trên điện thoại thật; chỉnh `BALANCE.sneakTrek`, `BALANCE.feedGoat` (nhịp thở, `windR`/`suck`, `tickleSpeed`, móc câu); thả âm thanh cho khe chặng 3–4 (có sẵn `khoan_tu_tu.wav` cho khe `goat_strain`).
+4. Boss / Bác sĩ / Thư theo v2 (Boss còn đồ họa cũ: chuyển từ chặng 4 sang thấy lệch phong cách). Thu thập ảnh/video cá nhân rồi gắn vào `public/media-manifest.json`.
 
 ## 6. Cách chạy & kiểm
 - `npm.cmd run dev` → `http://localhost:5173/?dev=1&scene=catchVeggies` (`?dev=1` hiện menu nhảy màn và gắn `window.__app`).
 - Pane trình duyệt của app bị ẩn thì `requestAnimationFrame` đứng: mô phỏng bằng `__app.engine.update(1/60)` trong vòng lặp + bot đặt `scene.crab.targetX`.
 - Cổng 5173 bận (phiên khác) → `.claude/launch.json` có `game-dev-2` chạy cổng 5174.
-- Build: `npm.cmd run build`. Chặng 3: `7422b39`. Cà rốt v2: `8d5c826`; Hứng rau v2: `26aec45`; baseline `0b462aa`.
+- Build: `npm.cmd run build`. Chặng 4 (truyện tranh): chưa commit. Chặng 3: `7422b39`. Cà rốt v2: `8d5c826`; Hứng rau v2: `26aec45`; baseline `0b462aa`.

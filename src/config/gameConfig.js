@@ -150,6 +150,50 @@ export const BALANCE = {
     hintFails: [2, 3, 4], // dính cùng một bẫy: lộ bẫy → vòng chỗ nhảy → bóng Cua diễn mẫu
     cells: 16
   },
+  feedGoat: {
+    // —— Chặng 4: Đút Dê — truyện tranh tương tác (mỗi đợt = 1 trang; khung truyện là không gian chơi) ——
+    gravity: 820,
+    power: 6.2, // vận tốc bắn = độ kéo (px) × power
+    maxPull: 130,
+    minPull: 22, // kéo ngắn hơn chừng này thì coi như hủy
+    // Nhịp thở theo trang: [hít vào, nín, thở ra, nghỉ] (giây). Mồm há khi hít + nín.
+    breath: [[1.4, 0.3, 1.3, 0.6], [1.1, 0.22, 1.1, 0.45], [0.95, 0.18, 1.0, 0.4]],
+    breathJitter: [0, 0.12, 0.25], // trang 3 Dê ngủ mơ: nhịp lệch ngẫu nhiên ±%
+    mouthR: 26, // món vào trong bán kính này lúc mồm há → ăn
+    headR: 52, // va đầu lúc mồm khép → CỐC! rơi xuống
+    windR: 112, // tầm hút/thổi của hơi thở
+    suck: 1300,
+    blow: 1700,
+    feeds: [3, 2, 2], // số món ĐÚNG GIẤC MƠ cần đút mỗi trang
+    dreamPeriod: [0, 4.2, 3.0], // Dê đổi giấc mơ (món muốn ăn) sau chừng này giây; 0 = không đổi
+    dreamWarn: 0.7, // bong bóng mơ rung báo trước khi đổi
+    blowbackSpeed: 680, // thở ra / nhổ ra: món bay ngược vào mặt Cua
+    stunSeconds: 1.0,
+    hitImmuneSeconds: 0.5,
+    returnDelay: 0.6,
+    // Xoa bụng = đẩy cục linh kiện theo đường ruột tới cửa ra (cận cảnh bụng Dê)
+    gutTolerance: [44, 40, 36], // ngón tay lệch khỏi ống ruột quá chừng này (px) là trượt
+    gutMaxSpeed: [330, 290, 260], // đẩy nhanh quá (px/s) → Dê nhột
+    tickleSeconds: 0.35, // nhột/lệch liên tục chừng này → Dê đạp, cục linh kiện tụt lại
+    kickPenalty: 0.35, // phần đường ruột bị tụt khi bị đạp
+    gutAssistStep: 1.12, // mỗi lần bị đạp: ngưỡng tốc độ nới thêm 12%…
+    gutAssistMax: 1.4, // …tối đa +40% so với gutMaxSpeed
+    // Sự kiện bất ngờ đầu trang 3: rắm thần (khói tràn khỏi khung, che mặt Dê)
+    fartSeconds: 7,
+    // Trang 3: Dê Trộm câu trộm từ khung bên cạnh
+    hookLen: 205,
+    hookAmp: 32, // độ
+    hookPeriod: 2.3,
+    hookR: 22,
+    snatchSeconds: 2.0,
+    // Lắp súng (trang cuối)
+    screwTurns: 2, // VẶN: số vòng quanh con ốc
+    ramSpeed: 650, // ĐẨY: vuốt nhanh hơn chừng này (px/s) nòng mới khớp
+    chargeSeconds: 1.4, // NẠP: giữ chừng này giây
+    hitStop: 0.09, // khựng hình khi trúng (giây)
+    hintFails: [2, 4, 6], // trượt trong một trang: vòng mồm + sáng món đúng → đường bay đủ → tay mờ diễn mẫu
+    previewDots: 4
+  },
   sneakyFarmer: {
     walkSpeed: 94,
     pushBackDistance: 52,

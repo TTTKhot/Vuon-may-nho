@@ -80,7 +80,42 @@ export const SOUND_SLOTS = {
   thief_poop:       { synth: 'fart',    voice: false, idea: 'Dê Trộm ị: tiếng rặn "éc" + "bủm" nhỏ' },
   poop_hit:         { synth: 'fart',    voice: true,  idea: 'Bị ị trúng mặt: "BỦM!", "ọe", tiếng meme ghê ghê' },
   hen_cluck:        { synth: 'boing',   voice: true,  idea: 'Gà mái giật mình: "TÁC TÁC TÁC", tiếng gà hoảng loạn' },
-  ch3_win:          { synth: 'choir',   voice: true,  idea: 'Bông Cải Hoàng Kim bừng sáng: thánh ca, "Hallelujah"' }
+  ch3_win:          { synth: 'choir',   voice: true,  idea: 'Bông Cải Hoàng Kim bừng sáng: thánh ca, "Hallelujah"' },
+
+  // —— Chặng 4: Đút Dê (ná thun + hơi thở Dê). Dê Trộm dùng lại thief_laugh / poop_hit của chặng 3 ——
+  ch4_intro:     { synth: 'fanfare', voice: true,  idea: 'Mở màn chặng 4: tiếng ngáy to "khò khò", "Dậy ăn nè!"' },
+  goat_snore:    { synth: 'rise',    voice: false, idea: 'Dê thở ra khi ngủ: tiếng ngáy "khòooo" ngắn ≤ 1s (phát mỗi nhịp, để nhỏ)' },
+  sling_shoot:   { synth: 'pop',     voice: false, idea: 'Bắn ná: tiếng dây thun "tưng", "vút"' },
+  goat_gulp:     { synth: 'pop',     voice: true,  idea: 'Dê đớp trúng: "Ực!", tiếng nuốt ừng ực, "măm"' },
+  food_blowback: { synth: 'boing',   voice: true,  idea: 'Dê thở ra thổi món ngược vào mặt Cua: "Phù!", "Ối dồi ôi"' },
+  food_bonk:     { synth: 'boing',   voice: false, idea: 'Món đập vào mặt Dê lúc mồm khép: tiếng "cốc"' },
+  goat_strain:   { synth: 'alarm',   voice: true,  idea: 'Dê rặn: "Khoan từ từ, khoan từ từ..." (có sẵn khoan_tu_tu.wav ở thư mục sounds)' },
+  rub_tick:      { synth: 'pop',     voice: false, idea: 'Xoa bụng mỗi nửa vòng: tiếng "sột" nhỏ' },
+  goat_tickle:   { synth: 'boing',   voice: true,  idea: 'Xoa nhanh quá Dê nhột: "Hí hí hí", cười nắc nẻ' },
+  goat_kick:     { synth: 'boom',    voice: true,  idea: 'Dê nhột đạp Cua văng: "Bốp!", "Á!"' },
+  goat_poop:     { synth: 'fart',    voice: true,  idea: 'Dê ị ra linh kiện: "BỦM!", tiếng meme đánh rắm có vang' },
+  part_get:      { synth: 'sparkle', voice: false, idea: 'Linh kiện bay vào ô súng: "ting", "chíu"' },
+  carrot_flip:   { synth: 'boing',   voice: true,  idea: 'Cà Rốt 200IQ bay ngược ý mình: "Hehe", "Ủa alo?", tiếng "vèo"' },
+  goat_fart:     { synth: 'fart',    voice: true,  idea: 'Rắm thần (sự kiện bất ngờ): tiếng rắm siêu dài, "Ọe", còi báo khí độc' },
+  goat_roll:     { synth: 'boing',   voice: false, idea: 'Dê trở mình sang chỗ khác: tiếng "bịch", rơm sột soạt' },
+  thief_hook:    { synth: 'boing',   voice: true,  idea: 'Dê Trộm câu trúng món: "Dính rồi!", tiếng quay cần câu rè rè' },
+  boss_omen:     { synth: 'alarm',   voice: false, idea: 'Trái tim đen ló ở cửa sổ: tiếng tim đập trầm "thình... thịch"' },
+  gun_snap:      { synth: 'boom',    voice: false, idea: 'Lắp một linh kiện: tiếng "cạch" kim loại, nạp đạn' },
+  gun_complete:  { synth: 'choir',   voice: true,  idea: 'Súng lắp xong: "Ultimate weapon!", tiếng kiếm rút khỏi vỏ' },
+  boss_dark:     { synth: 'alarm',   voice: true,  idea: 'Trời tối sầm, Boss tới: nhạc kinh dị, "Ủa... sao tối thui vậy?"' },
+  ch4_win:       { synth: 'fanfare', voice: true,  idea: 'Xong chặng 4: kèn chiến thắng ngắn trước khi vào Boss' },
+  tray_pick:     { synth: 'pop',     voice: false, idea: 'Chọn món trên khay bay vào ná: "vút", "pặc"' },
+  dream_switch:  { synth: 'sparkle', voice: false, idea: 'Dê đổi giấc mơ (món muốn ăn): tiếng "bling" mơ màng, harp' },
+  goat_spit:     { synth: 'boing',   voice: true,  idea: 'Đút sai món, Dê nhổ ra: "Phụt!", "Ứ thèm", tiếng nhổ' },
+  goat_burp:     { synth: 'fart',    voice: true,  idea: 'Dê ợ mất món đã ăn: "Ợ ợ...", tiếng ợ to' },
+  goat_fire:     { synth: 'boom',    voice: true,  idea: 'Đút ớt, Dê phun lửa: "Cay cay cay!", tiếng lửa phừng' },
+  page_turn:     { synth: 'rise',    voice: false, idea: 'Lật trang truyện: tiếng giấy "soạt"' },
+  ink_in:        { synth: 'pop',     voice: false, idea: 'Khung truyện hiện ra: tiếng bút mực "xẹt" rất nhỏ' },
+  screw_turn:    { synth: 'pop',     voice: false, idea: 'Vặn ốc: tiếng "cạch cạch" tua vít' },
+  barrel_ram:    { synth: 'boom',    voice: true,  idea: 'Đẩy nòng khớp: "Cạch!" kim loại, tiếng lên đạn' },
+  core_charge:   { synth: 'rise',    voice: false, idea: 'Nạp lõi tim: tiếng sạc "vùuuu" tăng dần' },
+  gun_fire:      { synth: 'boom',    voice: true,  idea: 'Bắn thử súng: "Pew pew", tiếng laser tim' },
+  page_rip:      { synth: 'fart',    voice: true,  idea: 'Trang truyện bị xé: tiếng xé giấy "xoạc" rõ to' }
 };
 
 export const SOUND_SLOT_DIR = 'assets/sounds/meme';

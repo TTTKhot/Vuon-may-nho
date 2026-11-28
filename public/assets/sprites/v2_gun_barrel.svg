@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 128 128" width="256" height="256">
+  <!-- Nòng Súng Tình Yêu (v2): ống hồng có vòng vàng, miệng nòng hình tim. Linh kiện, không có mặt -->
+  <defs>
+    <linearGradient id="tube" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffd0e1"/>
+      <stop offset="0.5" stop-color="#ff8db4"/>
+      <stop offset="1" stop-color="#e2557f"/>
+    </linearGradient>
+    <linearGradient id="ring" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe39a"/>
+      <stop offset="1" stop-color="#f0a640"/>
+    </linearGradient>
+    <path id="tubeP" d="M10 52 Q 10 46 16 46 L 90 46 L 90 78 L 16 78 Q 10 78 10 72 Z"/>
+    <path id="muzzle" d="M88 62 C 88 36, 118 32, 118 50 C 124 46, 126 62, 118 66 C 126 70, 124 86, 118 82 C 118 92, 88 88, 88 62 Z"/>
+  </defs>
+  <use href="#tubeP" xlink:href="#tubeP" fill="#3d2326" stroke="#3d2326" stroke-width="8" stroke-linejoin="round"/>
+  <use href="#muzzle" xlink:href="#muzzle" fill="#3d2326" stroke="#3d2326" stroke-width="8" stroke-linejoin="round"/>
+  <use href="#tubeP" xlink:href="#tubeP" fill="url(#tube)"/>
+  <use href="#muzzle" xlink:href="#muzzle" fill="url(#tube)"/>
+  <rect x="28" y="43" width="10" height="38" rx="4" fill="url(#ring)" stroke="#3d2326" stroke-width="3"/>
+  <rect x="58" y="43" width="10" height="38" rx="4" fill="url(#ring)" stroke="#3d2326" stroke-width="3"/>
+  <!-- lỗ nòng hình tim -->
+  <path d="M104 58 C 104 54, 109 53, 110 57 C 111 53, 116 54, 116 58 C 116 63, 110 67, 110 67 C 110 67, 104 63, 104 58 Z" fill="#6b3b5a" stroke="#3d2326" stroke-width="2.4" stroke-linejoin="round"/>
+  <ellipse cx="22" cy="52" rx="8" ry="3" fill="#fff" opacity="0.85"/>
+  <ellipse cx="102" cy="44" rx="6" ry="3" fill="#fff" opacity="0.75" transform="rotate(-20 102 44)"/>
+</svg>
