@@ -357,6 +357,7 @@ export class Carrot200IQScene {
     this.app.shake?.(9, 0.3);
     this.app.audio?.playSlot?.('worm_troll');
     this._stamp(this.content.stamps.troll, HOLE.x - 40, HOLE.y - 130, { size: 54, color: '#ff8fb8' });
+    this.app.ui?.memePopup?.show?.({ duration: 900, shake: false, tag: 'troll', cooldown: 8000, realOnly: true });
     this._dirt(HOLE.x, HOLE.y - 6, 10);
     if (!this.tauntShown) {
       this.tauntShown = true;

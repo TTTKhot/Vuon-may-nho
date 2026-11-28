@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<title>Tách nền tranh Boss</title>
+<style>
+  body { margin: 0; padding: 16px; background: #2b2230; color: #f4e6ee; font-family: system-ui, sans-serif; }
+  h1 { font-size: 18px; margin: 0 0 6px; }
+  p { margin: 4px 0 12px; font-size: 13px; color: #cbb7c6; }
+  #out { display: flex; flex-wrap: wrap; gap: 12px; }
+  figure { margin: 0; background: #3a3046; padding: 8px; border-radius: 10px; }
+  figure img { display: block; max-width: 220px; max-height: 260px;
+    background: repeating-conic-gradient(#555 0 25%, #777 0 50%) 0 0 / 16px 16px; }
+  figcaption { font-size: 12px; margin-top: 6px; }
+  figcaption a { color: #ffd166; }
+  pre { font-size: 12px; background: #1a1220; padding: 8px; border-radius: 8px; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<h1>Tách nền tranh Boss (chỉ dùng lúc dev)</h1>
+<p>Ảnh gốc: <code>art_raw/boss/{body,armor,pink,faces,faces2,gloves,thorns,bg}.(png|jpg|webp)</code> → kết quả lưu vào
+<code>public/assets/sprites/boss/</code> (tên file như dưới). Prompt: <code>public/assets/AI_ART_PROMPTS.md</code>.</p>
+<pre id="report">Đang xử lý…</pre>
+<div id="out"></div>
+<script type="module">
+const FACES = ['smug', 'angry', 'hurt', 'tantrum', 'shock', 'pant', 'x', 'laugh', 'fluster'];
+const FACES2 = ['shy', 'talk'];
+const GLOVES = ['fist', 'point', 'open', 'grip'];
+const THORNS = ['thorn', 'spikes', 'chip', 'gold'];
+const EXT = ['png', 'jpg', 'jpeg', 'webp'];
+const report = [];
+
+async function loadRaw(name) {
+  for (const ext of EXT) {
+    const url = `/art_raw/boss/${name}.${ext}`;
+    const res = await fetch(url, { method: 'HEAD' });
+    if (!res.ok || !(res.headers.get('content-type') || '').startsWith('image/')) continue;
+    const img = new Image();
+    img.src = url;
+    await img.decode();
+    return img;
+  }
+  return null;
+}
+
+function canvasOf(w, h) {
+  const c = document.createElement('canvas');
+  c.width = Math.max(1, Math.round(w));
+  c.height = Math.max(1, Math.round(h));
+  return c;
+}
+
+// Tách nền: nếu ảnh đã trong suốt thì giữ; không thì lấy màu ở 4 góc làm màu nền, xóa theo khoảng cách màu + khử viền.
+// Xóa luôn dấu ✦ của Gemini ở góc dưới phải (ô 8,5% cuối mỗi chiều).
+function keyOut(img, { watermark = true } = {}) {
+  const c = canvasOf(img.naturalWidth || img.width, img.naturalHeight || img.height);
+  const g = c.getContext('2d', { willReadFrequently: true });
+  g.drawImage(img, 0, 0);
+  const id = g.getImageData(0, 0, c.width, c.height);
+  const d = id.data;
+  let transparent = 0;
+  for (let i = 3; i < d.length; i += 4 * 16) if (d[i] < 250) transparent++;
+  let info = { keyed: false };
+  if (transparent <= d.length / (4 * 16) * 0.02) {
+    const sample = (x, y) => { const i = (y * c.width + x) * 4; return [d[i], d[i + 1], d[i + 2]]; };
+    const pts = [[2, 2], [c.width - 3, 2], [2, c.height - 3], [c.width - 3, c.height - 3]].map(([x, y]) => sample(x, y));
+    const key = [0, 1, 2].map((k) => pts.reduce((a, p) => a + p[k], 0) / pts.length);
+    const dom = key.indexOf(Math.max(...key)); // kênh trội của màu nền (xanh lá → 1)
+    const lo = 50, hi = 140;
+    for (let i = 0; i < d.length; i += 4) {
+      const dist = Math.hypot(d[i] - key[0], d[i + 1] - key[1], d[i + 2] - key[2]);
+      const a = Math.max(0, Math.min(1, (dist - lo) / (hi - lo)));
+      d[i + 3] = Math.round(d[i + 3] * a);
+      // khử viền: kênh trội không được vượt hai kênh còn lại
+      const others = [0, 1, 2].filter((k) => k !== dom).map((k) => d[i + k]);
+      const cap = Math.max(...others) * 1.04;
+      if (d[i + dom] > cap) d[i + dom] = cap;
+    }
+    g.putImageData(id, 0, 0);
+    info = { keyed: true, key: key.map(Math.round) };
+  }
+  if (watermark) g.clearRect(c.width * 0.915, c.height * 0.915, c.width, c.height);
+  return { canvas: c, ...info };
+}
+
+function alphaOf(canvas, sx = 0, sy = 0, sw = canvas.width, sh = canvas.height) {
+  return canvas.getContext('2d', { willReadFrequently: true }).getImageData(sx, sy, sw, sh).data;
+}
+
+function bbox(canvas, sx = 0, sy = 0, sw = canvas.width, sh = canvas.height, thr = 24) {
+  const d = alphaOf(canvas, sx, sy, sw, sh);
+  let x0 = sw, y0 = sh, x1 = -1, y1 = -1;
+  for (let y = 0; y < sh; y++) for (let x = 0; x < sw; x++) {
+    if (d[(y * sw + x) * 4 + 3] > thr) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+  }
+  if (x1 < 0) return null;
+  return { x: sx + x0, y: sy + y0, w: x1 - x0 + 1, h: y1 - y0 + 1 };
+}
+
+// Tìm đường cắt theo KHE TRỐNG thật (AI không chia lưới đều): quanh mỗi vạch chia đều, tìm cột/hàng ít điểm ảnh nhất.
+function findCuts(canvas, n, axis, band = null) {
+  const W = canvas.width, Hh = canvas.height;
+  const sx = band && axis === 'x' ? 0 : 0;
+  const sy = band && axis === 'x' ? band[0] : 0;
+  const sh = band && axis === 'x' ? band[1] - band[0] : Hh;
+  const d = alphaOf(canvas, sx, sy, W, sh);
+  const L = axis === 'x' ? W : Hh;
+  const prof = new Float32Array(L);
+  for (let y = 0; y < sh; y += 2) for (let x = 0; x < W; x += 2) {
+    if (d[(y * W + x) * 4 + 3] > 24) prof[axis === 'x' ? x : y]++;
+  }
+  const cuts = [0];
+  for (let k = 1; k < n; k++) {
+    const guess = Math.round((k * L) / n);
+    const win = Math.round(L * 0.12);
+    let best = guess, bv = Infinity, run = 0, bestRunMid = guess, bestRun = -1;
+    for (let p = guess - win; p <= guess + win; p++) {
+      const v = prof[p] ?? Infinity;
+      if (v < bv) { bv = v; best = p; }
+    }
+    // giữa dải trống dài nhất có giá trị nhỏ nhất
+    for (let p = guess - win; p <= guess + win + 1; p++) {
+      if ((prof[p] ?? Infinity) <= bv) run++;
+      else { if (run > bestRun) { bestRun = run; bestRunMid = p - Math.ceil(run / 2); } run = 0; }
+    }
+    cuts.push(bestRun > 0 ? bestRunMid : best);
+  }
+  cuts.push(L);
+  return cuts;
+}
+
+function cellsOf(canvas, rows, cols) {
+  const ys = findCuts(canvas, rows, 'y');
+  const out = [];
+  for (let r = 0; r < rows; r++) {
+    const xs = findCuts(canvas, cols, 'x', [ys[r], ys[r + 1]]);
+    for (let c = 0; c < cols; c++) out.push({ x: xs[c], y: ys[r], w: xs[c + 1] - xs[c], h: ys[r + 1] - ys[r] });
+  }
+  return out;
+}
+
+// Giữ mảng liền lớn nhất trong ô (bỏ vệt chuyển động, dấu ✦ lạc) — dùng cho găng/gai
+function largestBlob(canvas, cell, thr = 150) {
+  const { x, y, w, h } = cell;
+  const g = canvas.getContext('2d', { willReadFrequently: true });
+  const id = g.getImageData(x, y, w, h);
+  const d = id.data;
+  const lab = new Int32Array(w * h);
+  let best = 0, bestSize = 0, cur = 0;
+  const stack = [];
+  for (let i = 0; i < w * h; i++) {
+    if (lab[i] || d[i * 4 + 3] <= thr) continue;
+    cur++;
+    let size = 0;
+    stack.push(i);
+    lab[i] = cur;
+    while (stack.length) {
+      const p = stack.pop();
+      size++;
+      const px = p % w, py = (p / w) | 0;
+      for (const q of [p - 1, p + 1, p - w, p + w]) {
+        if (q < 0 || q >= w * h) continue;
+        if ((q === p - 1 && px === 0) || (q === p + 1 && px === w - 1)) continue;
+        if (!lab[q] && d[q * 4 + 3] > thr) { lab[q] = cur; stack.push(q); }
+      }
+    }
+    if (size > bestSize) { bestSize = size; best = cur; }
+  }
+  // giữ mảng chính (chỉ tính điểm đủ đậm để vệt mờ lem không nối vào) + nới 3px để giữ viền khử răng cưa
+  const keep = new Uint8Array(w * h);
+  for (let i = 0; i < w * h; i++) if (lab[i] === best) keep[i] = 1;
+  for (let pass = 0; pass < 3; pass++) {
+    const grow = keep.slice();
+    for (let i = 0; i < w * h; i++) {
+      if (keep[i]) continue;
+      const px = i % w;
+      if ((px > 0 && keep[i - 1]) || (px < w - 1 && keep[i + 1]) || (i >= w && keep[i - w]) || (i < w * h - w && keep[i + w])) grow[i] = 1;
+    }
+    keep.set(grow);
+  }
+  for (let i = 0; i < w * h; i++) if (!keep[i]) d[i * 4 + 3] = 0;
+  const c = canvasOf(w, h);
+  c.getContext('2d').putImageData(id, 0, 0);
+  return c;
+}
+
+// Đặt các ô vào khung chung cùng tỉ lệ (để thay nhau không bị nhảy), căn giữa theo khung của từng ô.
+function normalize(pieces, outW, uniform) {
+  const boxes = pieces.map((p) => (p ? bbox(p) : null));
+  const valid = boxes.filter(Boolean);
+  const maxW = Math.max(...valid.map((b) => b.w));
+  const maxH = Math.max(...valid.map((b) => b.h));
+  return pieces.map((p, i) => {
+    const b = boxes[i];
+    if (!b) return null;
+    const boxW = uniform ? maxW : b.w;
+    const boxH = uniform ? maxH : b.h;
+    const pad = Math.round(boxW * 0.04);
+    const scale = outW / (boxW + pad * 2);
+    const c = canvasOf(outW, (boxH + pad * 2) * scale);
+    const g = c.getContext('2d');
+    g.imageSmoothingQuality = 'high';
+    g.drawImage(p, b.x, b.y, b.w, b.h, ((boxW - b.w) / 2 + pad) * scale, ((boxH - b.h) / 2 + pad) * scale, b.w * scale, b.h * scale);
+    return c;
+  });
+}
+
+function cutGrid(canvas, rows, cols, outW, { uniform = true, blob = false } = {}) {
+  const pieces = cellsOf(canvas, rows, cols).map((cell) => {
+    if (blob) return largestBlob(canvas, cell);
+    const c = canvasOf(cell.w, cell.h);
+    c.getContext('2d').drawImage(canvas, cell.x, cell.y, cell.w, cell.h, 0, 0, cell.w, cell.h);
+    return c;
+  });
+  return normalize(pieces, outW, uniform);
+}
+
+async function run() {
+  const files = {};
+  const raw = {};
+  for (const n of ['body', 'armor', 'pink', 'faces', 'faces2', 'gloves', 'thorns', 'bg']) raw[n] = await loadRaw(n);
+  if (!raw.faces2) raw.faces2 = await loadRaw('face2'); // chấp nhận cả tên face2
+  report.push('Ảnh gốc có: ' + (Object.entries(raw).filter(([, v]) => v).map(([k]) => k).join(', ') || '(chưa có)'));
+
+  // Thân / giáp / lõi hồng: AI sửa ảnh giữ nguyên khung → canh theo KHUNG ẢNH (không theo viền: vương miện, gai, lấp lánh làm lệch viền)
+  if (raw.body) {
+    const body = keyOut(raw.body);
+    const bb = bbox(body.canvas);
+    report.push(`body: tách nền ${body.keyed ? 'màu ' + body.key : '(ảnh đã trong suốt)'}; khung ${bb.w}×${bb.h}`);
+    const OUT_W = 720;
+    const margin = 0.22;
+    const box = { x: bb.x - bb.w * margin, y: bb.y - bb.h * margin, w: bb.w * (1 + margin * 2), h: bb.h * (1 + margin * 2) };
+    const scale = OUT_W / box.w;
+    const place = (img) => {
+      const k = keyOut(img);
+      const s = raw.body.naturalWidth / (img.naturalWidth || img.width);
+      const c = canvasOf(OUT_W, box.h * scale);
+      const g = c.getContext('2d');
+      g.imageSmoothingQuality = 'high';
+      g.drawImage(k.canvas, -box.x * scale, -box.y * scale, k.canvas.width * s * scale, k.canvas.height * s * scale);
+      return c;
+    };
+    files['boss_body.png'] = place(raw.body);
+    if (raw.armor) files['boss_body_armor.png'] = place(raw.armor);
+    if (raw.pink) files['boss_body_pink.png'] = place(raw.pink);
+  }
+  if (raw.faces) {
+    cutGrid(keyOut(raw.faces).canvas, 3, 3, 420).forEach((c, i) => { if (c) files[`boss_face_${FACES[i]}.png`] = c; });
+  }
+  if (raw.faces2) {
+    cutGrid(keyOut(raw.faces2).canvas, 1, 2, 420).forEach((c, i) => { if (c) files[`boss_face_${FACES2[i]}.png`] = c; });
+  }
+  if (raw.gloves) {
+    cutGrid(keyOut(raw.gloves).canvas, 2, 2, 240, { uniform: false, blob: true }).forEach((c, i) => { if (c) files[`boss_glove_${GLOVES[i]}.png`] = c; });
+  }
+  if (raw.thorns) {
+    cutGrid(keyOut(raw.thorns).canvas, 2, 2, 200, { uniform: false, blob: true }).forEach((c, i) => { if (c) files[`boss_${THORNS[i]}.png`] = c; });
+  }
+  if (raw.bg) {
+    // phủ kín 780×1688 (gấp đôi khung 390×844), cắt mép thừa (dấu ✦ ở góc thường rơi vào phần bị cắt)
+    const w = raw.bg.naturalWidth, h = raw.bg.naturalHeight;
+    const tw = 780, th = 1688;
+    const s = Math.max(tw / w, th / h);
+    const sw = tw / s, sh = th / s;
+    const c = canvasOf(tw, th);
+    const g = c.getContext('2d');
+    g.imageSmoothingQuality = 'high';
+    g.drawImage(raw.bg, (w - sw) / 2, (h - sh) / 2, sw, sh, 0, 0, tw, th);
+    files['bg_boss_stage.jpg'] = c;
+    report.push(`bg: cắt ${Math.round((w - sw) / 2)}px mỗi bên`);
+  }
+  report.push(`mặt: ${Object.keys(files).filter((k) => k.startsWith('boss_face_')).length}, găng: ${Object.keys(files).filter((k) => k.startsWith('boss_glove_')).length}`);
+
+  const out = {};
+  const box = document.getElementById('out');
+  for (const [name, c] of Object.entries(files)) {
+    const url = c.toDataURL(name.endsWith('.jpg') ? 'image/jpeg' : 'image/png', 0.9);
+    out[name] = url;
+    const fig = document.createElement('figure');
+    fig.innerHTML = `<img src="${url}"><figcaption>${name} · ${c.width}×${c.height} · <a download="${name}" href="${url}">tải</a></figcaption>`;
+    box.appendChild(fig);
+  }
+  document.getElementById('report').textContent = report.join('\n') + `\n→ ${Object.keys(files).length} file`;
+  return { files: out, report };
+}
+
+window.__cutout = run();
+</script>
+</body>
+</html>

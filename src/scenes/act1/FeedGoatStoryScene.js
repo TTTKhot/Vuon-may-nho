@@ -800,6 +800,7 @@ export class FeedGoatStoryScene {
     this.closeup = { kind: 'spit', t: 0, dur: 0.75, key: f.key, rot: 0.05 };
     this._closeStamp(this.S.spit, '#ff4d4d');
     this.app.audio?.playSlot?.('goat_spit');
+    this.app.ui?.memePopup?.show?.({ duration: 900, shake: false, tag: 'sulk', cooldown: 10000, realOnly: true });
     this._burp();
   }
 

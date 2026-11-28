@@ -226,7 +226,68 @@ export const BALANCE = {
     reverseControlDuration: 3.0,
     reverseWarningDuration: 0.95,
     bulletSpeedScale: 0.78,
-    laserWarningDuration: 1.05
+    laserWarningDuration: 1.05,
+    // ── Boss v2 (2026-11-28): mở màn xé truyện → Giáp Gai → Nhịp Tim (mất súng) → giành súng → Chơi Bẩn → kết liễu theo nhịp.
+    // Các khóa phía trên là của bản cũ, bản v2 chỉ đọc khối này.
+    v2: {
+      // Cua + súng MK-1
+      crabHp: 3,
+      iFrames: 1.4, // giây miễn thương sau khi dính đòn
+      fireInterval: 0.13, // tự bắn
+      shotSpeed: 760,
+      superPerHit: 0.011, // mỗi phát trúng nạp siêu đạn
+      superPerGold: 0.34, // hứng tim vàng "lỡ tay"
+      superSeconds: 1.2,
+      superDps: 30,
+      // Phase 1 — Giáp Gai + đạn chữ
+      p1Hp: 150,
+      p1AttackEvery: [2.5, 1.6], // khoảng cách đòn lúc đầy máu → lúc gần hết
+      p1GoldEvery: 11,
+      textFall: [105, 150], // tốc độ rơi đạn chữ
+      textSize: [30, 38],
+      spikeWarn: 0.9, // gai sàn: báo trước
+      spikeUp: 0.6,
+      thornFlight: 1.15, // gai ném: thời gian bay (giây)
+      // Phase 2 — Nhịp Tim: bị cướp súng, đi khắp màn hình để né
+      p2Beats: 44,
+      p2Bpm: [96, 136],
+      ringSpeed: [250, 330],
+      ringGap: 136, // bề rộng khe (px) — hằng số theo px nên xa hay gần đều lách được
+      ringGapDrift: [70, 140], // khe vòng sau trôi tối đa bao nhiêu px so với khe vòng trước (đầu → cuối phase)
+      ringEveryBeatFrom: 20, // trước nhịp này: 2 nhịp một vòng
+      ringThick: 18,
+      beamEvery: 4, // cứ mấy nhịp boss bắn MK-1 một lần
+      beamAim: 0.85, // vạch ngắm bám theo Cua
+      beamLock: 0.3, // vạch khóa lại trước khi bắn
+      beamFire: 0.28,
+      flatAtBeat: 24, // tim giả chết
+      flatSeconds: 2.2,
+      flipAtBeat: 30, // lộn ngược sàn đấu
+      flipEndBeat: 38,
+      swayMax: 0.24, // lắc sàn đấu (radian)
+      // Giành lại súng (bấm liên tục)
+      tugTap: 0.013, // ~90 cú bấm nếu bấm 7 cú/giây
+      tugPull: 0.045, // boss kéo về mỗi giây (yếu dần theo thời gian, tối thiểu 40%)
+      tugStart: 0.3,
+      tugYankAt: 0.04,
+      tugAfterYank: 0.36,
+      // Phase 3 — Chơi Bẩn
+      p3Hp: 170,
+      p3AttackEvery: [2.2, 1.5],
+      fakeWinAt: 0.5, // còn 50% máu thì giả thua
+      fakeWinRegain: 0.12,
+      stickerLife: 7,
+      maxStickers: 3,
+      mirrorWarn: 0.9,
+      mirrorSeconds: 3.5,
+      // Kết liễu theo nhịp
+      finishBpm: 84,
+      finishHits: 10,
+      finishWindow: 0.17, // ± giây quanh nhịp
+      finishMissPenalty: 0.5,
+      // Tab bơm máu (HealStory)
+      heal: { dunkHold: 0.35, sipHold: 0.9 }
+    }
   },
   doctorHeart: {
     heartbeatHoldSeconds: 3.0

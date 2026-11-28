@@ -1,3 +1,4 @@
+import { memeCrop } from '../../core/AssetManager.js';
 import {
   GAME_WIDTH,
   GAME_HEIGHT,
@@ -259,7 +260,7 @@ export class CatchVeggiesScene {
     let type;
     if (roll < wave.trapChance) {
       type = 'bad';
-      const memes = this.app.assets.getAllMemes?.() || [];
+      const memes = this.app.assets.getAllMemes?.('troll') || [];
       def = memes.length > 0 && Math.random() < 0.3
         ? { kind: 'meme', sprite: null, meme: pick(memes) }
         : weightedPick(BADS);
@@ -502,7 +503,7 @@ export class CatchVeggiesScene {
 
     // Ảnh meme thật của hai đứa (nếu đã thả vào media-manifest) đập vào màn hình.
     if (!item.rain && (this.app.assets.getAllMemes?.() || []).length > 0) {
-      this.app.ui?.memePopup?.show?.({ duration: 900, shake: false });
+      this.app.ui?.memePopup?.show?.({ duration: 900, shake: false, tag: 'sulk', cooldown: 5000 });
     }
   }
 
@@ -974,7 +975,8 @@ export class CatchVeggiesScene {
       ctx.beginPath();
       ctx.arc(0, 0, s / 2, 0, Math.PI * 2);
       ctx.clip();
-      ctx.drawImage(item.meme.image, -s / 2, -s / 2, s, s);
+      const cr = memeCrop(item.meme.image, s, s, item.meme.focus);
+      ctx.drawImage(item.meme.image, cr.sx, cr.sy, cr.sw, cr.sh, -s / 2, -s / 2, s, s);
       ctx.restore();
       ctx.strokeStyle = INK;
       ctx.lineWidth = 5;

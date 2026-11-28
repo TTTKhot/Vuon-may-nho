@@ -1,7 +1,58 @@
 {
   "memes": [
-    { "src": "assets/personal/memes/meme_01.jpg", "caption": "Ủa alo?" },
-    { "src": "assets/personal/memes/meme_02.png", "caption": "Đồ con Dê!" }
+    {
+      "src": "assets/personal/memes/leuleu.jpg",
+      "caption": "Lêu lêu!",
+      "tags": [
+        "troll",
+        "sticker"
+      ],
+      "focus": 0.55
+    },
+    {
+      "src": "assets/personal/memes/baby2.jpg",
+      "caption": "Hehe",
+      "tags": [
+        "troll",
+        "sticker"
+      ],
+      "focus": 0.45
+    },
+    {
+      "src": "assets/personal/memes/hu.jpg",
+      "caption": "Hứ!",
+      "tags": [
+        "sulk",
+        "sticker"
+      ],
+      "focus": 0.5
+    },
+    {
+      "src": "assets/personal/memes/meo.jpg",
+      "caption": "Mếu...",
+      "tags": [
+        "sulk"
+      ],
+      "focus": 0.75
+    },
+    {
+      "src": "assets/personal/memes/baby1.jpg",
+      "caption": "Hứm!",
+      "tags": [
+        "sulk",
+        "sticker"
+      ],
+      "focus": 0.58
+    },
+    {
+      "src": "assets/personal/memes/chu.jpg",
+      "caption": "Chu~",
+      "tags": [
+        "cute",
+        "sticker"
+      ],
+      "focus": 0.62
+    }
   ],
   "memories": [
     {

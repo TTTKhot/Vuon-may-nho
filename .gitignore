@@ -2,3 +2,6 @@ node_modules/
 dist/
 .claude/settings.local.json
 *.log
+
+# Ảnh gốc AI (lớn) — chỉ dùng để tách nền bằng tools/boss-cutout.html; bản đã tách nằm ở public/assets/sprites/boss/
+art_raw/

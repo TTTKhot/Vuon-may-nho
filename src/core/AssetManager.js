@@ -7,6 +7,33 @@ const BACKGROUND_PATHS = {
   bg_ending: ['assets/backgrounds/bg_ending.jpg', 'assets/backgrounds/bg_ending.png']
 };
 
+// Boss v2: tranh vẽ bằng AI rồi tách nền bằng tools/boss-cutout.html (xem public/assets/AI_ART_PROMPTS.md).
+// Chưa có file nào thì màn Boss tự vẽ trái tim bằng canvas (không hiện hình giữ chỗ).
+// Cắt ảnh meme phủ kín khung w×h, giữ điểm canh mặt theo chiều dọc (focus 0..1 trong manifest)
+export function memeCrop(img, w, h, focus = 0.5) {
+  const iw = img.naturalWidth || img.width;
+  const ih = img.naturalHeight || img.height;
+  const s = Math.max(w / iw, h / ih);
+  const sw = w / s;
+  const sh = h / s;
+  const sx = (iw - sw) / 2;
+  const sy = Math.max(0, Math.min(ih - sh, ih * focus - sh / 2));
+  return { sx, sy, sw, sh };
+}
+
+export const BOSS_FACES = ['smug', 'angry', 'hurt', 'tantrum', 'shock', 'pant', 'x', 'laugh', 'fluster', 'shy', 'talk'];
+export const BOSS_GLOVES = ['fist', 'point', 'open', 'grip'];
+export const BOSS_PROPS = ['thorn', 'spikes', 'chip', 'gold'];
+const BOSS_ART_PATHS = {
+  boss_body: 'assets/sprites/boss/boss_body.png',
+  boss_body_armor: 'assets/sprites/boss/boss_body_armor.png',
+  boss_body_pink: 'assets/sprites/boss/boss_body_pink.png',
+  bg_boss_stage: 'assets/sprites/boss/bg_boss_stage.jpg',
+  ...Object.fromEntries(BOSS_FACES.map((f) => [`boss_face_${f}`, `assets/sprites/boss/boss_face_${f}.png`])),
+  ...Object.fromEntries(BOSS_GLOVES.map((g) => [`boss_glove_${g}`, `assets/sprites/boss/boss_glove_${g}.png`])),
+  ...Object.fromEntries(BOSS_PROPS.map((k) => [`boss_${k}`, `assets/sprites/boss/boss_${k}.png`]))
+};
+
 const SPRITE_PATHS = {
   crab_idle: 'assets/sprites/crab_idle.png',
   crab_happy: 'assets/sprites/crab_happy.png',
@@ -90,7 +117,8 @@ const SPRITE_PATHS = {
   v2_goat_exhale: 'assets/sprites/v2_goat_exhale.svg',
   v2_goat_giggle: 'assets/sprites/v2_goat_giggle.svg',
   v2_heart_dark: 'assets/sprites/v2_heart_dark.svg', // điềm báo Boss (cửa sổ chuồng + bản đồ)
-  v2_bg_goatpen: 'assets/sprites/v2_bg_goatpen.svg' // nền chặng 4 (390×844)
+  v2_bg_goatpen: 'assets/sprites/v2_bg_goatpen.svg', // nền chặng 4 (390×844)
+  ...BOSS_ART_PATHS
 };
 
 // SVG được vẽ ra canvas một lần ở độ phân giải này (cạnh dài, px) để drawImage mỗi khung hình nhẹ và nét.
@@ -346,8 +374,13 @@ export class AssetManager {
         img.src = src;
       });
     }));
-    if (this.missingSprites.length > 0) {
-      console.warn(`[Assets] ${this.missingSprites.length} sprite không tải được, đang dùng hình tạm:`, this.missingSprites);
+    const bossArt = this.missingSprites.filter((k) => k in BOSS_ART_PATHS);
+    const others = this.missingSprites.filter((k) => !(k in BOSS_ART_PATHS));
+    if (bossArt.length > 0) {
+      console.info(`[Assets] Boss: ${bossArt.length}/${Object.keys(BOSS_ART_PATHS).length} ảnh AI chưa có, màn Boss tự vẽ bằng canvas:`, bossArt);
+    }
+    if (others.length > 0) {
+      console.warn(`[Assets] ${others.length} sprite không tải được, đang dùng hình tạm:`, others);
     }
   }
 
@@ -374,7 +407,12 @@ export class AssetManager {
         el.onerror = () => resolve(null);
         el.src = item.src;
       });
-      return img ? { src: item.src, caption: item.caption || 'Ủa alo?!', image: img, isPlaceholder: false } : null;
+      return img
+        ? {
+          src: item.src, caption: item.caption || 'Ủa alo?!', image: img, isPlaceholder: false,
+          tags: Array.isArray(item.tags) ? item.tags : [], focus: typeof item.focus === 'number' ? item.focus : 0.5
+        }
+        : null;
     }));
     this.verifiedMemes = memeChecks.filter(Boolean);
 
@@ -534,19 +572,24 @@ export class AssetManager {
     return this.images.get(key) || this._buildPlaceholderCanvas(key);
   }
 
+  // true khi ảnh thật đã tải được (không phải hình giữ chỗ)
+  hasImage(key) {
+    return this.images.has(key);
+  }
+
   getImageSrc(key) {
     const asset = this.getImage(key);
     return asset.src || '';
   }
 
-  getRandomMeme() {
-    if (this.verifiedMemes.length > 0) {
-      let idx = Math.floor(Math.random() * this.verifiedMemes.length);
-      if (this.verifiedMemes.length > 1 && idx === this.lastMemeIndex) {
-        idx = (idx + 1) % this.verifiedMemes.length;
-      }
-      this.lastMemeIndex = idx;
-      return this.verifiedMemes[idx];
+  // tag: 'troll' (trêu), 'sulk' (dỗi/mếu), 'cute', 'sticker' (boss dán màn) — khai báo trong media-manifest.json
+  getRandomMeme(tag = null) {
+    const pool = this.getAllMemes(tag);
+    if (pool.length > 0) {
+      let idx = Math.floor(Math.random() * pool.length);
+      if (pool.length > 1 && pool[idx] === this.lastMeme) idx = (idx + 1) % pool.length;
+      this.lastMeme = pool[idx];
+      return pool[idx];
     }
 
     if (this.memePlaceholders.length === 0) {
@@ -561,8 +604,10 @@ export class AssetManager {
     return this.memePlaceholders[idx];
   }
 
-  getAllMemes() {
-    return this.verifiedMemes;
+  getAllMemes(tag = null) {
+    if (!tag) return this.verifiedMemes;
+    const tagged = this.verifiedMemes.filter((m) => m.tags?.includes(tag));
+    return tagged.length > 0 ? tagged : this.verifiedMemes;
   }
 
   getMemories() {

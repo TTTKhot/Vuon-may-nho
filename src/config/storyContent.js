@@ -256,77 +256,89 @@ export const STORY_CONTENT = {
   },
 
   act2: {
+    // Boss v2 (2026-11-28): Tim Hắc Hóa là một con tsundere — miệng đuổi, luật chơi níu kéo,
+    // KHÔNG BAO GIỜ nói "thích/yêu". Mỗi câu ≤ 10 từ; mỗi câu có một khe âm thanh boss_* để thả giọng meme.
     bossFight: {
-      warningText: '⚠️ QUÁI VẬT TRÁI TIM ĐANG ĐẾN! ⚠️',
-      skillBtnLabel: '⚡ BÃO RAU',
-      healedBanner: 'Nạp đường xong, quay lại vả nó tiếp!',
-      playerHitTaunts: [
-        'Né bằng niềm tin đi!',
-        'Á đù đau nha, nhưng chưa gục đâu!',
-        'Pha né đạn đi vào lòng đất!'
+      title: 'TIM HẮC HÓA',
+      subtitle: 'đồ phiền phức · cấm đi qua',
+      lines: {
+        block: 'Đứng lại! Đường này của tui, cấm qua!',
+        dare: 'Muốn qua hả? Bước qua xác tui nè!',
+        firstHit: 'Ê! Bắn gì hăng dữ? Đau á nha!',
+        tantrum: 'Hứ! Đáng ghéc, nghỉ chơi!',
+        steal: 'Súng này tui tịch thu nha!',
+        hot: 'Nóng nóng nóng! Trả đây!',
+        lend: 'Hứ, cho mượn thôi đó!',
+        dirty: 'Hông chơi đẹp nữa! Chơi bẩn luôn!',
+        fakeWin: 'Hehe, tưởng bở hả?',
+        worry: 'Ê... có sao hông? Hứ, ai thèm lo!',
+        tired: 'Đừng có nhìn! ...Đồ ngốc.',
+        yield: 'Hứ... phiền quá nên nhường đó!',
+        dropped: 'Cái rớt kia tui làm rớt... hông phải cho đâu!'
+      },
+      // Đạn chữ — chỉ phun ra từ miệng boss. Câu dài thì cụt lửng là đủ hài.
+      texts: [
+        'Seen', 'K', 'Ừm', 'Tùy', '?', 'Ờ', 'Thế à', 'Ngủ chưa?',
+        'Chả thương em', 'Phiền r chứ gì?', 'Em làm con gián...', 'Giữa con bot và em...',
+        'Ăn gì cũng được', 'Em hông sao', 'Đồ con Dê!', 'Dỗi rồi đó', 'Rep lẹ!',
+        'Hông thèm', 'Đang bận...', 'Kệ tui', 'Hứ', 'Ai thèm'
       ],
-      phase1: {
-        name: 'Phase 1 • Giáp Đen Gai Góc',
-        intro: 'Ra đường anh là cá mập, vô game anh chấp hết!',
-        taunts: [
-          'Ra đường anh là cá mập, vô game anh chấp hết!',
-          'Né bằng niềm tin đi!',
-          'Dịch chuyển tức thời nè, bắt được mới sợ!'
-        ]
+      // Lời thì thầm lúc kết liễu: chữ nhiễu rõ dần theo số cú chạm đúng nhịp. Người dùng tự sửa câu này.
+      whisper: '...thật ra... tui hông ghét... cái đồ phiền phức này đâu...',
+      stamps: {
+        rip: 'XOẠC!',
+        armor: 'KENG!',
+        shoot: 'BẮN!',
+        dodge: 'NÉ!',
+        mash: 'BẤM!!',
+        rhythm: 'THEO NHỊP!',
+        pick: 'NHẶT!',
+        tap: 'CHẠM!',
+        flick: 'GẠT!',
+        crack: 'CRẮC!',
+        beat: 'THÌNH!',
+        tantrum: 'ĐÀNH ĐẠCH!',
+        grab: 'GIẬT!',
+        what: '?!',
+        hot: 'NÓNG!',
+        yank: 'GIẬT!',
+        regain: 'LẤY LẠI!',
+        flip: 'LỘN!',
+        flat: 'TÍÍÍT...',
+        mirror: 'GƯƠNG!',
+        slap: 'BỘP!',
+        superReady: 'SIÊU!',
+        superFire: 'PẰNG!!',
+        gold: 'HÔNG PHẢI CHO!',
+        win: 'THẮNG!',
+        miss: 'LỆCH!',
+        flee: 'VÚT!',
+        back: 'HỒI ĐẦY!',
+        hit: ['Á!', 'BỤP!', 'ỐI!', 'ĐAU!']
       },
-      phase2: {
-        name: 'Phase 2 • Lõi Đỏ Rạn Nứt',
-        intro: 'Đừng lại gần! Đi ra đi... có gì hay ho bên trong đâu!',
-        laserWarning: 'NÉ LASER KÌA!',
-        taunts: [
-          'Né bằng niềm tin đi!',
-          'Đừng lại gần! Đi ra đi... có gì hay ho bên trong đâu!',
-          'Ra đường anh là cá mập, vô game anh chấp hết!'
-        ]
-      },
-      phase3: {
-        name: 'Phase 3 • Chơi Bẩn Bức Tường Thứ 4',
-        intro: 'Chơi đàng hoàng không lại thì bổn vương chơi bẩn luôn!',
-        stickerSwipeHint: 'Chạm hoặc vuốt gạt mấy tấm meme che màn hình ra!',
-        reverseBanner: 'ĐẢO NGƯỢC TRÁI PHẢI!',
-        trollBullets: [
-          'Seen không rep',
-          'Em không sao đâu',
-          'Ăn gì cũng được',
-          'Đồ con Dê!'
-        ],
-        taunts: [
-          'Dán meme che màn hình luôn, né bằng niềm tin đi!',
-          'Đỡ đòn tâm lý chiến đi nè!',
-          'Đảo chiều điều khiển rồi, đừng quẹo lộn nha!'
-        ]
-      },
-      phase4: {
-        name: 'Phase 4 • Kết Liễu',
-        glitchWhisperEarly: '...ơ kìa... anh em mình... có gì từ từ nói...',
-        glitchWhisper: '...anh... đừng đập... thật ra... anh chỉ muốn...',
-        finishHimPrompt: 'KẾT LIỄU NÓ ĐI!',
-        tapProgressHint: 'Tap liên tục vào trái tim!',
-        calmThought: 'Ủa... nhìn kỹ lại thấy thương quá vậy ta... Hay mình nhặt lên ghép lại coi bên trong có gì?'
+      legacy: {
+        warningText: '⚠️ QUÁI VẬT TRÁI TIM ĐANG ĐẾN! ⚠️',
+        skillBtnLabel: '⚡ BÃO RAU',
+        healedBanner: 'Nạp đường xong, quay lại vả nó tiếp!',
+        playerHitTaunts: ['Né bằng niềm tin đi!', 'Á đù đau nha, nhưng chưa gục đâu!', 'Pha né đạn đi vào lòng đất!'],
+        phase1: { intro: 'Ra đường anh là cá mập, vô game anh chấp hết!' },
+        phase2: { intro: 'Đừng lại gần! Đi ra đi... có gì hay ho bên trong đâu!' },
+        phase3: { intro: 'Chơi đàng hoàng không lại thì bổn vương chơi bẩn luôn!', trollBullets: ['Seen không rep', 'Em không sao đâu', 'Ăn gì cũng được', 'Đồ con Dê!'] },
+        phase4: { glitchWhisper: '...anh... đừng đập... thật ra... anh chỉ muốn...', calmThought: 'Ủa... nhìn kỹ lại thấy thương quá vậy ta... Hay mình nhặt lên ghép lại coi bên trong có gì?' }
       }
     },
 
+    // Tab bơm máu v2: trồi lên như một trang truyện khi Cua hẹo. Chỉ động từ + tượng thanh.
     healStory: {
-      title: 'Giờ Giải Lao Nạp Đường 🍪🥛',
-      subtitle: 'Hết máu không có Game Over đâu! Nạp snack hồi đầy 3/3 tim nè:',
-      oreo: {
-        title: 'Nghi Thức Xoay & Chấm Oreo',
-        step1Hint: 'Bước 1: Tap vào bánh Oreo để tách đôi!',
-        step2Hint: 'Bước 2: Kéo bánh chấm vào ly sữa rồi đút cho bé Cua!',
-        doneLine: 'Ngon nhức nách! Hồi đầy 3/3 HP rồi!'
-      },
-      yogurt: {
-        title: 'Cấp Cứu Sữa Chua Mát Lạnh',
-        step1Hint: 'Bước 1: Vuốt hoặc tap cắm ống hút vào hộp sữa chua!',
-        step2Hint: 'Bước 2: Tap 3 cái để bé Cua hút rột rột!',
-        doneLine: 'Rột rột mát lạnh! Hồi đầy 3/3 HP rồi!'
-      },
-      backToFightBtn: 'Quay Lại Vả Boss Tiếp! 💥'
+      tag: 'BƠM MÁU!',
+      oreo: { split: 'TÁCH!', crack: 'RẮC!', dunk: 'CHẤM!', eat: 'MĂM!' },
+      yogurt: { stab: 'CẮM!', pop: 'PHẬP!', sip: 'HÚT!', slurp: 'RỘT RỘT!' },
+      done: 'NO RỒI!',
+      legacy: {
+        title: 'Giờ Giải Lao Nạp Đường 🍪🥛',
+        oreo: { title: 'Nghi Thức Xoay & Chấm Oreo', doneLine: 'Ngon nhức nách! Hồi đầy 3/3 HP rồi!' },
+        yogurt: { title: 'Cấp Cứu Sữa Chua Mát Lạnh', doneLine: 'Rột rột mát lạnh! Hồi đầy 3/3 HP rồi!' }
+      }
     }
   },
 

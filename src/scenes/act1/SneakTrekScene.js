@@ -1127,6 +1127,7 @@ export class SneakTrekScene {
     this.app.audio?.playSlot?.('caught');
     const cc = this._crabCenter();
     this._stamp(this.content.stamps.caught, cc.x, cc.y - 80, { size: 54, color: '#ff8fb8' });
+    this.app.ui?.memePopup?.show?.({ duration: 900, shake: false, tag: 'sulk', cooldown: 9000, realOnly: true });
     if (!this.farmerSpoke) {
       this.farmerSpoke = true;
       this._say(this.content.lines.farmerCatch, 'farmer');
