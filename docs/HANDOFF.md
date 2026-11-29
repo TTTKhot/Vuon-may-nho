@@ -121,6 +121,11 @@ Người dùng chọn hướng **A "Bụng Dê réo" + nét của C "Đánh th�
 - HUD mute đồng bộ BGM, SFX đang phát và video thư; visibility pause/resume; BGM dừng đồng bộ trước phát video. Thiếu MP3 cảnh báo một lần và im lặng, không crash. Alias audio cũ vẫn nhận, ba WAV BGM tạm và ba thẻ audio tương ứng đã xóa.
 - Test vòng đời: `node --test tests/audio-manager.test.js`; build: `npm run build`. Cần kiểm nghe và autoplay trên điện thoại thật, đặc biệt video thư cá nhân.
 
+## 4i. Nút toàn màn hình (2026-11-29)
+- `src/ui/FullscreenButton.js`: nút sticker cạnh loa, vào/thoát Fullscreen API ngay trong cú chạm; đồng bộ icon khi người chơi thoát bằng trình duyệt. Fullscreen toàn trang để giữ canvas, DOM và HUD cùng tỉ lệ; Engine resize theo viewport mới.
+- Không truyền cú chạm nút xuống scene; dùng được trên thẻ mở chặng; nút cúp dịch sang trái để không đè nhau. Trình duyệt từ chối/không hỗ trợ thì thông báo ngắn, game tiếp tục.
+- Đã kiểm Chromium viewport mobile: vào/thoát, thoát từ API trình duyệt, canvas vừa viewport, không chuyển nhịp Start ngoài ý muốn, không đè HUD và fallback không lỗi JS. Chưa kiểm trên điện thoại thật.
+
 ## 5. Việc tiếp theo (thứ tự đề xuất)
 0. Chơi thử **mở đầu** trên điện thoại (nhịp có chậm quá/nhanh quá không, `CÙ!` có hiểu là vuốt không), thả âm thanh cho khe `intro_*`.
 1. Người dùng chơi thử Hứng rau **và Cà rốt** trên điện thoại thật (đóng vai người chưa biết lời giải), chỉnh `BALANCE.carrot200iq`.

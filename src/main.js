@@ -18,6 +18,7 @@ import { MemePopup } from './ui/MemePopup.js';
 import { AchievementModal } from './ui/AchievementModal.js';
 import { VisualCoach } from './ui/VisualCoach.js';
 import { ChapterCard } from './ui/ChapterCard.js';
+import { FullscreenButton } from './ui/FullscreenButton.js';
 
 import { StartScene } from './scenes/StartScene.js';
 import { CatchVeggiesScene } from './scenes/act1/CatchVeggiesScene.js';
@@ -89,6 +90,7 @@ async function bootstrap() {
   scenes.register(SCENE_KEYS.ENDING_LETTER, EndingLetterScene);
 
   engine.init();
+  app.ui.fullscreen = new FullscreenButton({ hudLayer, onResize: () => engine.resize() });
   await assets.preloadAll();
 
   const initialScene = new URLSearchParams(window.location.search).get('scene');
