@@ -6,9 +6,7 @@ import {
   SOUND_SLOT_EXTENSIONS
 } from '../config/soundSlots.js';
 
-const BGM_DUCK_RATIO = 0.3;
-
-const BGM_IDS = new Set(['musicLofi', 'musicAct1', 'musicBoss']);
+import { BGM_TRACKS, BGM_ALIASES, BGM_MIX } from '../config/bgmTracks.js';
 
 export class AudioManager {
   constructor({ hudLayer }) {
@@ -18,10 +16,34 @@ export class AudioManager {
     this.ctx = null;
 
     this.availableFormat = new Map(); // id -> 'mp3' | 'wav' | 'synth'
-    this.wavBuffers = new Map();
     this.currentBgmId = null;
-    this.bgmAudioEl = null;
-    this.bgmSynthTimer = null;
+    this.bgmAudioEl = new Audio();
+    this.bgmAudioEl.preload = 'none';
+    this.bgmAudioEl.loop = true;
+    this.bgmAudioEl.setAttribute('playsinline', '');
+    this._loadedBgmId = null;
+    this._bgmToken = 0;
+    this._playingToken = null;
+    this._bgmFade = 0;
+    this._bgmRate = 1;
+    this._bgmGain = null;
+    this._bgmSource = null;
+    this._bgmLevels = new Map();
+    this._ramps = new Map();
+    this._failedBgm = new Set();
+    this._bgmWarnings = new Set();
+    this._sfx = new Set();
+    this._media = new Set();
+    this._resumeMedia = new Set();
+    this._synthVoiceTimer = null;
+    this.bgmAudioEl.addEventListener('error', () => {
+      if (this.bgmAudioEl.error) this._failBgm(this._loadedBgmId);
+    });
+    // Capture cả HUD/DevTools/DOM video, trước các handler scene.
+    for (const event of ['pointerdown', 'touchend', 'keydown', 'click']) {
+      document.addEventListener(event, () => this.unlock(true), { capture: true, passive: true });
+    }
+    document.addEventListener('visibilitychange', () => this._onVisibility());
     this._lastTrollVariant = -1;
     this.bgmBaseVolume = 0.32;
 
@@ -81,13 +103,14 @@ export class AudioManager {
       console.warn(`[Audio] Khe âm thanh không tồn tại: ${name}`);
       return;
     }
-    if (this.muted) return;
+    if (this.muted || document.hidden) return;
     this.unlock();
+    if (!this.unlocked) return;
 
     const files = this.slotFiles.get(name) || [];
     if (files.length === 0) {
       this._countSlotFallback(name, 'chưa có file');
-      this._playSynthPreset(slot.synth, volume);
+      this._playSlotFallback(slot, volume);
       return;
     }
 
@@ -98,6 +121,7 @@ export class AudioManager {
     this._slotLastIdx.set(name, idx);
 
     const el = new Audio(files[idx]);
+    const untrack = this._trackSfx(el);
     el.volume = Math.max(0, Math.min(1, volume));
 
     let release = () => {};
@@ -117,9 +141,10 @@ export class AudioManager {
     }
 
     el.play().catch((err) => {
+      untrack();
       release();
       this._countSlotFallback(name, err?.name || 'play() bị từ chối');
-      this._playSynthPreset(slot.synth, volume);
+      this._playSlotFallback(slot, volume);
     });
   }
 
@@ -141,13 +166,20 @@ export class AudioManager {
     }));
   }
 
-  _duckBgm(on) {
-    if (!this.bgmAudioEl) return;
-    try {
-      this.bgmAudioEl.volume = on ? this.bgmBaseVolume * BGM_DUCK_RATIO : this.bgmBaseVolume;
-    } catch (err) {
-      console.warn('[Audio] không chỉnh được âm lượng nhạc nền:', err);
+  _duckBgm() {
+    this._applyBgmGain();
+  }
+
+  _playSlotFallback(slot, volume) {
+    if (slot.voice && this._canPlay()) {
+      clearTimeout(this._synthVoiceTimer);
+      this._synthVoiceTimer = setTimeout(() => {
+        this._synthVoiceTimer = null;
+        this._applyBgmGain();
+      }, 1400);
+      this._applyBgmGain();
     }
+    this._playSynthPreset(slot.synth, volume);
   }
 
   _playSynthPreset(preset, volume = 0.8) {
@@ -219,37 +251,49 @@ export class AudioManager {
     }
   }
 
-  unlock() {
+  unlock(fromGesture = false) {
+    if (!this.unlocked && !fromGesture && !navigator.userActivation?.isActive) return;
+    if (document.hidden) return;
     this.unlocked = true;
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
     if (!this.ctx && AudioCtx) {
+      try { this.ctx = new AudioCtx(); } catch { this.ctx = null; }
+    }
+    // GainNode chỉnh volume trên iOS, nơi media.volume có thể bị bỏ qua.
+    // Chỉ stream qua createMediaElementSource, không decodeAudioData / AudioBuffer.
+    if (this.ctx && !this._bgmSource) {
       try {
-        this.ctx = new AudioCtx();
-      } catch {
-        this.ctx = null;
-      }
+        this._bgmGain = this.ctx.createGain();
+        this._bgmSource = this.ctx.createMediaElementSource(this.bgmAudioEl);
+        this._bgmSource.connect(this._bgmGain);
+        this._bgmGain.connect(this.ctx.destination);
+        this.bgmAudioEl.volume = 1;
+      } catch { this._bgmGain = null; }
     }
-    if (this.ctx && this.ctx.state === 'suspended') {
-      this.ctx.resume().catch(() => {});
-    }
+    this._applyBgmGain();
+    if (this.muted) return;
+    // WebKit có thể chuyển sang 'interrupted' sau khi chuyển app/cuộc gọi.
+    if (this.ctx && !['running', 'closed'].includes(this.ctx.state)) this.ctx.resume().catch(() => {});
+    this._resumeBgm();
   }
 
   toggleMute() {
     this.muted = !this.muted;
     this.muteBtn.innerHTML = this.muted ? ICONS.speakerOff : ICONS.speakerOn;
+    this.muteBtn.setAttribute('aria-pressed', String(this.muted));
+    for (const el of this._media) el.muted = this.muted;
     if (this.muted) {
       this._pauseBgmOutput();
-    } else if (this.currentBgmId) {
-      const id = this.currentBgmId;
-      this.currentBgmId = null;
-      this.playBgm(id);
-    }
+      this._silenceSfx();
+      this.ctx?.suspend().catch(() => {});
+    } else this.unlock(true);
     return this.muted;
   }
 
   play(soundId, { volume = 0.8, rate = 1 } = {}) {
-    if (this.muted) return;
+    if (this.muted || document.hidden) return;
     this.unlock();
+    if (!this.unlocked) return;
 
     let targetId = soundId;
     if (soundId === 'soundTrollHit') {
@@ -269,7 +313,8 @@ export class AudioManager {
         const clone = el.cloneNode(true);
         clone.volume = Math.max(0, Math.min(1, volume));
         clone.playbackRate = rate;
-        clone.play().catch(() => this._playSynth(targetId, volume));
+        const untrack = this._trackSfx(clone);
+        clone.play().catch(() => { untrack(); this._playSynth(targetId, volume); });
         return;
       } catch {
         // Fallback below
@@ -279,76 +324,239 @@ export class AudioManager {
     this._playSynth(targetId, volume);
   }
 
-  playBgm(bgmId) {
-    if (!BGM_IDS.has(bgmId)) return;
-    if (this.currentBgmId === bgmId && !this.muted) return;
-
-    this.stopBgm();
-    this.currentBgmId = bgmId;
-    if (this.muted) return;
-    this.unlock();
-
-    const mode = this.availableFormat.get(bgmId);
-    const el = document.getElementById(bgmId);
-    if (el && (mode === 'mp3' || mode === 'wav')) {
-      try {
-        el.currentTime = 0;
-        this.bgmBaseVolume = bgmId === 'musicBoss' ? 0.36 : 0.32;
-        el.volume = this.voiceEl ? this.bgmBaseVolume * BGM_DUCK_RATIO : this.bgmBaseVolume;
-        this.bgmAudioEl = el;
-        el.play().catch(() => this._startSynthBgm(bgmId));
-        return;
-      } catch {
-        // Fallback to soft synth loop
-      }
+  /** Chọn bài ngay cả khi chưa chạm / đang mute; chỉ tải khi được phép phát. */
+  playBgm(id) {
+    const bgmId = BGM_ALIASES[id] || id;
+    if (!BGM_TRACKS[bgmId]) {
+      this._warnBgm(id, 'không có trong config');
+      return;
     }
-    this._startSynthBgm(bgmId);
+    if (this.currentBgmId === bgmId) {
+      this._resumeBgm();
+      return;
+    }
+    this.currentBgmId = bgmId;
+    this._bgmRate = 1;
+    const token = ++this._bgmToken;
+    this._cancelRamp('track');
+    const change = () => {
+      if (token !== this._bgmToken) return;
+      this._releaseBgmSource();
+      this._resumeBgm();
+    };
+    if (this._loadedBgmId && this._canPlay()) {
+      this._ramp('track', this._bgmFade, 0, BGM_MIX.fadeOut, (v) => {
+        this._bgmFade = v;
+        this._applyBgmGain();
+      }, change);
+    } else change();
+  }
+
+  _canPlay() {
+    return this.unlocked && !this.muted && !document.hidden;
+  }
+
+  _resumeBgm() {
+    const id = this.currentBgmId;
+    if (!id || !this._canPlay() || this._failedBgm.has(id)) return;
+    // Đang fade bài cũ thì không phát nhầm nguồn mới/cũ khi có thêm cú chạm.
+    if (this._loadedBgmId && this._loadedBgmId !== id) return;
+    const el = this.bgmAudioEl;
+    if (!this._loadedBgmId) {
+      this._loadedBgmId = id;
+      this.bgmBaseVolume = BGM_TRACKS[id].volume;
+      this._bgmFade = 0;
+      el.src = BGM_TRACKS[id].src;
+      el.playbackRate = this._bgmRate;
+    }
+    if (!el.paused || this._playingToken === this._bgmToken) return;
+    const token = this._bgmToken;
+    this._playingToken = token;
+    this._applyBgmGain();
+    const failed = (err) => {
+      if (token !== this._bgmToken) return;
+      // Autoplay/interruption: đợi cú chạm kế tiếp, không coi là mất file.
+      if (err?.name !== 'NotAllowedError' && err?.name !== 'AbortError') this._failBgm(id);
+    };
+    try {
+      Promise.resolve(el.play()).then(() => {
+        if (token !== this._bgmToken || !this._canPlay()) return;
+        this._ramp('track', this._bgmFade, 1, BGM_MIX.fadeIn, (v) => {
+          this._bgmFade = v;
+          this._applyBgmGain();
+        });
+      }, failed).finally(() => {
+        if (this._playingToken === token) this._playingToken = null;
+      });
+    } catch (err) {
+      this._playingToken = null;
+      failed(err);
+    }
+  }
+
+  _warnBgm(id, reason) {
+    if (this._bgmWarnings.has(id)) return;
+    this._bgmWarnings.add(id);
+    console.warn(`[Audio] BGM ${id}: ${reason}; tiếp tục không nhạc nền.`);
+  }
+
+  _failBgm(id) {
+    if (!id || id !== this._loadedBgmId) return;
+    this._warnBgm(id, 'thiếu file / không phát được');
+    this._failedBgm.add(id);
+    this._cancelRamp('track');
+    this._releaseBgmSource();
+  }
+
+  _releaseBgmSource() {
+    this._loadedBgmId = null;
+    this._playingToken = null;
+    const el = this.bgmAudioEl;
+    el.pause();
+    el.removeAttribute('src');
+    el.load(); // Hủy request/buffer cũ, giữ element đã được mở khóa trên mobile.
+    el.playbackRate = 1;
+    this._bgmFade = 0;
+    this._applyBgmGain();
+  }
+
+  stopBgm({ fade = BGM_MIX.fadeOut } = {}) {
+    this.currentBgmId = null;
+    const token = ++this._bgmToken;
+    this._cancelRamp('track');
+    this._ramp('track', this._bgmFade, 0, this._canPlay() ? fade : 0, (v) => {
+      this._bgmFade = v;
+      this._applyBgmGain();
+    }, () => {
+      if (token === this._bgmToken) this._releaseBgmSource();
+    });
+  }
+
+  setBgmRate(rate = 1) {
+    this._bgmRate = Math.max(0.5, Math.min(2, rate));
+    this.bgmAudioEl.playbackRate = this._bgmRate;
+  }
+
+  // Các lý do độc lập: thoát tab heal không được xóa ducking của giọng nói.
+  setBgmLevel(reason, level = 1, seconds = 0.3) {
+    const from = this._bgmLevels.get(reason) ?? 1;
+    this._ramp(`level:${reason}`, from, Math.max(0, Math.min(1, level)), seconds, (v) => {
+      if (v === 1) this._bgmLevels.delete(reason);
+      else this._bgmLevels.set(reason, v);
+      this._applyBgmGain();
+    });
+  }
+
+  _applyBgmGain() {
+    const levels = [...this._bgmLevels.values()].reduce((v, n) => v * n, 1);
+    const duck = this.voiceEl || this._synthVoiceTimer ? BGM_MIX.voiceDuck : 1;
+    const volume = Math.max(0, Math.min(1, this.bgmBaseVolume * this._bgmFade * levels * duck));
+    this.bgmAudioEl.muted = !this._canPlay();
+    if (this._bgmGain) {
+      this._bgmGain.gain.setTargetAtTime(volume, this.ctx.currentTime, 0.015);
+    } else this.bgmAudioEl.volume = volume;
+  }
+
+  _cancelRamp(key) {
+    const timer = this._ramps.get(key);
+    if (timer !== undefined) clearTimeout(timer);
+    this._ramps.delete(key);
+  }
+
+  _ramp(key, from, to, seconds, apply, done = () => {}) {
+    this._cancelRamp(key);
+    if (seconds <= 0 || from === to) { apply(to); done(); return; }
+    const start = performance.now();
+    const tick = () => {
+      const p = Math.min(1, (performance.now() - start) / (seconds * 1000));
+      apply(from + (to - from) * p);
+      if (p < 1) this._ramps.set(key, setTimeout(tick, 20));
+      else { this._ramps.delete(key); done(); }
+    };
+    tick();
   }
 
   _pauseBgmOutput() {
-    if (this.bgmAudioEl) {
-      try {
-        this.bgmAudioEl.pause();
-      } catch {}
-    }
-    if (this.bgmSynthTimer) {
-      clearInterval(this.bgmSynthTimer);
-      this.bgmSynthTimer = null;
-    }
+    this._cancelRamp('track');
+    ++this._bgmToken; // Promise play() cũ không được khởi động lại fade.
+    this._playingToken = null;
+    this.bgmAudioEl.pause();
+    if (this._loadedBgmId !== this.currentBgmId) this._releaseBgmSource();
+    this._applyBgmGain();
   }
 
-  stopBgm() {
-    this._pauseBgmOutput();
-    if (this.bgmAudioEl) {
-      try {
-        this.bgmAudioEl.currentTime = 0;
-      } catch {}
-      this.bgmAudioEl = null;
-    }
-    this.currentBgmId = null;
-  }
-
-  _startSynthBgm(bgmId) {
-    if (this.bgmSynthTimer) clearInterval(this.bgmSynthTimer);
-    const sequences = {
-      musicLofi: [523.25, 659.25, 783.99, 659.25, 493.88, 587.33, 698.46, 587.33],
-      musicAct1: [523.25, 587.33, 659.25, 783.99, 659.25, 783.99, 880, 783.99],
-      musicBoss: [220, 261.63, 329.63, 311.13, 220, 293.66, 349.23, 329.63]
+  _trackSfx(el) {
+    this._sfx.add(el);
+    const release = () => {
+      this._sfx.delete(el);
+      for (const event of ['ended', 'error', 'pause']) el.removeEventListener(event, release);
     };
-    const notes = sequences[bgmId] || sequences.musicLofi;
-    const stepMs = bgmId === 'musicBoss' ? 240 : bgmId === 'musicAct1' ? 320 : 540;
-    let idx = 0;
+    for (const event of ['ended', 'error', 'pause']) el.addEventListener(event, release);
+    return release;
+  }
 
-    this.bgmSynthTimer = setInterval(() => {
-      if (this.muted || !this.ctx) return;
-      const freq = notes[idx % notes.length];
-      idx += 1;
-      this._tone(freq, bgmId === 'musicBoss' ? 'triangle' : 'sine', stepMs / 1200, 0.045);
-    }, stepMs);
+  _silenceSfx() {
+    for (const el of this._sfx) { el.pause(); el.removeAttribute('src'); el.load(); }
+    this._sfx.clear();
+    this.voiceEl = null;
+    clearTimeout(this._synthVoiceTimer);
+    this._synthVoiceTimer = null;
+    this._applyBgmGain();
+  }
+
+  // Video thư dùng cùng trạng thái mute và vòng đời ẩn/hiện của HUD.
+  registerMedia(el) {
+    if (!el) return () => {};
+    this._media.add(el);
+    el.muted = this.muted;
+    return () => {
+      this.pauseMedia(el);
+      this._media.delete(el);
+      el.removeAttribute('src');
+      el.load();
+    };
+  }
+
+  playMedia(el) {
+    if (!el || !this._media.has(el)) return Promise.resolve();
+    el.muted = this.muted;
+    if (document.hidden) { this._resumeMedia.add(el); return Promise.resolve(); }
+    return el.play();
+  }
+
+  pauseMedia(el) {
+    this._resumeMedia.delete(el);
+    el?.pause();
+  }
+
+  _onVisibility() {
+    if (document.hidden) {
+      this._pauseBgmOutput();
+      this._silenceSfx();
+      for (const el of this._media) {
+        if (!el.paused && !el.ended) { this._resumeMedia.add(el); el.pause(); }
+      }
+      this.ctx?.suspend().catch(() => {});
+    } else {
+      this.unlock();
+      for (const el of this._resumeMedia) this.playMedia(el).catch(() => {});
+      this._resumeMedia.clear();
+    }
+  }
+
+  getBgmReport() {
+    return {
+      requested: this.currentBgmId, loaded: this._loadedBgmId,
+      src: this.bgmAudioEl.getAttribute('src'), paused: this.bgmAudioEl.paused,
+      muted: this.muted, unlocked: this.unlocked, hidden: document.hidden,
+      volume: this.bgmBaseVolume, rate: this._bgmRate,
+      fade: this._bgmFade, levels: Object.fromEntries(this._bgmLevels),
+      ducking: !!(this.voiceEl || this._synthVoiceTimer), failed: [...this._failedBgm]
+    };
   }
 
   _tone(freq, type = 'sine', duration = 0.14, gainVal = 0.14, endFreq = null) {
-    if (!this.ctx || this.muted) return;
+    if (!this.ctx || !this._canPlay()) return;
     try {
       const now = this.ctx.currentTime;
       const osc = this.ctx.createOscillator();

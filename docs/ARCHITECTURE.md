@@ -161,11 +161,13 @@ Worker **KHÔNG BAO GIỜ** viết `new Image()` trực tiếp với đường d
   *(Hỗ trợ linh hoạt cả `video` và `image` — nếu file lỗi/chưa có, hiển thị thẻ kỷ niệm mẫu dễ thương kèm thông báo placeholder).*
 
 ### 3.5. AudioManager Contract (Ưu tiên `<audio>` tag + Fallback an toàn)
-- Khai báo sẵn các thẻ `<audio id="...">` ở đầu `<body>` trong `index.html` đúng theo quy chuẩn ban đầu (`soundStart`, `soundCountdown`, `soundHeartHit`, `soundEnergyFull`, `soundBossWarning`, `soundBossHit`, `soundBossTeleport`, `soundVictory`, `soundAchievement`, `musicLofi`, cộng thêm các slot mới trong `ASSETS_MANIFEST.md`).
+- Khai báo sẵn các thẻ `<audio id="...">` ở đầu `<body>` trong `index.html` đúng theo quy chuẩn ban đầu (`soundStart`, `soundCountdown`, `soundHeartHit`, `soundEnergyFull`, `soundBossWarning`, `soundBossHit`, `soundBossTeleport`, `soundVictory`, `soundAchievement`, cộng thêm các slot mới trong `ASSETS_MANIFEST.md`).
+- BGM tách riêng ở `src/config/bgmTracks.js`: một HTMLAudioElement stream bài hiện tại, fade-out rồi giải phóng nguồn cũ trước khi đổi bài. Không preload/decode cả bộ; GainNode chỉnh volume/ducking trên iOS. Xem [BGM.md](BGM.md).
 - API gọi âm thanh thống nhất:
   - `app.audio.play(soundId, { volume = 1, rate = 1 } = {})`
   - `app.audio.playBgm(bgmId)` / `app.audio.stopBgm()`
-  - `app.audio.toggleMute()`
+  - `app.audio.toggleMute()` (đồng bộ SFX/video thư); tự pause/resume khi `visibilitychange`.
+  - `app.audio.setBgmLevel(reason, level, seconds)` / `setBgmRate(rate)` / `getBgmReport()`
 - **Cơ chế chống lỗi Mobile & Thiếu file:** Nếu thẻ `<audio>` chưa có file `.mp3` thật (404) hoặc chưa decode được, `AudioManager` **không throw error** mà tự fallback nhẹ sang tín hiệu âm thanh ngắn an toàn (hoặc im lặng có log debug), đảm bảo game không bao giờ đứng hình.
 
 ### 3.6. GameState & Achievement Events Contract

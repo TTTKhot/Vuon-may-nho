@@ -1,3 +1,4 @@
+import { BGM_MIX } from '../../config/bgmTracks.js';
 import { GAME_WIDTH, GAME_HEIGHT, MOBILE_Y_OFFSET, SCENE_KEYS, BALANCE } from '../../config/gameConfig.js';
 import { BOSS_FACES, BOSS_GLOVES, BOSS_PROPS, memeCrop } from '../../core/AssetManager.js';
 
@@ -222,7 +223,6 @@ export class BossFightScene {
       this.app.input.onPointerUp((pos) => this._onUp(pos))
     );
 
-    this.app.audio?.stopBgm?.();
     const byPhase = { 1: 'intro', 2: 'p2', 3: 'p3', 4: 'finish' };
     this._jumpTo(params.start || byPhase[params.startPhase] || 'intro');
   }
@@ -238,6 +238,7 @@ export class BossFightScene {
   }
 
   exit() {
+    this.app.audio?.setBgmLevel?.('bossScene', 1, 0);
     for (const u of this.unsubs) u?.();
     this.unsubs = [];
     this.tasks = [];
@@ -286,6 +287,17 @@ export class BossFightScene {
   }
 
   _setState(name) {
+    const tracks = {
+      intro: 'bgm_05_boss_p1', p1: 'bgm_05_boss_p1',
+      p2: 'bgm_06_boss_p2', tug: 'bgm_06_boss_p2',
+      p3: 'bgm_07_boss_p3', cut34: 'bgm_08_boss_last', finish: 'bgm_08_boss_last'
+    };
+    if (tracks[name]) this.app.audio?.playBgm?.(tracks[name]);
+    if (name !== 'ko') {
+      const level = name === 'fake' ? 0
+        : ['intro', 'cut12', 'cut23', 'cut34', 'outro'].includes(name) ? BGM_MIX.bossCutDuck : 1;
+      this.app.audio?.setBgmLevel?.('bossScene', level);
+    }
     this.state = name;
     this.stateT = 0;
   }
@@ -844,7 +856,7 @@ export class BossFightScene {
     this.bgSpeed = 1;
     this.atk = { t: 1.4, gold: CFG.p1GoldEvery * 0.55 };
     this.p1Start = this.time;
-    this.app.audio?.playBgm?.('musicBoss');
+
     this._verb(this.S.shoot);
     this._hand('slide', 3.2, W / 2, CRAB_Y + 70);
   }
@@ -1013,7 +1025,6 @@ export class BossFightScene {
         this._armorBurst(b.x + (SPIKES[i][0] - 64) * s, b.y + (SPIKES[i][1] - 66) * s, 5);
       }
     });
-    this.app.audio?.stopBgm?.();
 
     this._after(0.6, () => {
       b.mode = 'tantrum';
@@ -1346,7 +1357,7 @@ export class BossFightScene {
     this.atk = { t: 1.5 };
     this.fakeDone = false;
     this.p3Start = this.time;
-    this.app.audio?.playBgm?.('musicBoss');
+
     this._verb(this.S.shoot);
   }
 
@@ -1516,7 +1527,7 @@ export class BossFightScene {
     this._shake(10, 0.4);
     this.whiteFlash = 0.6;
     this._bossTween(195, 430, 0.7, { hop: 40 });
-    this.app.audio?.stopBgm?.();
+
     this.fake = { t: 0, card: false, rip: -1 };
     this._after(0.8, () => {
       this.fake.card = true;
@@ -1555,7 +1566,6 @@ export class BossFightScene {
       b.arms = null;
       this.atk = { t: 1.0 };
       this._bossTween(BOSS_HOME.x, BOSS_HOME.y, 0.5);
-      this.app.audio?.playBgm?.('musicBoss');
     });
   }
 
@@ -1587,7 +1597,7 @@ export class BossFightScene {
     b.arms = [1.2, 1.2];
     b.gloves = ['open', 'open'];
     this._bossTween(195, 330, 0.8, { hop: 30 });
-    this.app.audio?.stopBgm?.();
+
     this._after(1.0, () => {
       this._say(this.L.tired, 2.6);
       this._slot('boss_line_tired');

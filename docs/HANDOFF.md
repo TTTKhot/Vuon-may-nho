@@ -111,7 +111,15 @@ Người dùng chọn hướng **A "Bụng Dê réo" + nét của C "Đánh th�
 - **HUD**: nút loa + nút cúp + nút đóng = sticker viền mực; nút cúp **chỉ hiện ở màn Thư**; toast huy hiệu chỉ còn kiểu sticker; bỏ mọi `backdrop-filter`. Hình giữ chỗ khi thiếu sprite = vòng tròn viền mực + "?".
 - **Giấy chứng nhận**: `Vợ: Cua · Cự Giải`, `Chồng: Dê · Ma Kết`.
 - Đo bằng bot (mô phỏng `engine.update(1/60)`, gọi thẳng `_onDown/_onMove`, `[lạc quan]`): chạm ngay khi được 23,2s; chờ thêm 1,5s mỗi nhịp 28,7s tới lúc vào chặng 1. 9 màn (+ tab bơm máu) mở được, không lỗi console. Người thật: **chưa biết**.
-- Chưa xử lý: 6 ảnh meme cá nhân `public/assets/personal/memes/` **đang được git theo dõi** (.gitignore chỉ chặn `memories/`); thẻ `<audio>` cũ + file `.wav` trong `public/assets/sounds/` chưa soát.
+- Chưa xử lý: 6 ảnh meme cá nhân `public/assets/personal/memes/` **đang được git theo dõi** (.gitignore chỉ chặn `memories/`); SFX `<audio>` cũ + WAV SFX còn giữ; ba BGM WAV đã thay ở mục 4h.
+
+## 4h. BGM MP3 theo scene/phase (2026-11-29)
+- Tích hợp **11 MP3 thực nhận**, người dùng xác nhận `soft_and_lovely` có thể dùng cho Đút Dê. Bảng bài + volume ở `src/config/bgmTracks.js`; hướng dẫn kiểm DevTools ở `docs/BGM.md`.
+- `AudioManager`: stream một HTMLAudioElement tái sử dụng; chỉ tải sau cú chạm và khi cần bài đó, fade-out 0,5s → giải phóng nguồn → fade-in 0,65s. GainNode điều khiển âm lượng stream trên iOS, không decode toàn bộ MP3 vào AudioBuffer.
+- Đủ BGM Boss intro/P1, P2/giành súng, P3, kết liễu; mọi `start`/`startPhase` đi qua cùng điểm chọn nhạc. Tab heal giữ bài, hạ còn 28%; chuyển phase diễn nhỏ hơn; thắng giả hạ về 0 rồi hồi lại.
+- Rượt Dê Trộm ×1,13; thoát scene về ×1. Sổ vá tim hạ theo tiến độ giữ tim. Confession mặc định 0,14 để chừa chỗ nói ngoài đời.
+- HUD mute đồng bộ BGM, SFX đang phát và video thư; visibility pause/resume; BGM dừng đồng bộ trước phát video. Thiếu MP3 cảnh báo một lần và im lặng, không crash. Alias audio cũ vẫn nhận, ba WAV BGM tạm và ba thẻ audio tương ứng đã xóa.
+- Test vòng đời: `node --test tests/audio-manager.test.js`; build: `npm run build`. Cần kiểm nghe và autoplay trên điện thoại thật, đặc biệt video thư cá nhân.
 
 ## 5. Việc tiếp theo (thứ tự đề xuất)
 0. Chơi thử **mở đầu** trên điện thoại (nhịp có chậm quá/nhanh quá không, `CÙ!` có hiểu là vuốt không), thả âm thanh cho khe `intro_*`.

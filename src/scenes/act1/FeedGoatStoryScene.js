@@ -222,7 +222,7 @@ export class FeedGoatStoryScene {
     this.gutPaths = GUT_PATHS.map((p) => smoothPath(p));
     this.dirtBlobs = Array.from({ length: 7 }, () => ({ x: rand(30, W - 30), y: rand(150, H - 150), r: rand(26, 60) }));
 
-    this.app.audio?.playBgm?.('musicAct1');
+    this.app.audio?.playBgm?.('bgm_04_feed');
     this.unsubs.push(
       this.app.input.onPointerDown((pos) => this._onDown(pos)),
       this.app.input.onPointerMove((pos) => this._onMove(pos)),

@@ -87,7 +87,7 @@ Mọi file cá nhân của bạn đặt trong `public/assets/personal/` và khai
 
 ## 3. Danh Mục Âm Thanh (`public/assets/sounds/`)
 
-Khai báo sẵn thẻ `<audio id="...">` trong `index.html`. Nếu bạn chưa kịp thả file `.mp3` meme vào, `AudioManager` sẽ tự phát âm thanh tổng hợp nhẹ để game vẫn chạy bình thường.
+SFX cũ khai báo thẻ `<audio id="...">` trong `index.html`; các khe meme v2 ở `src/config/soundSlots.js`. BGM mới là 11 MP3 trong `public/assets/sounds/bgm/`, bảng track/volume ở `src/config/bgmTracks.js`, xem [BGM.md](BGM.md). BGM chỉ stream bài đang dùng, không khai báo thẻ preload cho cả bộ. Nếu bạn chưa kịp thả file `.mp3` meme vào, `AudioManager` sẽ tự phát âm thanh tổng hợp nhẹ để game vẫn chạy bình thường.
 
 ### 3.1. Nhóm SFX Cốt Lõi (Giữ đúng ID từ thiết kế gốc + mở rộng)
 
@@ -102,14 +102,11 @@ Khai báo sẵn thẻ `<audio id="...">` trong `index.html`. Nếu bạn chưa k
 | `soundBossTeleport` | `assets/sounds/boss_teleport.mp3` | Tiếng dịch chuyển tức thời ("vút!") |
 | `soundVictory` | `assets/sounds/victory.mp3` | Chiến thắng / Hồi sinh trái tim / Đồng ý tỏ tình |
 | `soundAchievement` | `assets/sounds/achievement.mp3` | Tiếng mở khóa thành tựu (kiểu PS/Xbox/RPG) |
-| `musicLofi` | `assets/sounds/lofi_bgm.mp3` | Nhạc nền Lofi dịu êm (Start Screen, Hồi 3 & Thư tỏ tình) — *loop* |
 
 ### 3.2. Nhóm SFX Mở Rộng & Meme Bựa (Bạn có thể thả clip meme TikTok VN/EN vào đây!)
 
 | Audio ID | File đường dẫn | Gợi ý tiếng Meme bựa để bạn chọn từ Myinstants / CapCut |
 |---|---|---|
-| `musicAct1` | `assets/sounds/act1_bgm.mp3` | Nhạc nền vui nhộn nhắng nhít kiểu Nintendo / WarioWare — *loop* |
-| `musicBoss` | `assets/sounds/boss_bgm.mp3` | Nhạc Boss kịch tính tốc độ cao (Chiptune/Synthwave) — *loop* |
 | `soundTrollHit` | `assets/sounds/troll_hit.mp3` | Dính bom / Dính bẫy Cat Mario / Dính đạn Boss *(gợi ý: "Á đù!", "Ủa alo?", tiếng bonk, tiếng vịt kêu)* |
 | `soundGoatEat` | `assets/sounds/goat_eat.mp3` | Tiếng Dê nhai rau rộp rộp (*minecraft eat / nom nom*) |
 | `soundGoatPoop` | `assets/sounds/goat_poop.mp3` | Tiếng Dê rặn "póc!" / "bủm!" ra linh kiện súng *(meme fart / pop)* |

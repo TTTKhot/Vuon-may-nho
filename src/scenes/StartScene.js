@@ -57,6 +57,7 @@ export class StartScene {
     this.hintShown = false;
     this.unsubs = [];
     this.musicOn = false;
+    this.app.audio?.playBgm?.('bgm_00_intro');
     this.leaving = false;
 
     this.stamps = [];
@@ -138,7 +139,7 @@ export class StartScene {
     if (!this.musicOn) {
       this.musicOn = true;
       this.app.audio?.unlock?.();
-      this.app.audio?.playBgm?.('musicLofi');
+      this.app.audio?.playBgm?.('bgm_00_intro');
     }
     if (!this._ready()) return;
     const kind = this.wait.kind;

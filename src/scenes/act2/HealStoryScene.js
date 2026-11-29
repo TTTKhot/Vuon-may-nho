@@ -1,3 +1,4 @@
+import { BGM_MIX } from '../../config/bgmTracks.js';
 import { GAME_WIDTH, GAME_HEIGHT, BALANCE } from '../../config/gameConfig.js';
 
 /**
@@ -38,6 +39,7 @@ export class HealStoryScene {
   }
 
   enter(params = {}) {
+    this.app.audio?.setBgmLevel?.('healOverlay', BGM_MIX.healDuck);
     this.content = this.app.content.act2.healStory;
     this.mode = params.mode || (Math.random() < 0.5 ? 'oreo' : 'yogurt');
     this.time = 0;
@@ -79,6 +81,7 @@ export class HealStoryScene {
   }
 
   exit() {
+    this.app.audio?.setBgmLevel?.('healOverlay', 1);
     for (const u of this.unsubs) u?.();
     this.unsubs = [];
     this.tasks = [];

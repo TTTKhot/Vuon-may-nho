@@ -1,3 +1,4 @@
+import { BGM_MIX } from '../../config/bgmTracks.js';
 import { GAME_WIDTH as W, GAME_HEIGHT as H, SCENE_KEYS, BALANCE } from '../../config/gameConfig.js';
 import { memeCrop } from '../../core/AssetManager.js';
 
@@ -91,7 +92,7 @@ export class DoctorHeartScene {
     this.hitCtx = makeCanvas(1, 1).getContext('2d');
 
     this.app.uiLayer.innerHTML = '';
-    this.app.audio.playBgm('musicLofi');
+    this.app.audio.playBgm('bgm_09_scrapbook');
     this._loadArt();
     this._buildBg();
     this._buildPhotos();
@@ -128,6 +129,7 @@ export class DoctorHeartScene {
   }
 
   exit() {
+    this.app.audio.setBgmLevel('scrapbookHold', 1, 0);
     for (const u of this._unsubs) u();
     this._unsubs = [];
     this.app.uiLayer.innerHTML = '';
@@ -941,6 +943,7 @@ export class DoctorHeartScene {
     h.holding = holding;
     if (holding) h.p = Math.min(1, h.p + dt / B().holdSeconds);
     else h.p = Math.max(0, h.p - dt * B().holdDecay);
+    this.app.audio.setBgmLevel('scrapbookHold', lerp(1, BGM_MIX.holdFloor, h.p), 0);
     if (holding) {
       h.beatT -= dt;
       if (h.beatT <= 0) {

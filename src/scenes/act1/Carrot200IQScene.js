@@ -166,7 +166,7 @@ export class Carrot200IQScene {
     this.dropDelay = 0;
 
     this._backdrop = this._buildBackdrop();
-    this.app.audio?.playBgm?.('musicAct1');
+    this.app.audio?.playBgm?.('bgm_02_puzzle');
     this._bindInput();
 
     this.app.ui.chapterCard.showIntro({

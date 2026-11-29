@@ -1,4 +1,6 @@
 /**
+ * BGM (nhạc nền, volume từng bài) nằm riêng ở ./bgmTracks.js.
+ *
  * KHE ÂM THANH — thay chữ trên màn hình bằng tiếng meme/TikTok.
  *
  * Cách thay tiếng thật (không cần sửa code):

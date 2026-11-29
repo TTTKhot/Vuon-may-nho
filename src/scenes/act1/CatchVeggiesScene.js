@@ -168,7 +168,7 @@ export class CatchVeggiesScene {
     this._backdrop = this._buildBackdrop();
     this.content = this.app.content.act1.catchVeggies;
 
-    this.app.audio?.playBgm?.('musicAct1');
+    this.app.audio?.playBgm?.('bgm_01_veggie');
     this._bindInput();
 
     this.app.ui.chapterCard.showIntro({

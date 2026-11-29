@@ -36,7 +36,7 @@ export class EndingLetterScene {
     this.drop = 0;
     this.rejectTaps = 0;
     this.stamps = [];
-    this.app.audio.playBgm('musicLofi');
+    this.app.audio.playBgm('bgm_10_confess');
     this.app.uiLayer.innerHTML = '';
     this._injectStyles();
     this._buildCard();
@@ -52,7 +52,7 @@ export class EndingLetterScene {
     this._unsubs = [];
     for (const t of this._timers) clearTimeout(t);
     this._timers.clear();
-    try { this.dom.video?.pause(); } catch { /* bỏ qua */ }
+    this.app.audio.pauseMedia(this.dom.video);
     this.app.uiLayer.innerHTML = '';
     this.dom = {};
   }
@@ -80,9 +80,9 @@ export class EndingLetterScene {
     st.textContent = `
       .lt-root { position: absolute; inset: 0; pointer-events: none; font-family: Coiny, sans-serif; color: ${INK}; }
       .lt-card { position: absolute; left: 50%; top: 50%; width: 344px; height: 600px; margin: -318px 0 0 -172px;
-        perspective: 1400px; pointer-events: auto; transform: translateY(40px) scale(0.42); opacity: 0;
+        perspective: 1400px; pointer-events: none; transform: translateY(40px) scale(0.42); opacity: 0;
         transition: transform 0.7s cubic-bezier(.2,1.3,.4,1), opacity 0.3s ease; }
-      .lt-card.show { transform: none; opacity: 1; }
+      .lt-card.show { transform: none; opacity: 1; pointer-events: auto; }
       .lt-flip { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform 0.9s cubic-bezier(.5,0,.3,1); }
       .lt-card.flipped .lt-flip { transform: rotateY(180deg); }
       .lt-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
@@ -169,7 +169,7 @@ export class EndingLetterScene {
           <div class="lt-face lt-front">
             <div class="lt-video-wrap">
               ${vid.available
-                ? `<video playsinline webkit-playsinline preload="auto" ${vid.poster ? `poster="${vid.poster}"` : ''} src="${vid.src}"></video>`
+                ? `<video playsinline webkit-playsinline preload="none" ${vid.poster ? `poster="${vid.poster}"` : ''} src="${vid.src}"></video>`
                 : `<div class="lt-ph"><img src="${A.getImageSrc('crab_happy')}" alt=""><img src="${A.getImageSrc('goat_lazy')}" alt=""></div>`}
             </div>
             <div class="lt-front-foot">
@@ -196,6 +196,7 @@ export class EndingLetterScene {
     this.app.uiLayer.appendChild(root);
     const q = (s) => root.querySelector(s);
     this.dom = { root, card: q('.lt-card'), video: q('video'), flipBtn: q('.lt-flip-btn'), btns: q('.lt-btns'), yes: q('.lt-yes'), no: q('.lt-no'), core: q('.lt-core') };
+    this._unsubs.push(this.app.audio.registerMedia(this.dom.video));
     if (!vid.available) console.warn('[Letter] chưa có video thư — hiện ảnh giữ chỗ');
     const stop = (e) => e.stopPropagation();
     root.addEventListener('pointerdown', stop);
@@ -203,8 +204,8 @@ export class EndingLetterScene {
     this.dom.video?.addEventListener('ended', () => this._showFlip());
     this.dom.video?.addEventListener('click', () => {
       const v = this.dom.video;
-      if (v.paused) v.play().catch(() => {});
-      else v.pause();
+      if (v.paused) this.app.audio.playMedia(v).catch(() => {});
+      else this.app.audio.pauseMedia(v);
     });
     this.dom.yes.addEventListener('click', () => this._accept());
     this.dom.no.addEventListener('click', () => this._reject());
@@ -221,17 +222,20 @@ export class EndingLetterScene {
     this.app.particles?.emitHearts?.(ENV.x, ENV.y - 60, 12);
     // gọi play() ngay trong cú chạm (trình duyệt điện thoại chỉ cho phát có tiếng khi người dùng chạm)
     const v = this.dom.video;
+    // Dừng đồng bộ trước play(): không đè tiếng video, không mất user gesture.
+    this.app.audio.stopBgm({ fade: 0 });
     if (v) {
-      this.app.audio.stopBgm?.();
-      v.muted = false;
+      v.muted = this.app.audio.muted;
       v.currentTime = 0;
-      v.play().then(() => v.pause()).catch((e) => console.warn('[Letter] chưa phát được video:', e?.message));
+      this.app.audio.playMedia(v).then(() => {
+        if (this.stage === 'opening') this.app.audio.pauseMedia(v);
+      }).catch((e) => console.warn('[Letter] chưa phát được video:', e?.message));
     }
     this._after(0.95, () => {
       this.stage = 'video';
       this.dom.card.classList.add('show');
       if (v) {
-        v.play().catch((e) => {
+        this.app.audio.playMedia(v).catch((e) => {
           console.warn('[Letter] video bị chặn tự phát — chạm vào video để phát', e?.message);
         });
         this._after(L().flipAfter, () => this._showFlip());
@@ -249,10 +253,10 @@ export class EndingLetterScene {
   _flip() {
     if (this.stage !== 'video') return;
     this.stage = 'back';
-    try { this.dom.video?.pause(); } catch { /* bỏ qua */ }
+    this.app.audio.pauseMedia(this.dom.video);
     this._slot('card_flip');
     this.dom.card.classList.add('flipped');
-    this.app.audio.playBgm('musicLofi');
+    this.app.audio.playBgm('bgm_10_confess');
     this._after(0.7, () => this._slot('turn_side'));
     this._after(L().buttonsAfter, () => {
       this.stage = 'buttons';

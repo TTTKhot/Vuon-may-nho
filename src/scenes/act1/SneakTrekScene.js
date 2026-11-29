@@ -1,3 +1,4 @@
+import { BGM_MIX } from '../../config/bgmTracks.js';
 import {
   GAME_WIDTH,
   GAME_HEIGHT,
@@ -324,7 +325,7 @@ export class SneakTrekScene {
     this._loadRoom(0);
     this.night = this.room.night;
 
-    this.app.audio?.playBgm?.('musicAct1');
+    this.app.audio?.playBgm?.('bgm_03_sneak');
     this._buildUI();
     this._bindKeyboard();
 
@@ -378,6 +379,7 @@ export class SneakTrekScene {
   }
 
   _startChase() {
+    this.app.audio?.setBgmRate?.(BGM_MIX.chaseRate);
     this.roomIdx = 3;
     const solids = CHASE.platforms.map(([a, b]) => solid(a, F, b - a, H - F, 'ground'));
     for (const c of CHASE.crumble) solids.push(solid(c.x, F, c.w, 30, 'ground', { crumble: 'crumbleC' }));
@@ -3522,6 +3524,7 @@ export class SneakTrekScene {
   }
 
   exit() {
+    this.app.audio?.setBgmRate?.(1);
     this.app.ui?.coach?.hideGesture?.();
     this.app.ui?.chapterCard?.hide?.();
     for (const unsub of this.unsubs) unsub?.();
